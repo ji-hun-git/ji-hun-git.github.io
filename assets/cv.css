@@ -186,13 +186,6 @@ html[data-mode="full"] .portfolio-return { display: inline-block !important; }
   padding-top: var(--space-6);
   margin-top: var(--space-6);
 }
-.p-logo.p-wordmark {
-  width: 84px;
-  height: 48px;
-  object-fit: contain;
-  background: #fff;
-  padding: var(--space-1);
-}
 @media (max-width: 760px) {
   .research-directions { padding: var(--space-4); }
   .sidebar .side-label, .sidebar .side-list { display: none; }
@@ -914,6 +907,11 @@ html:not(.cv-folds) .section-toggle {
 .p-logo {
   object-fit: contain;
 }
+/* Wordmarks share the icon height while keeping their original proportions. */
+.p-logo.p-wordmark {
+  width: auto;
+  background: #fff;
+}
 /* A partner without a mark gets a hairline monogram from its data-m letter;
    the empty alt text keeps screen readers from announcing the letter. On a
    chip that has both, the monogram stands in only when the mark fails to
@@ -1583,6 +1581,9 @@ html[data-theme="dark"] .p-logo {
   border-radius: 4px;
   padding: var(--space-1);
   box-sizing: border-box;
+}
+html[data-theme="dark"] .p-logo.p-wordmark {
+  padding: 0;
 }
 html[data-theme="dark"] .p-chip[data-m]::before {
   background: rgba(255, 255, 255, 0.06);
