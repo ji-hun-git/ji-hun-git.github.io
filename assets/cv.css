@@ -3,7 +3,7 @@
    column and photo widths), hairline colours and optical offsets, each said
    so where it stands. The page's cool grey ground is in site.css, which
    the 404 page shares. */
-/* Research overview and CV share records; the overview surfaces selected work. */
+/* Research overview introduces the identity diagram above the complete CV. */
 .research-statement {
   margin-top: var(--space-4);
   font-size: var(--t-body);
@@ -19,7 +19,7 @@
   font-size: var(--fs-13);
   font-weight: var(--fw-strong);
 }
-.profile-actions a, .text-link {
+.profile-actions a {
   display: inline-block;
   padding-block: var(--space-2);
   text-decoration: underline;
@@ -27,17 +27,11 @@
 }
 .portfolio-return { display: none !important; }
 html[data-mode="full"] .portfolio-only,
-html[data-mode="full"] .full-cv-action,
-html[data-mode="full"] .profile-actions a[href="#selected-publications"] { display: none; }
+html[data-mode="full"] .full-cv-action { display: none; }
 html[data-mode="full"] .portfolio-return { display: inline-block !important; }
-.research-directions, .selected-work {
+.research-directions {
   margin-bottom: var(--space-8);
   scroll-margin-top: var(--space-4);
-}
-.selected-work h2 {
-  font: var(--fw-strong) var(--t-section) / var(--lh-title) var(--sans);
-  padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--line);
 }
 .research-directions {
   container-type: inline-size;
@@ -179,34 +173,6 @@ html[data-mode="full"] .portfolio-return { display: inline-block !important; }
     border-top: 0;
     border-left: 1px solid var(--line-glow);
   }
-}
-.selected-paper, .selected-project {
-  padding-block: var(--space-4);
-  border-bottom: 1px solid var(--line);
-}
-.selection-meta {
-  font-size: var(--fs-13);
-  line-height: var(--lh-text);
-  color: var(--meta);
-  margin-bottom: var(--space-2);
-}
-.selected-paper h3, .selected-project h3 {
-  font: var(--fw-strong) var(--t-citation) / var(--lh-title) var(--sans);
-}
-.selected-paper h3 a, .selected-project h3 a {
-  display: block;
-  min-height: 44px;
-  padding-block: var(--space-2);
-}
-.selected-paper .pub-value {
-  margin-top: var(--space-2);
-  font-size: var(--fs-16);
-  line-height: var(--lh-body);
-  color: var(--ink-soft);
-}
-.text-link {
-  margin-top: var(--space-2);
-  font-size: var(--fs-13);
 }
 .institutional-role, .activity-note {
   font-size: var(--fs-13);

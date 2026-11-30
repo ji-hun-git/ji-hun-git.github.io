@@ -645,8 +645,7 @@ def check_section_folds(browser, base, findings):
     for path in ("/", "/ko.html"):
         page.close()  # a fresh load, not a same-page fragment change
         page = new_page(ctx)
-        # A selected-paper title is already visible in the portfolio; search
-        # a non-selected citation so this still tests revealing hidden content.
+        # A text fragment must still reveal its citation in the folded list.
         page.goto(base + path + "#:~:text=The%20identity%20and%20role%20of%20game%20NPCs", wait_until="load")
         try:
             page.wait_for_function("() => !document.getElementById('publications-body').hasAttribute('hidden')",
@@ -864,7 +863,7 @@ def check_section_folds(browser, base, findings):
 
 
 def check_portfolio_routes(browser, base, findings):
-    """Selected research is readable, linked to complete records, and absent in CV/print."""
+    """The diagram remains, removed previews stay absent, and career links still work."""
     def fail(where, message, detail=""):
         findings.append({"level": "ERROR", "check": "portfolio-routes", "state": "portfolio-routes",
                          "message": "%s: %s" % (where, message), "detail": detail})
@@ -886,11 +885,9 @@ def check_portfolio_routes(browser, base, findings):
                       lang: document.documentElement.lang,
                       counts: Object.fromEntries(['projects','awards','education','publications','patents']
                         .map(id => [id, document.querySelectorAll('#' + id + ' .item').length])),
-                      papers: document.querySelectorAll('#selected-publications .selected-paper:has(h3 a)').length,
-                      projects: document.querySelectorAll('#selected-projects .selected-project:has(h3 a)').length,
+                      previews: document.querySelectorAll('#selected-publications, #selected-projects, .selected-paper, .selected-project').length,
                       directions: document.querySelectorAll('#research-directions dt').length,
-                      selectedVisible: [...document.querySelectorAll('.selected-paper, .selected-project')]
-                        .filter(el => el.checkVisibility()).length,
+                      diagramVisible: document.getElementById('research-directions').checkVisibility(),
                       recordsVisible: [...document.querySelectorAll('#cv-content .item')]
                         .filter(el => el.checkVisibility()).length,
                       opened: [...document.querySelectorAll('#cv-content .section-toggle')]
@@ -898,25 +895,22 @@ def check_portfolio_routes(browser, base, findings):
                       overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
                       duplicateIds: [...document.querySelectorAll('[id]')].map(el => el.id)
                         .filter((id, i, all) => all.indexOf(id) !== i),
-                      deadSelections: [...document.querySelectorAll('.selected-paper h3 a, .selected-project h3 a')]
-                        .map(a => ({href: a.getAttribute('href'), target: document.getElementById(a.hash.slice(1))}))
-                        .filter(x => !x.target?.matches('#cv-content .item')).map(x => x.href),
+                      removedSectionLinks: document.querySelectorAll('a[href="#selected-publications"], a[href="#selected-projects"]').length,
                       badProfileLinks: [...document.querySelectorAll('.profile-actions a[href^="#"]')]
                         .filter(a => a.checkVisibility() && !document.getElementById(a.hash.slice(1))?.checkVisibility())
                         .map(a => a.getAttribute('href')),
                     })""")
                     expected = {"mode": "full" if full else "portfolio", "lang": lang,
-                                "counts": CV_COUNTS, "papers": 4, "projects": 3, "directions": 3,
-                                "selectedVisible": 0 if full else 7,
+                                "counts": CV_COUNTS, "previews": 0, "directions": 3,
+                                "diagramVisible": not full,
                                 "recordsVisible": CV_ITEMS if full else 0, "opened": 5 if full else 0,
-                                "overflow": 0, "duplicateIds": [], "deadSelections": [], "badProfileLinks": []}
+                                "overflow": 0, "duplicateIds": [], "removedSectionLinks": 0, "badProfileLinks": []}
                     if seen != expected:
                         fail(where, "portfolio/CV content or visibility differs", json.dumps(seen, ensure_ascii=False))
-                    # Selected copies must never duplicate the complete publication list on paper.
+                    # Printing keeps every career record and omits the overview diagram.
                     page.emulate_media(media="print")
-                    printed = page.locator('.selected-paper:visible, .selected-project:visible').count()
-                    if printed or page.locator('#cv-content .item:visible').count() != CV_ITEMS:
-                        fail(where + " print", "selected copies printed or canonical records missing")
+                    if page.locator('#research-directions').is_visible() or page.locator('#cv-content .item:visible').count() != CV_ITEMS:
+                        fail(where + " print", "overview printed or canonical records missing")
                     page.emulate_media(media="screen")
                     count += 1
                 # The full CV return link preserves the current language and reaches the portfolio.
@@ -927,23 +921,24 @@ def check_portfolio_routes(browser, base, findings):
                     fail(where + " return", "Research overview link lost mode or language")
                 ctx.close()
 
-    # Exercise all seven selected items as real links, in each language. The
-    # target's disclosure must open, and its heading must land unobscured.
+    # Removing previews must not remove their complete records or break the
+    # previously shared deep links. Check all seven records in both languages.
+    targets = ['#cv-work-' + slug for slug in (
+        'gaia-design-principles', 'press-start-to-continue', 'toward-ludic-ai',
+        'game-accessibility-preferences', 'inclusive-game-ai', 'haenyeo-legacy',
+        'data-quality-engine')]
     for lang, path in (("en", "/"), ("ko", "/ko.html")):
         ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
         page = ctx.new_page()
-        page.goto(base + path, wait_until="load")
-        targets = page.locator('.selected-paper h3 a, .selected-project h3 a').evaluate_all(
-            "els => els.map(a => a.getAttribute('href'))")
         for href in targets:
-            page.goto(base + path, wait_until="load")
-            page.locator('.portfolio-only h3 a[href="%s"]' % href).click()
+            page.goto(base + path + href, wait_until="load")
+            page.evaluate("() => document.fonts.ready")
             target = page.locator(href)
             if not target.is_visible():
-                fail(path + href, "selected item did not reveal its complete record")
+                fail(path + href, "deep link did not reveal its complete record")
             missed = landed_on(page, href[1:])
             if missed:
-                fail(path + href, "selected item did not land on the record", missed)
+                fail(path + href, "deep link did not land on the record", missed)
             count += 1
         ctx.close()
     return count

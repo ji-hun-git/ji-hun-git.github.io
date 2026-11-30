@@ -6,7 +6,7 @@ This repository publishes Jihun Chae's bilingual research portfolio and CV.
   Student affiliation at KAIST. Play, accessibility and participatory research
   are substantive research domains, not the boundary of the research identity.
 - `index.html` is the canonical bilingual career record. Keep stable record IDs.
-  Generate selected previews with `tools/build_portfolio.py`, Korean with
+  Generate the research overview with `tools/build_portfolio.py`, Korean with
   `tools/build_ko_page.py`, and public CVs with `tools/build_cv.py --pdf`, in that
   order. Do not independently edit generated copies.
 - Verify new claims against original publications, official event information
@@ -24,8 +24,9 @@ This repository publishes Jihun Chae's bilingual research portfolio and CV.
   carries dates (2026–Present). Do not promote Student to Candidate.
 - Use natural English and Korean. Avoid self-evaluative superlatives, repeated
   technology lists, invented metrics and middle-dot punctuation in new prose.
-- Preserve complete career records in the Full CV. Selected work is editorial
-  navigation, not a replacement for the complete list.
+- Preserve complete career records in the Full CV. The research overview contains
+  the identity diagram; selected publication and project previews were removed
+  at the owner's request.
 - Keep Bookshelf and Simulations disabled unless the owner asks otherwise.
   Disabled files are still public: synchronize their factual content too.
 - Review desktop/mobile, both languages/themes, keyboard, reduced motion,
