@@ -95,7 +95,7 @@ repository. Only explicitly public final CV files belong in `cv/`.
 
 The two public language pages have canonical/hreflang links, Person/ProfilePage
 structured data, a sitemap and a shared social image. CV print editions use
-`noindex` and canonical links to the relevant portfolio language. Keep the visible
+`noindex` and self-referencing canonical links. Keep the visible
 role, structured data, descriptions, footer date and sitemap dates consistent.
 An existing Google verification tag is retained; account verification and index
 status require separate Search Console access.
