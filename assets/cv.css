@@ -1331,6 +1331,14 @@ body.ko .pub-group-n::after {
     display: block !important;
     content-visibility: visible !important;
   }
+  /* Printing may begin during an expand/collapse transition, without a
+     beforeprint event. Paper always gets the complete natural-height body. */
+  .section-body {
+    height: auto !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    transition: none !important;
+  }
   .item,
   .item:first-child,
   .pub-group-title + .item,

@@ -11,7 +11,7 @@
          hash here; static_checks.py prints it. frame-ancestors cannot be set
          from a meta tag. -->
     <meta
-      content="default-src 'self'; script-src 'self' 'sha256-HQlTWZhkVEi6tOjBA1BNdzAATBwrDc7MbeSRGf0omWU='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-7prHQNWF1yuHYcSW/4EO47lO2E6PdyWXTKMdOKz3E4U='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
       http-equiv="Content-Security-Policy"
     />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -215,13 +215,12 @@
       rel="stylesheet"
     />
 
-    <link href="assets/site.css?v=132-20261130a" rel="stylesheet" />
-    <link href="assets/cv.css?v=132-20261130a" rel="stylesheet" />
+    <link href="assets/site.css?v=133-20261130a" rel="stylesheet" />
+    <link href="assets/cv.css?v=133-20261130a" rel="stylesheet" />
     <!--
-      Before switching the bookshelf back on: assets/project-library/work.js
-      still holds older facts that the CV has since corrected against the
-      owner's CV (DQM dates and role, award names, the Cofathon track, and
-      Education). Bring work.js in line with this page first.
+      Bookshelf stays disabled. Its public source is synchronized with this
+      career record; keep work.js current when updating the canonical page.
+      Publishing the bookshelf requires the owner's explicit direction.
     -->
     <script>
       // BOOKSHELF_ENABLED is the one switch for the bookshelf (library view).
@@ -308,13 +307,13 @@
         }
         const style = document.createElement("link");
         style.rel = "stylesheet";
-        style.href = "assets/project-library/library.css?v=132-20261130a";
+        style.href = "assets/project-library/library.css?v=133-20261130a";
         style.setAttribute("blocking", "render");
         document.head.append(style);
         const scripts = [
-          "assets/project-library/work.js?v=132-20261130a",
-          "assets/project-library/project-icons.js?v=132-20261130a",
-          "assets/project-library/library.js?v=132-20261130a",
+          "assets/project-library/work.js?v=133-20261130a",
+          "assets/project-library/project-icons.js?v=133-20261130a",
+          "assets/project-library/library.js?v=133-20261130a",
         ];
         for (const src of scripts) {
           const hint = document.createElement("link");
@@ -2300,6 +2299,6 @@
         </main>
       </div>
     </div>
-    <script defer="" src="assets/site.js?v=132-20261130a"></script>
+    <script defer="" src="assets/site.js?v=133-20261130a"></script>
   </body>
 </html>
