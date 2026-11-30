@@ -107,6 +107,7 @@
       // The name starts with the visible "JC", so saying it finds the link.
       [".site-brand", "JC, Jihun Chae home", "JC, 채지훈 홈"],
       [".site-navigation", "Main navigation", "주 메뉴"],
+      [".profile-actions", "Research and CV", "연구와 이력서"],
       ["#pubFilter", "Filter publications by year", "연도별 논문 필터"],
     ].forEach(([selector, en, korean]) => {
       document
@@ -118,6 +119,7 @@
       document
         .querySelector(".site-brand")
         ?.setAttribute("href", ko ? "ko.html" : "./");
+    document.querySelector(".portfolio-return")?.setAttribute("href", ko ? "ko.html" : "./");
     document.querySelectorAll(".new-tab").forEach((cue) => {
       cue.textContent = newTab[ko ? "ko" : "en"];
       cue.lang = cueLang(ko);
@@ -209,11 +211,15 @@
       section: button.closest("section"),
     }))
     .filter((fold) => fold.body && fold.section);
-  const LANDING_OPEN = new Set(); // all sections folded on landing
+  const fullCV = params.get("view") === "cv";
+  const LANDING_OPEN = new Set(fullCV ? folds.map((fold) => fold.section.id) : []);
   const isOpen = (fold) =>
     fold.button.getAttribute("aria-expanded") === "true";
   let foldsReady = false;
+  const bodyAnimationCleanup = new WeakMap();
   const clearBodyAnim = (body) => {
+    bodyAnimationCleanup.get(body)?.();
+    bodyAnimationCleanup.delete(body);
     body.classList.remove("is-animating", "is-animating-in");
     body.style.height = "";
     body.style.opacity = "";
@@ -241,6 +247,7 @@
       clearBodyAnim(body);
     };
     body.addEventListener("transitionend", done);
+    bodyAnimationCleanup.set(body, () => body.removeEventListener("transitionend", done));
   };
   const animateCollapse = (body, after) => {
     clearBodyAnim(body);
@@ -261,6 +268,7 @@
       after();
     };
     body.addEventListener("transitionend", done);
+    bodyAnimationCleanup.set(body, () => body.removeEventListener("transitionend", done));
   };
   const setOpen = (fold, open, opts = {}) => {
     const animate = opts.animate ?? foldsReady;
@@ -291,9 +299,12 @@
   // itself). True when it was folded, so the caller knows the layout moved.
   const openFor = (target) => {
     const fold = target && folds.find((f) => f.section.contains(target));
-    if (!fold || isOpen(fold)) return false;
-    setOpen(fold, true);
-    return true;
+    if (!fold) return false;
+    const moved = !isOpen(fold) || fold.body.classList.contains("is-animating");
+    // Fragment scrolling measures the final layout. Expanding from zero height
+    // after that measurement leaves the destination below the viewport.
+    setOpen(fold, true, { instant: true });
+    return moved;
   };
   {
     // A link such as ?view=cv#publications or #cv-work-<slug> (?work=<slug>

@@ -57,6 +57,7 @@ KOREAN_ATTRIBUTES = (
     ("aria-label", "Profile", "프로필"),
     ("aria-label", "JC, Jihun Chae home", "JC, 채지훈 홈"),
     ("aria-label", "Main navigation", "주 메뉴"),
+    ("aria-label", "Research and CV", "연구와 이력서"),
     ("aria-label", "Filter publications by year", "연도별 논문 필터"),
 )
 
@@ -394,6 +395,9 @@ def build(text):
                        lambda t: '<span id="langLabel">%s</span>' % BUTTON_IN_KOREAN["label"])
     text = replace_tag(text, r'<a\b[^>]*?\sclass="site-brand"[^>]*>', "home link (.site-brand)",
                        lambda t: set_attr(t, "href", PAGE_URL["ko"].rsplit("/", 1)[1]))
+    if 'class="portfolio-return"' in text:
+        text = replace_tag(text, r'<a\b[^>]*?\sclass="portfolio-return"[^>]*>',
+                           "portfolio return link", lambda t: set_attr(t, "href", "ko.html"))
     text = korean_attributes(text)
     text = korean_only(text)
 

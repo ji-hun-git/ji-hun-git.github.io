@@ -176,7 +176,7 @@ try:
         # The old portfolio URL redirects to the site root: the bookshelf when it
         # is switched on, the CV while it is off.
         if bookshelf_enabled():
-            expect(page.locator('.catalog-row')).to_have_count(37)
+            expect(page.locator('.catalog-row')).to_have_count(39)
         else:
             expect(page.locator('#cv-start')).to_be_visible()
             expect(page.locator('#pubItems .cv-paper-heading')).to_have_count(21)

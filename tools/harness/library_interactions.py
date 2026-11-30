@@ -22,7 +22,7 @@ try:
             errors = []
             page.on('pageerror', lambda error: errors.append(str(error)))
             page.goto(base + BOOKSHELF, wait_until='networkidle')
-            expect(page.locator('.catalog-row')).to_have_count(37)
+            expect(page.locator('.catalog-row')).to_have_count(39)
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), 'Horizontal overflow'
             # Reader mode was removed: button must not exist (EN or KO).
             assert page.get_by_role('button', name='Reader mode', exact=True).count() == 0
@@ -34,12 +34,12 @@ try:
             page.locator('[data-filter="publication"]').click()
             expect(page.locator('.catalog-row')).to_have_count(21)
             page.locator('[data-filter="award"]').click()
-            expect(page.locator('.catalog-row')).to_have_count(10)
+            expect(page.locator('.catalog-row')).to_have_count(12)
             search = page.get_by_role('searchbox')
             search.fill('nonexistent-query-abc')
             expect(page.locator('.catalog-empty')).to_be_visible()
             page.get_by_role('button', name='Clear filters', exact=True).click()
-            expect(page.locator('.catalog-row')).to_have_count(37)
+            expect(page.locator('.catalog-row')).to_have_count(39)
             search.fill('GAIA')
             assert page.locator('.catalog-row').count() >= 3
             search.fill('')
@@ -80,7 +80,7 @@ try:
             assert page.locator('dialog').evaluate('(el)=>el.getAnimations().length===0'), 'Dialog animated unexpectedly'
             page.keyboard.press('Escape')
             assert not errors, errors
-            results.append({'viewport':width,'records':37,'filters':'pass','language':'pass','dialog':'pass','readerModeRemoved':'pass','errors':errors})
+            results.append({'viewport':width,'records':39,'filters':'pass','language':'pass','dialog':'pass','readerModeRemoved':'pass','errors':errors})
             page.close()
         page=browser.new_page(viewport={'width':1280,'height':800}, reduced_motion='reduce')
         page.goto(base+'/?work=gaia-design-principles',wait_until='networkidle')

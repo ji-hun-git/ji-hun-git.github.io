@@ -34,6 +34,11 @@ jobs:
         run: python -m playwright install --with-deps chromium
       - name: Test diagnostic privacy
         run: python -m unittest discover -s tools/harness -p "test_*.py"
+      - name: Check generated portfolio and CV editions
+        run: |
+          python tools/build_portfolio.py --check
+          python tools/build_ko_page.py --check
+          python tools/build_cv.py --check
       - name: Check source and release stamps
         run: python tools/harness/static_checks.py
       - name: Audit browser layouts and accessibility

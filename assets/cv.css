@@ -3,6 +3,120 @@
    column and photo widths), hairline colours and optical offsets, each said
    so where it stands. The page's cool grey ground is in site.css, which
    the 404 page shares. */
+/* Research overview and CV share records; the overview surfaces selected work. */
+.research-statement {
+  margin-top: var(--space-4);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+  max-width: 72ch;
+}
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-6);
+  margin: var(--space-4) 0 var(--space-8);
+  font-size: var(--fs-13);
+  font-weight: var(--fw-strong);
+}
+.profile-actions a, .text-link {
+  display: inline-block;
+  padding-block: var(--space-2);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.portfolio-return { display: none !important; }
+html[data-mode="full"] .portfolio-only,
+html[data-mode="full"] .full-cv-action,
+html[data-mode="full"] .profile-actions a[href="#selected-publications"] { display: none; }
+html[data-mode="full"] .portfolio-return { display: inline-block !important; }
+.research-directions, .selected-work {
+  margin-bottom: var(--space-8);
+  scroll-margin-top: var(--space-4);
+}
+.research-directions h2, .selected-work h2 {
+  font: var(--fw-strong) var(--t-section) / var(--lh-title) var(--sans);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--line);
+}
+.research-directions > p {
+  margin-top: var(--space-3);
+  font-size: var(--fs-16);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+}
+.research-directions dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: var(--space-4) 0 0;
+}
+.research-directions dt {
+  font-size: var(--fs-13);
+  font-weight: var(--fw-strong);
+  line-height: var(--lh-text);
+}
+.research-directions dd {
+  margin: var(--space-1) 0 0;
+  font-size: var(--fs-13);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+}
+.selected-paper, .selected-project {
+  padding-block: var(--space-4);
+  border-bottom: 1px solid var(--line);
+}
+.selection-meta {
+  font-size: var(--fs-13);
+  line-height: var(--lh-text);
+  color: var(--meta);
+  margin-bottom: var(--space-2);
+}
+.selected-paper h3, .selected-project h3 {
+  font: var(--fw-strong) var(--t-citation) / var(--lh-title) var(--sans);
+}
+.selected-paper h3 a, .selected-project h3 a {
+  display: block;
+  min-height: 44px;
+  padding-block: var(--space-2);
+}
+.selected-paper .pub-value {
+  margin-top: var(--space-2);
+  font-size: var(--fs-16);
+  line-height: var(--lh-body);
+  color: var(--ink-soft);
+}
+.text-link {
+  margin-top: var(--space-2);
+  font-size: var(--fs-13);
+}
+.institutional-role, .activity-note {
+  font-size: var(--fs-13);
+  line-height: var(--lh-text);
+  color: var(--meta);
+  margin-top: var(--space-3);
+}
+.activity-label {
+  font: var(--fw-strong) var(--fs-16) / var(--lh-title) var(--sans);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-6);
+  margin-top: var(--space-6);
+}
+.p-logo.p-wordmark {
+  width: 84px;
+  height: 48px;
+  object-fit: contain;
+  background: #fff;
+  padding: var(--space-1);
+}
+@media (max-width: 760px) {
+  .sidebar .side-label, .sidebar .side-list { display: none; }
+  .sidebar .divider:has(+ .side-label) { display: none; }
+  .research-directions dl { grid-template-columns: 1fr; gap: var(--space-3); }
+}
+@media print {
+  .portfolio-only, .profile-actions { display: none !important; }
+}
 /* One frame for the header (site.css) and the CV: the page margin equals the
    column gutter at every width. */
 #cv-start {
@@ -74,7 +188,7 @@
    the label. */
 /* Display: the page's h1. */
 .name {
-  font: 700 var(--fs-28) / var(--lh-heading) var(--display);
+  font: var(--fw-strong) var(--fs-28) / var(--lh-heading) var(--sans);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   margin-bottom: var(--space-2);
@@ -210,7 +324,7 @@ body.ko .cv-eyebrow {
 /* Display: the page's h1 is the name in the sidebar, at the same size; the
    overview heading does not outrank it. */
 .cv-overview h2 {
-  font: 700 var(--fs-28) / var(--lh-heading) var(--display);
+  font: var(--fw-strong) var(--fs-28) / var(--lh-heading) var(--sans);
   letter-spacing: 0.02em;
   text-transform: uppercase;
   text-wrap: balance;
@@ -345,7 +459,7 @@ body.ko .caps summary {
 /* Section title. */
 .section-title {
   position: relative;
-  font: 700 var(--t-section) / var(--lh-heading) var(--display);
+  font: var(--fw-strong) var(--t-section) / var(--lh-heading) var(--sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
   border-bottom: 1px solid var(--line);
@@ -401,7 +515,7 @@ html:not(.cv-folds) .section-toggle {
    number. A title too long for the row wraps beside its number, not below. */
 .section-title .num {
   flex: none;
-  font: 500 var(--fs-13) / var(--lh-control) var(--sans);
+  font: var(--fw-strong) var(--fs-13) / var(--lh-control) var(--sans);
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
   letter-spacing: 0.06em;
@@ -430,7 +544,7 @@ html:not(.cv-folds) .section-toggle {
 @media screen {
   /* Until site.js has folded the sections (the <head> script sets this),
      their contents stay out of the first paint. */
-  html.cv-folding .section-body:not(#projects-body, #awards-body) {
+  html.cv-folding:not([data-mode="full"]) .section-body {
     display: none;
   }
   /* A link to a section or an entry (the <head> script adds cv-landing):
@@ -443,13 +557,13 @@ html:not(.cv-folds) .section-toggle {
   }
   /* Folded, the five headings read as a numbered list of contents: each row
      keeps its hairline, and no gap opens between the rows. */
-  html.cv-folding .content > section:not(#projects, #awards),
+  html.cv-folding:not([data-mode="full"]) .content > section,
   .content > section:has(> .section-body[hidden]) {
     margin-bottom: 0;
   }
   /* Folded, the last row's hairline closes the list: the footer adds no
      second rule (two hairlines never stack). */
-  html.cv-folding .site-footer,
+  html.cv-folding:not([data-mode="full"]) .site-footer,
   .content > section:last-of-type:has(> .section-body[hidden]) + .site-footer {
     border-top: 0;
     padding-top: 0;
@@ -476,7 +590,7 @@ html:not(.cv-folds) .section-toggle {
     width: 9px;
     height: 9px;
     margin-top: -7px;
-    border: solid #c5c5c5;
+    border: solid var(--meta);
     border-width: 0 2px 2px 0;
     transform: rotate(45deg);
     opacity: 0.92;
@@ -487,7 +601,7 @@ html:not(.cv-folds) .section-toggle {
     top: calc(var(--space-3) + 0.65em);
   }
   html.cv-folds .section-toggle[aria-expanded="true"]::after,
-  html.cv-folding:not(.cv-folds) :is(#projects, #awards) .section-toggle::after,
+  html.cv-folding[data-mode="full"] .section-toggle::after,
   .caps[open] summary::after {
     margin-top: -1px;
     transform: rotate(-135deg);
@@ -599,12 +713,15 @@ html:not(.cv-folds) .section-toggle {
    section (html's scroll-padding-top plus the entry's own top padding): the
    margin takes back the difference between the entry's padding and a
    heading row's. */
+#cv-content > section {
+  scroll-margin-top: var(--space-1);
+}
 .item {
   scroll-margin-top: calc(var(--space-4) - var(--entry-pad));
 }
 .item:first-child,
 #education .item {
-  scroll-margin-top: 0;
+  scroll-margin-top: var(--space-1);
 }
 /* An entry is focused only as a link's landing place (it is no Tab stop):
    no ring around the whole entry then. */
@@ -799,7 +916,7 @@ html:not(.cv-folds) .section-toggle {
   font-variant-numeric: tabular-nums;
   font-feature-settings: "tnum" 1;
   letter-spacing: 0.02em;
-  line-height: 1;
+  line-height: var(--lh-control);
 }
 /* The summary leads straight into the first year: the year's own 32px. */
 .pub-summary {
@@ -814,9 +931,9 @@ html:not(.cv-folds) .section-toggle {
   /* Margin lifts the year box off the previous item hairline; pad keeps glyphs clear */
   margin: var(--space-2) 0 0;
   padding: var(--space-4) 0 var(--space-3);
-  font-family: var(--display);
+  font-family: var(--sans);
   font-size: var(--t-entry);
-  font-weight: 700;
+  font-weight: var(--fw-strong);
   line-height: var(--lh-heading);
   letter-spacing: 0.06em;
   font-variant-numeric: tabular-nums;
@@ -873,6 +990,7 @@ body.ko .pub-group-n::after {
   #publications .item,
   #publications .pub-group-title + .item {
     padding-top: calc(var(--entry-pad) + var(--space-2));
+    scroll-margin-top: calc(-1 * var(--space-1));
   }
 }
 /* Citation title: the paper's h4. Selected by class: the heading element is
@@ -1283,10 +1401,15 @@ body.ko .pub-group-n::after {
     break-after: avoid;
   }
   .site-footer {
-    margin-top: var(--space-5);
-    padding-top: var(--space-4);
+    display: block;
+    margin-top: var(--space-3);
+    padding-top: var(--space-2);
     break-before: avoid;
+    break-inside: avoid;
   }
+  .site-footer > span { display: block; }
+  .site-footer .ft-contact { display: none; }
+  .activity-label, .activity-note { break-after: avoid; }
   .ft-contact {
     margin-bottom: 0;
   }
@@ -1357,7 +1480,7 @@ body.ko .pub-group-n::after {
 }
 a.arrow-link .arrow,
 .arrow {
-  color: #d0d0d0;
+  color: var(--ink-soft);
   opacity: 0.95;
 }
 

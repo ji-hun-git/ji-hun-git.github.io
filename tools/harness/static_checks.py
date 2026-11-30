@@ -1454,6 +1454,12 @@ def check_css_tokens(files, cfg):
             findings += cannot_run("css-tokens", rel)
             continue
         text = read_text(rel)
+        # @font-face descriptors name the weights contained in a font file.
+        # CSS custom properties are not valid here; only style declarations
+        # below those descriptors must use the site's role tokens.
+        text = re.sub(r"@font-face\s*\{[^}]*\}",
+                      lambda m: "".join("\n" if c == "\n" else " " for c in m.group(0)),
+                      text, flags=re.S)
         for prop, value, at in css_declarations(text):
             if prop.startswith("--") or (rel, prop, value) in TOKEN_EXEMPT:
                 continue

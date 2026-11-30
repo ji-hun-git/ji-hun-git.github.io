@@ -64,6 +64,9 @@
   margin-bottom: 10px;
 }
 .catalog-filters {
+  --ink: #24332f;
+  --muted: #58675d;
+  color: var(--ink);
   display: flex;
   gap: 2px;
   flex-wrap: wrap;
@@ -99,6 +102,9 @@
   color: inherit;
 }
 .catalog-search {
+  --ink: #24332f;
+  --muted: #58675d;
+  color: var(--ink);
   width: 248px;
   max-width: 100%;
 }
@@ -450,6 +456,14 @@ html.catalog-reading {
   overflow: hidden;
 }
 #work-detail {
+  /* The reader and its WebGL texture share a light paper surface in both themes. */
+  --ink: #24332f;
+  --ink-soft: #4b585e;
+  --muted: #58675d;
+  --meta: #58675d;
+  --accent: #2d4c3b;
+  --line: #d3d8d0;
+  color-scheme: light;
   position: fixed;
   inset: 0;
   margin: auto;

@@ -127,9 +127,15 @@ def korean_only_findings(page, label):
 
 
 CV_SECTIONS = ("projects", "awards", "education", "publications", "patents")
-# The sections the CV opens with (site.js LANDING_OPEN); the rest are folded.
-LANDING_OPEN = ("projects", "awards")
-LANDING_ITEMS = 16  # 6 in Research and development, 10 in Awards
+CV_COUNTS = {"projects": 6, "awards": 12, "education": 4, "publications": 21, "patents": 2}
+CV_ITEMS = sum(CV_COUNTS.values())
+# The portfolio shows selected work first. The full CV query opens every record.
+LANDING_OPEN = ()
+LANDING_ITEMS = 0
+
+
+def initial_sections(path):
+    return CV_SECTIONS if "view=cv" in path else LANDING_OPEN
 
 # Every CV section open, with its button saying so (FOLDS_OPEN) -- a function,
 # not an expression string: see PAPERS_READY below.
@@ -436,27 +442,28 @@ MAIN_COLUMN = """() => {
 # The overview copy above the sections, and the five headings.
 FOLDED_LANDING = {
     "en": {
-        "overview": ["Curriculum vitae", "Human-centered AI",
-                     "Building and researching interactive systems that connect people and AI."],
-        "caps": ["Methods and tools"],
-        "titles": ["Research and development", "Awards and selections", "Education",
-                   "Publications", "Patents and certifications"],
+        "overview": ["Research profile", "Human-Centered AI",
+                     "I study how AI can adapt to people’s abilities and contexts while preserving their agency.",
+                     "My work connects field research and participatory design with interactive AI systems and empirical evaluation. Play and accessibility are central settings for studying how people understand, shape and use AI assistance."],
+        "caps": ["Methods and Tools"],
+        "titles": ["Research and Projects", "Honors, Awards and Activities", "Education",
+                   "Publications", "Patents and Certifications"],
     },
     "ko": {
-        "overview": ["이력서", "인간 중심 AI", "사람과 AI를 잇는 인터랙티브 시스템 연구·개발"],
+        "overview": ["연구 소개", "인간 중심 AI",
+                     "다양한 능력과 맥락에 맞춰 적응하면서도 사람의 주도권을 지키는 AI를 연구합니다.",
+                     "현장 연구와 참여형 설계에서 출발해 인터랙티브 AI 시스템을 구현하고 실증 연구로 평가합니다. 놀이와 접근성은 사람들이 AI의 도움을 이해하고 조절하며 활용하는 방식을 탐구하는 중요한 연구 현장입니다."],
         "caps": ["방법과 도구"],
-        "titles": ["연구개발", "수상 및 선정", "학력", "논문", "특허 및 자격증"],
+        "titles": ["연구 및 프로젝트", "수상과 대외 활동", "학력", "논문", "특허 및 자격증"],
     },
 }
 
 
 def check_section_folds(browser, base, findings):
-    """The CV opens with R&D and Awards open and the other three sections folded.
+    """The research portfolio folds the complete record; ?view=cv opens it.
 
-    Why: the owner first asked (Oct 2026) for every section folded, then (11
-    Oct 2026) for Research and development and Awards to open on landing, so a
-    visitor sees the main work without a click; the overview's counter strip
-    stays gone. Folding must not cost anything: each
+    The November 2026 renewal puts selected research before the archival CV.
+    Folding must not cost anything: each
     heading is a real button (mouse, Enter, Space) whose aria-expanded tracks
     its section; sections open independently; a shared link
     (?view=cv#publications, #cv-work-<slug>, ?work=<slug> in
@@ -471,6 +478,17 @@ def check_section_folds(browser, base, findings):
 
     def expect_open(where, page, wanted, anchor=None):
         """Exactly the sections in `wanted` open, their buttons in step."""
+        # A real click runs a finite disclosure animation before hidden is set.
+        try:
+            page.wait_for_function("""(wanted) => [...document.querySelectorAll('#cv-content .section-toggle')].every((b) => {
+              const body = document.getElementById(b.getAttribute('aria-controls'));
+              const open = wanted.includes(b.closest('section').id);
+              return b.getAttribute('aria-expanded') === String(open) &&
+                body.getAttribute('hidden') === (open ? null : 'until-found') &&
+                !body.classList.contains('is-animating');
+            })""", arg=list(wanted), timeout=5000)
+        except Exception:
+            pass  # Report the actual per-section mismatch below.
         for fold in page.evaluate(FOLD_SUMMARY, anchor):
             want = fold["id"] in wanted
             if (fold["expanded"], fold["shown"], fold["hidden"]) != (
@@ -489,8 +507,7 @@ def check_section_folds(browser, base, findings):
         page.on("pageerror", lambda e: errors.append(str(e)))
         return page
 
-    # The landing: overview, the toolkit's summary, R&D and Awards open, and
-    # the other three sections folded.
+    # Portfolio landing: selected research visible and all canonical records folded.
     for lang, path in (("en", "/"), ("ko", "/ko.html")):
         for viewport, mobile in ((VIEWPORTS["desktop"], False), ({"width": 390, "height": 844}, True)):
             where = "%s@%d" % (path, viewport["width"])
@@ -511,7 +528,7 @@ def check_section_folds(browser, base, findings):
             if titles != want["titles"]:
                 fail(where, "the section headings read %r" % titles)
             if seen["items"] != LANDING_ITEMS:
-                fail(where, "%d entries show on landing, not the %d of R&D and Awards"
+                fail(where, "%d canonical entries show on landing, expected %d"
                      % (seen["items"], LANDING_ITEMS))
             if min(seen["rows"]) < 44:
                 fail(where, "a heading row is %dpx tall, under the 44px target" % min(seen["rows"]))
@@ -532,21 +549,23 @@ def check_section_folds(browser, base, findings):
         ctx = browser.new_context(viewport=VIEWPORTS["desktop"])
         page = new_page(ctx)
         page.goto(base + path, wait_until="load")
-        if not page.locator("#cv-work-inclusive-game-ai").is_visible():
-            fail(path, "the first R&D entry is not visible on landing")
+        if page.locator("#cv-work-inclusive-game-ai").is_visible():
+            fail(path, "the complete R&D record is unexpectedly open on portfolio landing")
         toggle(page, "projects").click()
-        expect_open(path + " click R&D", page, ("awards",))
+        expect_open(path + " click R&D", page, ("projects",))
         toggle(page, "projects").click()
-        expect_open(path + " click R&D again", page, ("projects", "awards"))
+        expect_open(path + " click R&D again", page, ())
         toggle(page, "publications").click()
-        expect_open(path + " click Publications", page, ("projects", "awards", "publications"))
+        expect_open(path + " click Publications", page, ("publications",))
         toggle(page, "projects").click()
-        expect_open(path + " fold R&D", page, ("awards", "publications"))
+        expect_open(path + " open R&D independently", page, ("projects", "publications"))
+        toggle(page, "projects").click()
+        expect_open(path + " fold R&D", page, ("publications",))
         toggle(page, "awards").focus()
         page.keyboard.press("Enter")
-        expect_open(path + " Enter on Awards", page, ("publications",))
+        expect_open(path + " Enter on Awards", page, ("publications", "awards"))
         page.keyboard.press("Space")
-        expect_open(path + " Space on Awards", page, ("publications", "awards"))
+        expect_open(path + " Space on Awards", page, ("publications",))
         if page.evaluate("() => document.activeElement?.closest('#awards .section-toggle') === null"):
             fail(path, "the Awards button lost focus while it toggled")
         # The far end of a row (the chevron) toggles too, and on the
@@ -555,11 +574,11 @@ def check_section_folds(browser, base, findings):
         box = heading.bounding_box()
         heading.click(position={"x": box["width"] - 10, "y": box["height"] / 2})
         expect_open(path + " click the end of the Education row", page,
-                    ("publications", "awards", "education"))
+                    ("publications", "education"))
         row = page.locator("#publications .section-head")
         box = row.bounding_box()
         row.click(position={"x": box["width"] - 10, "y": box["height"] / 2})
-        expect_open(path + " click the end of the Publications row", page, ("awards", "education"))
+        expect_open(path + " click the end of the Publications row", page, ("education",))
         if not page.evaluate("""() => {
               const link = document.querySelector('#publications .title-aside');
               link.scrollIntoView({ block: 'center', behavior: 'instant' });
@@ -582,7 +601,7 @@ def check_section_folds(browser, base, findings):
                                   ("/ko.html#cv-work-camouflage-effectiveness",
                                    "cv-work-camouflage-effectiveness", "projects")):
         page.goto(base + path, wait_until="load")
-        expect_open(path, page, LANDING_OPEN + (section,))
+        expect_open(path, page, initial_sections(path) + (section,))
         missed = landed_on(page, anchor)
         if missed:
             fail(path, "#%s was not scrolled into view" % anchor, missed)
@@ -591,7 +610,7 @@ def check_section_folds(browser, base, findings):
     link = page.locator("#" + page.evaluate(IN_PAGE_LINK, "#awards"))
     for attempt in ("a #awards link", "a #awards link again"):
         link.click()
-        expect_open("/ " + attempt, page, LANDING_OPEN)
+        expect_open("/ " + attempt, page, ("awards",))
         missed = landed_on(page, "awards")
         if missed:
             fail("/ " + attempt, "#awards was not scrolled into view", missed)
@@ -608,6 +627,7 @@ def check_section_folds(browser, base, findings):
     if missed:
         fail("/ #education typed", "#education was not scrolled into view", missed)
     toggle(page, "awards").click()
+    expect_open("/ fold Awards before native fragment reveal", page, ("projects", "education"))
     page.evaluate("""() => document.getElementById('awards-body')
       .addEventListener('beforematch', () => { window.__beforematch = true; })""")
     page.evaluate("() => { location.hash = '#cv-work-krafton-fde-challenge'; }")
@@ -625,7 +645,9 @@ def check_section_folds(browser, base, findings):
     for path in ("/", "/ko.html"):
         page.close()  # a fresh load, not a same-page fragment change
         page = new_page(ctx)
-        page.goto(base + path + "#:~:text=Toward%20Ludic%20AI", wait_until="load")
+        # A selected-paper title is already visible in the portfolio; search
+        # a non-selected citation so this still tests revealing hidden content.
+        page.goto(base + path + "#:~:text=The%20identity%20and%20role%20of%20game%20NPCs", wait_until="load")
         try:
             page.wait_for_function("() => !document.getElementById('publications-body').hasAttribute('hidden')",
                                    timeout=5000)
@@ -651,7 +673,7 @@ def check_section_folds(browser, base, findings):
             .filter((el) => el.checkVisibility()).length,
         })""")
         page.emulate_media(media="screen")
-        if printed != {"bodies": 5, "items": 43, "headings": 5}:
+        if printed != {"bodies": 5, "items": CV_ITEMS, "headings": 5}:
             fail(path + " print", "folded sections do not print whole", json.dumps(printed))
         expect_open(path + " after print media", page, LANDING_OPEN + ("publications",))
         page.evaluate("() => dispatchEvent(new Event('beforeprint'))")
@@ -675,7 +697,7 @@ def check_section_folds(browser, base, findings):
           marks: [...document.querySelectorAll('.section-toggle')]
             .filter((b) => !['none', 'normal'].includes(getComputedStyle(b, '::after').content)).length,
         })""")
-        if raw != {"items": 43, "marks": 0}:
+        if raw != {"items": CV_ITEMS, "marks": 0}:
             fail(path + " without JavaScript", "not every entry shows, or a fold mark is drawn",
                  json.dumps(raw))
         count += 1
@@ -697,7 +719,7 @@ def check_section_folds(browser, base, findings):
           pointer: [...document.querySelectorAll('.section-toggle')]
             .filter((b) => getComputedStyle(b).cursor === 'pointer').length,
         })""")
-        if raw != {"items": 43, "marks": 0, "pointer": 0}:
+        if raw != {"items": CV_ITEMS, "marks": 0, "pointer": 0}:
             fail(path + " without site.js", "not every entry shows, or a dead fold control is drawn",
                  json.dumps(raw))
         count += 1
@@ -719,7 +741,7 @@ def check_section_folds(browser, base, findings):
             chevrons_up = page.evaluate("""(open) => [...document.querySelectorAll('.section-toggle')]
               .filter((b) => !open.includes(b.closest('section').id))
               .filter((b) => /^matrix\\(-0\\.7/.test(getComputedStyle(b, '::after').transform)).length""",
-                                        list(LANDING_OPEN))
+                                        list(initial_sections(path)))
             if chevrons_up:
                 fail(where, "%d heading(s) show an open chevron over a folded section" % chevrons_up)
             for route in held:
@@ -821,6 +843,92 @@ def check_section_folds(browser, base, findings):
     return count
 
 
+def check_portfolio_routes(browser, base, findings):
+    """Selected research is readable, linked to complete records, and absent in CV/print."""
+    def fail(where, message, detail=""):
+        findings.append({"level": "ERROR", "check": "portfolio-routes", "state": "portfolio-routes",
+                         "message": "%s: %s" % (where, message), "detail": detail})
+
+    count = 0
+    for lang, path in (("en", "/"), ("ko", "/ko.html")):
+        for width in (360, 390, 768, 1440, 1920):
+            for theme in ("light", "dark"):
+                ctx = browser.new_context(viewport={"width": width, "height": 900})
+                page = ctx.new_page()
+                for full in (False, True):
+                    route = path + ("?view=cv" if full else "")
+                    where = "%s@%d %s" % (route, width, theme)
+                    page.goto(base + route, wait_until="load")
+                    page.evaluate("(theme) => document.documentElement.dataset.theme = theme", theme)
+                    page.evaluate("() => document.fonts.ready")
+                    seen = page.evaluate("""() => ({
+                      mode: document.documentElement.dataset.mode,
+                      lang: document.documentElement.lang,
+                      counts: Object.fromEntries(['projects','awards','education','publications','patents']
+                        .map(id => [id, document.querySelectorAll('#' + id + ' .item').length])),
+                      papers: document.querySelectorAll('#selected-publications .selected-paper:has(h3 a)').length,
+                      projects: document.querySelectorAll('#selected-projects .selected-project:has(h3 a)').length,
+                      directions: document.querySelectorAll('#research-directions dt').length,
+                      selectedVisible: [...document.querySelectorAll('.selected-paper, .selected-project')]
+                        .filter(el => el.checkVisibility()).length,
+                      recordsVisible: [...document.querySelectorAll('#cv-content .item')]
+                        .filter(el => el.checkVisibility()).length,
+                      opened: [...document.querySelectorAll('#cv-content .section-toggle')]
+                        .filter(el => el.getAttribute('aria-expanded') === 'true').length,
+                      overflow: Math.max(0, document.documentElement.scrollWidth - innerWidth),
+                      duplicateIds: [...document.querySelectorAll('[id]')].map(el => el.id)
+                        .filter((id, i, all) => all.indexOf(id) !== i),
+                      deadSelections: [...document.querySelectorAll('.selected-paper h3 a, .selected-project h3 a')]
+                        .map(a => ({href: a.getAttribute('href'), target: document.getElementById(a.hash.slice(1))}))
+                        .filter(x => !x.target?.matches('#cv-content .item')).map(x => x.href),
+                      badProfileLinks: [...document.querySelectorAll('.profile-actions a[href^="#"]')]
+                        .filter(a => a.checkVisibility() && !document.getElementById(a.hash.slice(1))?.checkVisibility())
+                        .map(a => a.getAttribute('href')),
+                    })""")
+                    expected = {"mode": "full" if full else "portfolio", "lang": lang,
+                                "counts": CV_COUNTS, "papers": 4, "projects": 3, "directions": 3,
+                                "selectedVisible": 0 if full else 7,
+                                "recordsVisible": CV_ITEMS if full else 0, "opened": 5 if full else 0,
+                                "overflow": 0, "duplicateIds": [], "deadSelections": [], "badProfileLinks": []}
+                    if seen != expected:
+                        fail(where, "portfolio/CV content or visibility differs", json.dumps(seen, ensure_ascii=False))
+                    # Selected copies must never duplicate the complete publication list on paper.
+                    page.emulate_media(media="print")
+                    printed = page.locator('.selected-paper:visible, .selected-project:visible').count()
+                    if printed or page.locator('#cv-content .item:visible').count() != CV_ITEMS:
+                        fail(where + " print", "selected copies printed or canonical records missing")
+                    page.emulate_media(media="screen")
+                    count += 1
+                # The full CV return link preserves the current language and reaches the portfolio.
+                page.locator('.portfolio-return').click()
+                page.wait_for_load_state("load")
+                if page.evaluate("document.documentElement.dataset.mode") != "portfolio" or \
+                        page.evaluate("document.documentElement.lang") != lang:
+                    fail(where + " return", "Research overview link lost mode or language")
+                ctx.close()
+
+    # Exercise all seven selected items as real links, in each language. The
+    # target's disclosure must open, and its heading must land unobscured.
+    for lang, path in (("en", "/"), ("ko", "/ko.html")):
+        ctx = browser.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+        page = ctx.new_page()
+        page.goto(base + path, wait_until="load")
+        targets = page.locator('.selected-paper h3 a, .selected-project h3 a').evaluate_all(
+            "els => els.map(a => a.getAttribute('href'))")
+        for href in targets:
+            page.goto(base + path, wait_until="load")
+            page.locator('.portfolio-only h3 a[href="%s"]' % href).click()
+            target = page.locator(href)
+            if not target.is_visible():
+                fail(path + href, "selected item did not reveal its complete record")
+            missed = landed_on(page, href[1:])
+            if missed:
+                fail(path + href, "selected item did not land on the record", missed)
+            count += 1
+        ctx.close()
+    return count
+
+
 def check_bookshelf_off(browser, base, public, findings):
     """With BOOKSHELF_ENABLED false, the site is the CV and only the CV.
 
@@ -888,9 +996,9 @@ def check_bookshelf_off(browser, base, public, findings):
                 urlsplit(u).path.rsplit("/", 1)[-1] for u in shelf_files))
         if "work=" in info["href"]:
             fail(state, "the ?work= link was not rewritten: %s" % info["href"])
-        # The link opens the section it points into, besides R&D and Awards.
+        # Full CV opens everything; a portfolio deep link opens its target only.
         for fold in page.evaluate(FOLD_SUMMARY, anchor):
-            want = fold["holdsTarget"] or fold["id"] in LANDING_OPEN
+            want = fold["holdsTarget"] or fold["id"] in initial_sections(url)
             if fold["expanded"] != want or fold["hidden"] != (
                     None if fold["expanded"] else "until-found"):
                 fail(state, "section #%s is %s" % (fold["id"], "open" if fold["expanded"] else "folded"),
@@ -1000,9 +1108,18 @@ def check_simulations_off(browser, public, findings):
 # The site header: what it holds, and how its text is set.
 HEADER_STATE = """() => {
   const header = document.querySelector('.site-header');
+  const visibleText = (node) => {
+    if (!node.textContent.trim() || !node.parentElement.checkVisibility()) return false;
+    // checkVisibility() includes the screen-reader-only theme label on phones.
+    for (let el = node.parentElement; el && el !== header; el = el.parentElement) {
+      const cs = getComputedStyle(el), box = el.getBoundingClientRect();
+      if (cs.clipPath === 'inset(50%)' && box.width <= 1 && box.height <= 1) return false;
+    }
+    return true;
+  };
   const baseline = (el) => {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, { acceptNode: (n) =>
-      n.textContent.trim() && n.parentElement.checkVisibility()
+      visibleText(n)
         ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP });
     const node = walker.nextNode();
     if (!node) return null;
@@ -1018,8 +1135,13 @@ HEADER_STATE = """() => {
     .map((el) => {
       const cs = getComputedStyle(el);
       const box = el.getBoundingClientRect();
+      const icon = [...el.querySelectorAll('.theme-icon')].find((i) => i.checkVisibility());
+      const iconBox = icon?.getBoundingClientRect();
       return { name: el.id || el.className, text: el.innerText.trim(), top: Math.round(box.top),
                height: Math.round(box.height), width: box.width, baseline: baseline(el),
+               centerY: box.top + box.height / 2,
+               iconCenterY: iconBox ? iconBox.top + iconBox.height / 2 : null,
+               accessibleName: el.getAttribute('aria-label'),
                size: cs.fontSize, family: cs.fontFamily, weight: cs.fontWeight,
                lineHeight: cs.lineHeight, color: cs.color, decoration: cs.textDecorationLine,
                background: cs.backgroundColor };
@@ -1094,7 +1216,8 @@ SPACE_SCALE = """() => {
 }"""
 
 
-# The sidebar's type, by tier (cv.css): the name at --fs-28; the role and the
+# The sidebar's type, by tier (cv.css): the name at --fs-28, --fs-24 on
+# phones, and --fs-20 at 320px; the role and the
 # school at --fs-16; below the first hairline the Focus label and list, the
 # contacts and "Get in touch" at --fs-13. The token values are read from the
 # page, so the check follows the browser's text size.
@@ -1107,8 +1230,10 @@ SIDEBAR_TYPE = """() => {
     probe.remove();
     return out;
   };
+  const nameToken = matchMedia('(max-width: 320px)').matches ? '--fs-20'
+    : matchMedia('(max-width: 760px)').matches ? '--fs-24' : '--fs-28';
   const tiers = {
-    name: { size: size('var(--fs-28)'), parts: ['.name'] },
+    name: { size: size('var(' + nameToken + ')'), parts: ['.name'] },
     identity: { size: size('var(--fs-16)'), parts: ['.role', '.org'] },
     'lists and actions': { size: size('var(--fs-13)'),
       parts: ['.side-label', '.side-list > div', '.contact-list a', '.button'] },
@@ -1132,6 +1257,9 @@ SIDEBAR_TYPE = """() => {
     if (got !== want) bad.push(text + ' is ' + got + ', its tier (' + name + ') is ' + want);
   }
   if (measured < 8) bad.push('only ' + measured + ' texts found in the sidebar');
+  const nameCase = getComputedStyle(document.querySelector('.name')).textTransform;
+  const expectedCase = document.body.classList.contains('ko') ? 'none' : 'uppercase';
+  if (nameCase !== expectedCase) bad.push('name casing is ' + nameCase + ', expected ' + expectedCase);
   return bad;
 }"""
 
@@ -1143,7 +1271,8 @@ def check_type_and_space(browser, base, findings):
     sticky section bar, later removed Reader mode entirely, and asked "why do
     everything look so different" / "check the golden rules for spacings".
     The header now holds the brand, the language link and the theme button,
-    the two controls set alike (size, family, weight, colour, box, baseline)
+    the two controls set alike (size, family, weight, colour, box, baseline),
+    with a centered icon and accessible label replacing theme text on phones,
     in one 76px row. Every visible text is on the six-size, two-weight,
     one-family, five-colour scale; every margin, padding and gap in the CV's
     columns is on the 4-point scale. At 1440, 900, 390 and 320px, in both
@@ -1169,7 +1298,7 @@ def check_type_and_space(browser, base, findings):
             state = page.evaluate(HEADER_STATE)
             sidebar = page.evaluate(SIDEBAR_TYPE)
             if sidebar:
-                fail(where, "the sidebar mixes sizes within a tier (28 name; 16 role and "
+                fail(where, "the sidebar mixes sizes within a tier (28/24/20 responsive name; 16 role and "
                      "school; 13 Focus, contacts and Get in touch)", " | ".join(sidebar[:5]))
             if state["removed"]:
                 fail(where, "removed controls are back: %s" % ", ".join(state["removed"]))
@@ -1186,10 +1315,19 @@ def check_type_and_space(browser, base, findings):
                 if brand["family"] != controls[0]["family"]:
                     fail(where, "the brand is set in %s, the controls in %s"
                          % (brand["family"], controls[0]["family"]))
-                baselines = [c["baseline"] for c in controls]
-                if None in baselines or max(baselines) - min(baselines) > 0.5:
+                baselines = [c["baseline"] for c in controls if c["baseline"] is not None]
+                if baselines and max(baselines) - min(baselines) > 0.5:
                     fail(where, "the header controls' text sits on different baselines: %s"
                          % baselines)
+                for control in controls:
+                    if control["baseline"] is not None:
+                        continue
+                    if not (control["name"] == "themeToggle" and width <= 430
+                            and control["accessibleName"] and control["iconCenterY"] is not None
+                            and control["width"] >= 44 and control["height"] >= 44
+                            and abs(control["iconCenterY"] - control["centerY"]) <= 0.5):
+                        fail(where, "a header control has neither visible text nor a centered, "
+                             "named theme icon with a 44px target: %s" % control["name"])
                 if len({item["top"] for item in state["items"]}) != 1 or state["height"] != 76:
                     fail(where, "the header is not one 76px row (%dpx; tops %s)"
                          % (state["height"], [i["top"] for i in state["items"]]))
@@ -1225,7 +1363,9 @@ LANGUAGE_STATE = """() => {
     lang: document.documentElement.lang,
     bodyKo: document.body.classList.contains('ko'),
     title: document.title,
-    name: document.querySelector('h1.name').innerText.trim(),
+    // Compare the visible authored name; innerText applies decorative uppercase.
+    name: [...document.querySelectorAll('h1.name [lang]')]
+      .filter((el) => el.checkVisibility()).map((el) => el.textContent.trim()).join(' '),
     label: document.getElementById('langLabel').textContent.trim(),
     buttonLang: button.lang,
     buttonName: button.getAttribute('aria-label'),
@@ -1492,6 +1632,8 @@ def run(states, viewports, headed=False):
                 reports["language-pages"] = {"counts": {"cases": check_language_pages(
                     browser, base, findings)}}
                 reports["section-folds"] = {"counts": {"cases": check_section_folds(
+                    browser, base, findings)}}
+                reports["portfolio-routes"] = {"counts": {"cases": check_portfolio_routes(
                     browser, base, findings)}}
                 reports["type-and-space"] = {"counts": {"cases": check_type_and_space(
                     browser, base, findings)}}
