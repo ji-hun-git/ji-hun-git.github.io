@@ -27,12 +27,12 @@ On Linux, install browser system dependencies with
 
 `index.html` is the bilingual career source. It contains 45 canonical records:
 6 projects, 12 awards/activities, 4 education entries, 21 publications and
-2 patents/certifications. Four selected publications and three selected projects
-are generated previews, not additional career records. The bookshelf contains
+2 patents/certifications. The research overview contains the identity diagram;
+selected publication and project previews have been removed. The bookshelf contains
 39 of those records; education and patents/certifications remain in the CV.
 
-The default English and Korean routes show the research overview and selected
-work. All five detailed sections start folded. `?view=cv` hides the previews and
+The default English and Korean routes show the research overview diagram.
+All five detailed sections start folded. `?view=cv` hides the overview and
 opens all five sections. Without JavaScript, every canonical entry is visible.
 Stable `#cv-work-*` and legacy `?work=<slug>` links open the containing section.
 The language link preserves the query and fragment. Printing includes the full
@@ -40,7 +40,7 @@ career and contact URLs, then restores the reader's previous disclosure state.
 
 The English source has Korean twins. `build_ko_page.py` removes the English twins
 for server-rendered Korean; do not edit `ko.html` directly. `build_portfolio.py`
-derives selected titles and summaries from canonical records. `build_cv.py`
+generates the bilingual research diagram. `build_cv.py`
 derives the public academic CVs and research engineer resume and validates their
 source fingerprints and PDF hashes. To intentionally rebuild those outputs:
 
@@ -63,7 +63,8 @@ python tools/build_og_card.py
   keyboard disclosures, focus, deep links, print state, missing/late JavaScript,
   enlarged text and disabled public routes. The portfolio route matrix covers
   360, 390, 768, 1440 and 1920px, both languages/themes and portfolio/full CV modes;
-  selected links must land on their canonical entries.
+  removed previews must stay absent and existing career links must still reach
+  their complete records.
 - `library_interactions.py`: all 39 development-preview book readers, filters,
   search, history, keyboard focus and navigation.
 - `rebuild_checks.py`: responsive CV and bookshelf routes and printed text
