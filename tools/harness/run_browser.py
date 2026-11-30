@@ -662,11 +662,25 @@ def check_section_folds(browser, base, findings):
         ctx = browser.new_context(viewport=VIEWPORTS["desktop"])
         page = new_page(ctx)
         page.goto(base + path, wait_until="load")
-        toggle(page, "publications").click()
+        # Freeze the opening at its first frame: printing cannot depend on
+        # whether this host renders a frame between the click and media change.
+        frozen = page.evaluate("""() => {
+          document.querySelector('#publications .section-toggle').click();
+          const body = document.getElementById('publications-body');
+          body.getAnimations().forEach((animation) => {
+            animation.pause();
+            animation.currentTime = 0;
+          });
+          return body.classList.contains('is-animating') && body.getBoundingClientRect().height === 0;
+        }""")
+        if not frozen:
+            fail(path + " print setup", "the opening transition was not frozen at zero height")
         page.emulate_media(media="print")
         printed = page.evaluate("""() => ({
           bodies: [...document.querySelectorAll('.section-body')]
-            .filter((b) => b.getBoundingClientRect().height > 0).length,
+            .filter((b) => b.getBoundingClientRect().height > 0 &&
+              b.getBoundingClientRect().height + 1 >= b.scrollHeight &&
+              getComputedStyle(b).opacity === '1').length,
           items: [...document.querySelectorAll('#cv-content .item')]
             .filter((el) => el.checkVisibility()).length,
           headings: [...document.querySelectorAll('.section-toggle')]
@@ -676,6 +690,12 @@ def check_section_folds(browser, base, findings):
         if printed != {"bodies": 5, "items": CV_ITEMS, "headings": 5}:
             fail(path + " print", "folded sections do not print whole", json.dumps(printed))
         expect_open(path + " after print media", page, LANDING_OPEN + ("publications",))
+        residue = page.evaluate("""() => [...document.querySelectorAll('.section-body')]
+          .filter((body) => body.classList.contains('is-animating') ||
+            ['height', 'opacity', 'overflow', 'transition'].some((key) => body.style[key]))
+          .map((body) => body.id)""")
+        if residue:
+            fail(path + " after print media", "disclosure animation state remains", ", ".join(residue))
         page.evaluate("() => dispatchEvent(new Event('beforeprint'))")
         expect_open(path + " beforeprint", page, CV_SECTIONS)
         page.evaluate("() => dispatchEvent(new Event('afterprint'))")

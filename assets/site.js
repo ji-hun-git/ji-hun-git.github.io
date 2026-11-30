@@ -244,10 +244,19 @@
       if (event && event.target !== body) return;
       if (event && event.propertyName && event.propertyName !== "height") return;
       body.removeEventListener("transitionend", done);
+      body.removeEventListener("transitioncancel", done);
+      clearTimeout(fallbackTimer);
       clearBodyAnim(body);
     };
+    // Coalesced style changes can finish without generating transition events.
+    const fallbackTimer = setTimeout(done, 480);
     body.addEventListener("transitionend", done);
-    bodyAnimationCleanup.set(body, () => body.removeEventListener("transitionend", done));
+    body.addEventListener("transitioncancel", done);
+    bodyAnimationCleanup.set(body, () => {
+      body.removeEventListener("transitionend", done);
+      body.removeEventListener("transitioncancel", done);
+      clearTimeout(fallbackTimer);
+    });
   };
   const animateCollapse = (body, after) => {
     clearBodyAnim(body);
@@ -264,11 +273,19 @@
       if (event && event.target !== body) return;
       if (event && event.propertyName && event.propertyName !== "height") return;
       body.removeEventListener("transitionend", done);
+      body.removeEventListener("transitioncancel", done);
+      clearTimeout(fallbackTimer);
       clearBodyAnim(body);
       after();
     };
+    const fallbackTimer = setTimeout(done, 380);
     body.addEventListener("transitionend", done);
-    bodyAnimationCleanup.set(body, () => body.removeEventListener("transitionend", done));
+    body.addEventListener("transitioncancel", done);
+    bodyAnimationCleanup.set(body, () => {
+      body.removeEventListener("transitionend", done);
+      body.removeEventListener("transitioncancel", done);
+      clearTimeout(fallbackTimer);
+    });
   };
   const setOpen = (fold, open, opts = {}) => {
     const animate = opts.animate ?? foldsReady;
