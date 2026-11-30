@@ -2250,8 +2250,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "4시간 이내에 단독 개발하고 블라인드 심사를 위해 제출한 AI 애플리케이션입니다.",
         },
         evidence: {
-          en: "Placed in the top 3 as a solo entrant.",
-          ko: "개인 참가로 Top 3 선정.",
+          en: "Selected as a Top 3 finalist (solo entrant).",
+          ko: "개인 참가로 상위 3위 이내(Top 3)에 선정.",
         },
       },
       palette: "award",
@@ -2266,8 +2266,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       editorial: {
         verifiedResult: {
-          en: "Placed in the top 3 in the KRAFTON Forward Deployed Engineer track at Cofathon: AI Native Battlegrounds. The hiring-linked hackathon tested problem definition and application development with AI; KRAFTON hosted the event with CJ Olive Young as domain partner and OpenAI as technology partner.",
-          ko: "Cofathon: AI Native Battlegrounds의 크래프톤 FDE(Forward Deployed Engineer) 트랙에서 Top 3에 선정되었다. AI를 활용한 문제 정의와 애플리케이션 구현 역량을 평가하는 채용 연계 해커톤으로, 크래프톤이 주최하고 CJ올리브영이 도메인 파트너, OpenAI가 기술 파트너로 참여했다.",
+          en: "Selected as a Top 3 finalist in the KRAFTON Forward Deployed Engineer track at Cofathon: AI Native Battlegrounds. The hiring-linked hackathon tested problem definition and application development with AI; KRAFTON hosted the event with CJ Olive Young as domain partner and OpenAI as technology partner.",
+          ko: "Cofathon: AI Native Battlegrounds의 크래프톤 FDE(Forward Deployed Engineer) 트랙에서 상위 3위 이내(Top 3)에 선정되었다. AI를 활용한 문제 정의와 애플리케이션 구현 역량을 평가하는 채용 연계 해커톤으로, 크래프톤이 주최하고 CJ올리브영이 도메인 파트너, OpenAI가 기술 파트너로 참여했다.",
         },
         selectionContext: {
           en: "Host: KRAFTON. Domain partner: CJ Olive Young. Technology partner: OpenAI.",
