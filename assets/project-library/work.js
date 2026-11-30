@@ -2227,7 +2227,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "krafton-fde-challenge",
-      sourceIndex: 1,
+      sourceIndex: 2,
       shortTitle: {
         en: "Top 3 Solo Finalist",
         ko: "개인 참가 Top 3",
@@ -2293,7 +2293,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "icdr-2026-ai-hackathon",
-      sourceIndex: 11,
+      sourceIndex: 1,
       shortTitle: {
         en: "ICDR AI Hackathon",
         ko: "ICDR AI 해커톤",
@@ -2327,13 +2327,13 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "AI",
       spineVenue: "ICDR",
       awardName: {
-        en: "AI Hackathon for People with Disabilities — ICDR 2026 (KSCDR), Riyadh",
-        ko: "장애인 AI 해커톤 — ICDR 2026 (KSCDR), 리야드",
+        en: "AI Hackathon for People with Disabilities — ICDR 2026 (KSCDR), Riyadh, Saudi Arabia",
+        ko: "장애인 AI 해커톤 — ICDR 2026 (KSCDR), 사우디아라비아 리야드",
       },
       editorial: {
         verifiedResult: {
-          en: "Developed an AI accessibility solution for the AI Hackathon for People with Disabilities, organized by the King Salman Center for Disability Research alongside ICDR 2026 in Riyadh. Boeing Saudi Arabia was the strategic sponsor.",
-          ko: "리야드에서 열린 ICDR 2026 연계 장애인 AI 해커톤에서 AI 접근성 솔루션을 개발했다. King Salman Center for Disability Research가 주최하고 Boeing Saudi Arabia가 전략 후원사로 참여한 행사다.",
+          en: "Developed an AI accessibility solution for the AI Hackathon for People with Disabilities, organized by the King Salman Center for Disability Research alongside ICDR 2026 in Riyadh, Saudi Arabia. Boeing Saudi Arabia was the strategic sponsor.",
+          ko: "사우디아라비아 리야드에서 열린 ICDR 2026 연계 장애인 AI 해커톤에서 AI 접근성 솔루션을 개발했다. King Salman Center for Disability Research가 주최하고 Boeing Saudi Arabia가 전략 후원사로 참여한 행사다.",
         },
         selectionContext: {
           en: "Organizer: King Salman Center for Disability Research. Strategic sponsor: Boeing Saudi Arabia.",
@@ -2359,7 +2359,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "game-society-best-presentation",
-      sourceIndex: 2,
+      sourceIndex: 3,
       shortTitle: {
         en: "Accessible AI Paper Award",
         ko: "접근성 AI 논문상",
@@ -2425,7 +2425,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "edu40-ta-excellence",
-      sourceIndex: 3,
+      sourceIndex: 4,
       shortTitle: {
         en: "Education4.0 Q First Place",
         ko: "Education4.0 Q 최우수상",
@@ -2491,7 +2491,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "asan-climate-tech-team",
-      sourceIndex: 4,
+      sourceIndex: 5,
       shortTitle: {
         en: "Climate-Tech Venture Selection",
         ko: "기후테크 창업팀 선정",
@@ -2557,7 +2557,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "pohang-media-facade-camp",
-      sourceIndex: 5,
+      sourceIndex: 6,
       shortTitle: {
         en: "Underwater Media Art",
         ko: "수중 미디어 아트",
@@ -2623,7 +2623,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "eye-tracking-vr-research-award",
-      sourceIndex: 6,
+      sourceIndex: 7,
       shortTitle: {
         en: "Eye-Tracking VR Excellence",
         ko: "시선 추적 VR 우수상",
@@ -2689,7 +2689,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "watchers-metaverse-excellence",
-      sourceIndex: 7,
+      sourceIndex: 8,
       shortTitle: {
         en: "Watchers VR Excellence",
         ko: "Watchers VR 우수상",
@@ -2755,7 +2755,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "esg-ar-encouragement-prize",
-      sourceIndex: 8,
+      sourceIndex: 9,
       shortTitle: {
         en: "Glean Startup Award",
         ko: "Glean 창업 수상",
@@ -2821,7 +2821,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "cynophobia-vr-research-award",
-      sourceIndex: 9,
+      sourceIndex: 10,
       shortTitle: {
         en: "VR Exposure Research Award",
         ko: "VR 노출 연구 수상",
@@ -2887,7 +2887,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "db-snubiz-startup-challenge",
-      sourceIndex: 10,
+      sourceIndex: 11,
       shortTitle: {
         en: "Top 14 Global Startup Finalist",
         ko: "글로벌 창업 본선 14팀",
