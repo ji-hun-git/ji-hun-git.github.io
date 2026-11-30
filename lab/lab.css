@@ -1,4 +1,7 @@
 :root {
+  color-scheme: light;
+  --control-bg: #e9eee6;
+  --accent: #305843;
   --paper: #f7f8f5;
   --paper-raised: #ffffff;
   --paper-sunken: #e9eee6;

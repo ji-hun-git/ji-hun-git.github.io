@@ -1,0 +1,19 @@
+{
+  "generator": "tools/build_cv.py",
+  "source": "index.html",
+  "print_stylesheet": "assets/print-cv.css",
+  "editions": {
+    "jihun-chae-academic-en": {
+      "html_sha256": "e1d62a61d449c7380a7bcb220b904f7c9494cd899c12718ea97645cfa704496e",
+      "pdf_sha256": "ffe382c4fd90e7344548f8acae0d1ac1d5027fd2609e490a3014afa4edf5b964"
+    },
+    "jihun-chae-academic-ko": {
+      "html_sha256": "209f61612ada6ff07ec0e0b1faa34cd95aae7c82aa915289c3319f6473e570e5",
+      "pdf_sha256": "017026ecc7eb08055e433d84899602902a2bc66c6f3951cee6a2f365701973b0"
+    },
+    "jihun-chae-research-engineer-en": {
+      "html_sha256": "b7c71d2067303dd4d9fd398cd78eed50168f82684b01df41a18f0aa7d097e4f2",
+      "pdf_sha256": "24f307ea86d92c24e9616888093c7a975fb78ec444381c2454ab323830ebe645"
+    }
+  }
+}

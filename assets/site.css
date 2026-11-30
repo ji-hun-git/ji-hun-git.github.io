@@ -7,14 +7,7 @@
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: Barlow;
-  src: url("https://cdn.jsdelivr.net/fontsource/fonts/barlow@5.2.5/latin-500-normal.woff2") format("woff2");
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+
 @font-face {
   font-family: Barlow;
   src: url("https://cdn.jsdelivr.net/fontsource/fonts/barlow@5.2.5/latin-600-normal.woff2") format("woff2");
@@ -23,30 +16,9 @@
   font-display: swap;
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-@font-face {
-  font-family: Barlow;
-  src: url("https://cdn.jsdelivr.net/fontsource/fonts/barlow@5.2.5/latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("https://cdn.jsdelivr.net/fontsource/fonts/barlow-condensed@5.2.5/latin-600-normal.woff2") format("woff2");
-  font-weight: 600;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Barlow Condensed";
-  src: url("https://cdn.jsdelivr.net/fontsource/fonts/barlow-condensed@5.2.5/latin-700-normal.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
+
+
+
 /* The one source of the site's type, colour and spacing values: cv.css and
    the rules below use these tokens, never literals (static_checks.py checks).
    404.html loads this file alone, so the tokens live here. */
@@ -254,7 +226,7 @@ button:active {
   transform: translateY(1px);
 }
 :focus-visible {
-  outline: 2px solid #cfcfcf;
+  outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
 img {
@@ -522,10 +494,9 @@ html[data-view="library"] .library-return {
   :root,
   body,
   body.ko,
-  body,
   html[data-view="cv"] body {
-    background: #141414;
-    color: black;
+    background: var(--paper);
+    color: var(--ink);
   }
   .site-header,
   .skip-link,
@@ -603,7 +574,7 @@ body {
 #themeToggle {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: var(--space-2);
   min-height: 44px;
   min-width: 44px;
   justify-content: center;
@@ -612,8 +583,8 @@ body {
 #themeToggle .theme-to-dark {
   display: none;
   align-items: center;
-  gap: 0.35rem;
-  line-height: 1;
+  gap: var(--space-2);
+  line-height: var(--lh-control);
 }
 html[data-theme="dark"] #themeToggle .theme-to-light,
 html[data-theme="light"] #themeToggle .theme-to-dark {
@@ -650,7 +621,7 @@ html[data-theme="dark"] .theme-icon-sun {
   }
 }
 .theme-label {
-  font-size: var(--fs-13, 0.8125rem);
+  font-size: var(--fs-13);
 }
 @media (max-width: 390px) {
   .theme-label {
@@ -711,5 +682,47 @@ html, body {
 @media (max-width: 360px) {
   .site-controls > :last-child {
     margin-right: 0;
+  }
+}
+
+/* Print uses paper colors and point-sized type independently of the saved theme. */
+@media print {
+  html,
+  html[data-theme],
+  body,
+  body.ko {
+    color-scheme: light;
+    --ink: #111111;
+    --ink-soft: #303030;
+    --meta: #454545;
+    --muted: #454545;
+    --accent: #111111;
+    --on-ink: #ffffff;
+    --paper: #ffffff;
+    --card: #ffffff;
+    --band: #ffffff;
+    --line: #cccccc;
+    --fs-13: 9pt;
+    --fs-16: 10pt;
+    --fs-18: 11pt;
+    --fs-20: 12pt;
+    --fs-24: 14pt;
+    --fs-28: 18pt;
+    --lh-body: 1.4;
+    --lh-text: 1.35;
+    --space-1: 3px;
+    --space-2: 6px;
+    --space-3: 9px;
+    --space-4: 12px;
+    --space-5: 15px;
+    --space-6: 18px;
+    --space-8: 24px;
+  }
+  html,
+  html[data-theme],
+  html[data-view] body,
+  body.ko {
+    background: var(--paper);
+    color: var(--ink);
   }
 }

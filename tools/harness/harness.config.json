@@ -104,7 +104,8 @@
     "paths": {
       "assets/project-library/bookshelf-og.png": "Bookshelf link-preview image. Unused while BOOKSHELF_ENABLED is false in index.html; kept for when the bookshelf is switched back on.",
       "assets/og-card.jpg": "Text-only social preview (no portrait). Replaces profile/jihun-chae-card.jpg.",
-      "assets/profile/REMOVED.md": "Note that face portrait assets were removed from the public site."
+      "assets/profile/REMOVED.md": "Note that face portrait assets were removed from the public site.",
+      "assets/logos/sk.svg": "Historical SK symbol preserved; the current Pre-SKALA entry uses official SK AX and SK hynix wordmarks."
     }
   },
   "ignore_paths": {

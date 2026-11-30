@@ -27,30 +27,31 @@ normalize = lambda el: ' '.join(el.get_text(' ', strip=True).split())
 # Edits the owner made to a venue line since the baseline (2026-10-11: the
 # preprint label reads "(Preprint)", without "not peer reviewed").
 VENUE_EDITS = {'Research Square [Preprint; not peer reviewed].': 'Research Square (Preprint).'}
-for selector in ['.paper-title', '.pub-role', '.venue', '#patents .item']:
+for selector in ['#publications .paper-title', '#publications .pub-role',
+                 '#publications .venue', '#patents .item']:
     before = [normalize(e) for e in old.select(selector)]
-    if selector == '.venue':
+    if selector == '#publications .venue':
         before = [VENUE_EDITS.get(v, v) for v in before]
     assert before == [normalize(e) for e in new.select(selector)], selector
-# Education is pinned to the owner's own CV (supplied 2026-09-30), which dated
-# each degree and corrected two of them (B.Eng. dual degrees, not "B.A.";
-# undergraduate studies at Ateneo, not a degree). Exact text, both languages:
+# The owner's 2026-11-30 revision keeps dates only on the current Ph.D.
+# entry. Degree names remain pinned to the supplied CV: B.Eng. dual degrees,
+# and undergraduate studies at Ateneo, not a degree. Exact bilingual text:
 # (title EN, title KO, meta EN, meta KO) per entry, in page order.
 KAIST_EN, KAIST_KO = 'Korea Advanced Institute of Science and Technology (KAIST)', '한국과학기술원 (KAIST)'
 EDUCATION = [
     (KAIST_EN, KAIST_KO,
-     '2026 – present | Ph.D. Student, Graduate School of Culture Technology',
+     '2026–Present | Ph.D. Student, Graduate School of Culture Technology',
      '2026 ~ 현재 | 문화기술대학원 박사과정'),
     (KAIST_EN, KAIST_KO,
-     '2024 – 2026 | M.S. in Culture Technology | Advisor: Prof. Young Yim Doh',
-     '2024 ~ 2026 | 문화기술학 석사 | 지도교수 도영임'),
+     'M.S. in Culture Technology | Advisor: Prof. Young Yim Doh',
+     '문화기술학 석사 | 지도교수 도영임'),
     ('Handong Global University', '한동대학교',
-     '2018 – 2024 | B.Eng. in ICT Convergence and B.Eng. in Product Design (dual degrees)',
-     '2018 ~ 2024 | ICT융합 공학사, 제품디자인 공학사(복수 학위)'),
+     'B.Eng. in ICT Convergence and B.Eng. in Product Design (dual degrees)',
+     'ICT융합 공학사, 제품디자인 공학사(복수 학위)'),
     ('Ateneo de Manila University', '아테네오 데 마닐라 대학교',
-     '2016 – 2017 | Undergraduate studies in Applied Chemistry with Materials Science and Management',
+     'Undergraduate studies in Applied Chemistry with Materials Science and Management',
      # 재학 (enrolled), not 수학: beside a subject, 수학 reads as mathematics.
-     '2016 ~ 2017 | 응용화학(재료과학·경영 연계) 학부 과정 재학'),
+     '응용화학(재료과학·경영 연계) 학부 과정 재학'),
 ]
 education = new.select('#education .item')
 assert len(education) == len(EDUCATION), '#education .item count'
@@ -67,22 +68,33 @@ for item, expected in zip(education, EDUCATION):
 # headings' ids stay, so #projects ... #patents still land.
 REMOVED_NAVIGATION = {'#projects', '#awards', '#education', '#publications', '#patents',
                       'laboratory.html'}
-assert {a['href'] for a in old.select('a[href]')} - REMOVED_NAVIGATION <= {a['href'] for a in new.select('a[href]')}
+# The patent now points to the verified granted record rather than its
+# earlier application publication; its displayed bibliographic text is kept.
+LINK_UPDATES = {
+    'https://patents.google.com/patent/KR20240081703A':
+        'https://patents.google.com/patent/KR102867922B1',
+}
+expected_links = {LINK_UPDATES.get(a['href'], a['href']) for a in old.select('a[href]')}
+assert expected_links - REMOVED_NAVIGATION <= {a['href'] for a in new.select('a[href]')}
 assert all(new.select_one('[id="%s"]' % href[1:]) for href in REMOVED_NAVIGATION if href.startswith('#'))
 assert not new.select('a[href*="laboratory"]')
-assert len(new.select('.item')) == 43
+# Preserve all 45 current canonical career records; previews are not new records.
+assert len(new.select('.item')) == 45
 # The same venue edit, and the eArticle link labelled "Article" like the rest.
 CITATION_EDITS = dict(VENUE_EDITS, **{'eArticle ↗': 'Article ↗'})
-for before, after in zip(old.select('#pubItems .item-desc'), new.select('#pubItems .item-desc')):
+old_citations = old.select('#pubItems .item-desc')
+new_citations = new.select('#pubItems .item-desc')
+assert len(old_citations) == len(new_citations) == 21
+for before, after in zip(old_citations, new_citations):
     was = normalize(before)
     for a, b in CITATION_EDITS.items():
         was = was.replace(a, b)
     assert was == normalize(after), 'Citation changed'
-solo = normalize(new.select_one('#awards .item'))
-assert 'Solo' in solo and '개인 참가' in solo and '단독' in solo
+solo = normalize(new.select_one('#cv-work-krafton-fde-challenge'))
+assert 'Solo' in solo and '개인 참가' in solo
 assert not re.search(r'\bteams?\b|3팀|25개 팀', solo, re.I)
-assert len(new.select('.pub-value [lang="en"]')) == 21
-assert len(new.select('.pub-value [lang="ko"]')) == 21
+assert len(new.select('#publications .pub-value [lang="en"]')) == 21
+assert len(new.select('#publications .pub-value [lang="ko"]')) == 21
 
 NO_WEBGL = "const get=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(type,...args){return type.includes('webgl')?null:get.call(this,type,...args)}"
 PRESERVE = "const get=HTMLCanvasElement.prototype.getContext; HTMLCanvasElement.prototype.getContext=function(type,options){return get.call(this,type,type==='webgl2'?{...options,preserveDrawingBuffer:true}:options)}"

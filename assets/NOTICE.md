@@ -46,7 +46,9 @@ text monogram instead of a logo file.
 - Skonec Entertainment: diamond symbol from the official skonec.com header logo SVG, trademark of Skonec Entertainment Co., Ltd.; nominative identification of an award host or sponsor.
 - Seoul National University (Business School): official emblem file from the SNU UI page (snu.ac.kr), registered trademark of Seoul National University; nominative identification of an award host or sponsor.
 - DB Kim Jun-gi Culture Foundation: symbol from the official DB Group CI Archive SVG (ci.dbgroup.co.kr), trademark of DB Inc.; nominative identification of an award host or sponsor.
-- SK AX and SK hynix: SK Happiness Wings symbol from the SK logo SVG on Wikimedia Commons ("SK_logo.svg", sourced from SK Group's CI page; wordmark removed), trademark of SK Inc.; organizer and sponsor named in the Pre-SKALA site footer (2026pre-skala.co.kr) and the official Linkareer flyer; nominative identification of an award host or sponsor.
+- SK AX: unmodified official wordmark, https://www.skax.co.kr/wp-content/uploads/logo-1.svg (retrieved 2026-11-30). Identifies the Pre-SKALA organizer.
+- SK hynix: unmodified English CI JPG from the official newsroom media library, https://news.skhynix.co.kr/sk-hynix_ci_en/ (retrieved 2026-11-30). Identifies the Pre-SKALA sponsor. Each trademark remains the property of its owner.
+- The older sk.svg symbol is retained as a historical asset and is not used in the current award entry.
 
 ## Other assets
 

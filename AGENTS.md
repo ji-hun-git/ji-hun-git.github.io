@@ -1,0 +1,41 @@
+# Portfolio maintenance
+
+This repository publishes Jihun Chae's bilingual research portfolio and CV.
+
+- Lead with Human-Centered AI and human-AI interaction. Show the current Ph.D.
+  Student affiliation at KAIST. Play, accessibility and participatory research
+  are substantive research domains, not the boundary of the research identity.
+- `index.html` is the canonical bilingual career record. Keep stable record IDs.
+  Generate selected previews with `tools/build_portfolio.py`, Korean with
+  `tools/build_ko_page.py`, and public CVs with `tools/build_cv.py --pdf`, in that
+  order. Do not independently edit generated copies.
+- Verify new claims against original publications, official event information
+  and the owner's evidence. Distinguish user-confirmed facts from independently
+  checked facts in private review notes. Preserve official titles and author order.
+- Distinguish conference papers, extended abstracts, journal articles, theses
+  and presentations. Describe exploratory evidence without causal claims.
+- Awards start with the recognition, then the event's purpose and organizer.
+  Distinguish organizer, sponsor, funder and collaborator. Participation is an
+  activity, not an award or a finalist selection. Never invent a reason for an award.
+- For hackathon entries, publish only approved award facts and public event
+  context. Do not add undisclosed project ideas, implementation, architecture
+  or internal judging details to public copy or commit metadata.
+- Education keeps existing schools and degrees; only the current Ph.D. entry
+  carries dates (2026–Present). Do not promote Student to Candidate.
+- Use natural English and Korean. Avoid self-evaluative superlatives, repeated
+  technology lists, invented metrics and middle-dot punctuation in new prose.
+- Preserve complete career records in the Full CV. Selected work is editorial
+  navigation, not a replacement for the complete list.
+- Keep Bookshelf and Simulations disabled unless the owner asks otherwise.
+  Disabled files are still public: synchronize their factual content too.
+- Review desktop/mobile, both languages/themes, keyboard, reduced motion,
+  no-JavaScript, old fragment URLs, print and all generated PDF pages.
+  Automated accessibility checks are not a WCAG conformance certification.
+- Run the repository checks documented in `tools/harness/README.md`. Bump asset
+  versions and update CSP hashes and the stamp baseline when required.
+- Keep evidence, screenshots, drafts, backups and local paths outside the
+  repository. Only final, explicitly public CV outputs belong in `cv/`.
+- Use a GitHub noreply commit identity. Never change repository visibility,
+  rewrite published Git history, delete branches or change licensing without
+  explicit authorization. Verify the actual Pages deployment before reporting
+  a live update. Do not contact anyone or upload private research materials.
