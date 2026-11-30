@@ -1,0 +1,83 @@
+/* Printable editions share the authored records in index.html. */
+:root { color-scheme: light; --ink: #17222a; --muted: #4b5961; --accent: #234f49; }
+* { box-sizing: border-box; }
+html { font-size: 15px; }
+body { margin: 0; color: var(--ink); background: #e9edeb; font-family: Arial, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.48; }
+main { max-width: 860px; margin: 28px auto 50px; padding: 48px 56px; background: #fff; box-shadow: 0 8px 40px #17222a0b; }
+a { color: inherit; text-decoration-color: #75928e; text-underline-offset: 2px; overflow-wrap: anywhere; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.document-nav { max-width: 860px; margin: 24px auto 0; display: flex; gap: 12px 24px; flex-wrap: wrap; font-size: .86rem; }
+.document-header { border-bottom: 2px solid var(--accent); padding-bottom: 19px; margin-bottom: 23px; }
+.document-type { margin: 0 0 8px; color: var(--accent); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
+h1 { margin: 0 0 7px; font-family: Georgia, "Malgun Gothic", serif; font-weight: 500; font-size: 2.65rem; line-height: 1.12; letter-spacing: -.035em; }
+.profile { font-weight: 700; margin: 0 0 2px; }
+.academic-status { margin: 0; color: var(--muted); }
+.contacts { display: flex; flex-wrap: wrap; gap: 0 7px; margin-top: 9px; font-size: .79rem; }
+.research-statement { margin: 13px 0 0; font-size: .94rem; }
+.edition-scope { color: var(--muted); font-size: .77rem; margin: 9px 0 0; }
+.cv-section { margin: 22px 0 0; }
+h2 { margin: 0 0 12px; padding-bottom: 5px; border-bottom: 1px solid #c6d3cf; font-size: 1rem; color: var(--accent); letter-spacing: .025em; font-weight: 700; }
+.cv-entry { margin: 0 0 13px; }
+h3 { margin: 0 0 3px; font-size: .94rem; line-height: 1.4; font-weight: 700; }
+.entry-meta { margin: 0 0 5px; color: var(--muted); font-size: .79rem; line-height: 1.45; }
+.entry-description { margin: 0; font-size: .87rem; }
+.relationships { margin: 5px 0 0; color: var(--muted); font-size: .74rem; line-height: 1.4; }
+.relationships > span { font-weight: 700; }
+.citation { margin-bottom: 11px; padding-left: 23px; position: relative; }
+.citation .entry-description { font-size: .83rem; }
+.pub-n { position: absolute; left: 0; width: 19px; font-size: .75rem; color: var(--muted); }
+.pub-n::after { content: "."; }
+.pub-author-me { font-weight: 700; }
+.pub-link { font-size: .73rem; white-space: nowrap; }
+.pub-role { font-weight: 600; }
+.pub-tag { color: var(--muted); font-size: .76rem; }
+.year-heading { font-size: .8rem; margin: 16px 0 10px; color: var(--muted); }
+.activity-heading { margin: 20px 0 3px; color: var(--accent); font-size: .9rem; }
+.activity-note { margin: 0 0 8px; color: var(--muted); font-size: .77rem; }
+.methods p { margin: 0 0 5px; font-size: .8rem; }
+.document-footer { border-top: 1px solid #c6d3cf; margin-top: 24px; padding-top: 9px; font-size: .72rem; color: var(--muted); }
+.resume .relationships { display: none; }
+@media (max-width: 600px) {
+  body { background: #fff; }
+  main { margin: 0; padding: 28px 22px; box-shadow: none; }
+  .document-nav { padding: 0 22px; }
+  h1 { font-size: 2.3rem; }
+}
+@page { size: A4; margin: 15mm 16mm 18mm; }
+@media print {
+  html { font-size: 11.4px; }
+  body { background: #fff; line-height: 1.43; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  main { max-width: none; margin: 0; padding: 0; box-shadow: none; }
+  .document-nav { display: none; }
+  .document-header { padding-bottom: 12px; margin-bottom: 15px; }
+  .document-type { font-size: 8pt; }
+  h1 { font-size: 27pt; }
+  .profile, .academic-status { font-size: 9.3pt; }
+  .contacts { font-size: 8pt; }
+  .research-statement { font-size: 9pt; }
+  .cv-section { margin-top: 17px; }
+  h2 { font-size: 10.5pt; margin-bottom: 9px; break-after: avoid; }
+  h3 { font-size: 9.2pt; break-after: avoid; }
+  .cv-entry { break-inside: avoid; margin-bottom: 10px; }
+  .entry-meta { font-size: 8pt; }
+  .entry-description { font-size: 9pt; }
+  .relationships { font-size: 7.8pt; }
+  .citation .entry-description { font-size: 8.8pt; }
+  .pub-link { font-size: 7.7pt; }
+  .pub-role, .pub-tag { font-size: 8pt; }
+  .year-heading { font-size: 9pt; break-after: avoid; }
+  .activity-heading, .activity-note { break-after: avoid; }
+  .methods p { font-size: 8.4pt; }
+  .section-patents, .methods { break-inside: avoid; }
+  a { text-decoration: none; }
+  p { orphans: 3; widows: 3; }
+  .document-footer { font-size: 8pt; }
+  .resume .document-header { margin-bottom: 11px; }
+  .resume .cv-section { margin-top: 13px; }
+  .resume .cv-entry { margin-bottom: 8px; }
+  .resume .entry-description { font-size: 8.8pt; }
+  .resume .section-education .cv-entry { margin-bottom: 5px; }
+  .resume .section-education h3 { display: inline; font-size: 8.7pt; }
+  .resume .section-education .entry-meta { display: inline; }
+  .resume .section-education .entry-meta::before { content: " | "; }
+}

@@ -55,10 +55,10 @@ class IntegrityGuardTests(unittest.TestCase):
         self.assertTrue(self.errors(checks.check_bilingual_pairs))
 
     def test_counter_strip_that_comes_back(self):
-        self.edit("index.html", '          </header>\n          <details class="caps">',
+        self.edit("index.html", '          </header>\n          <nav class="profile-actions"',
                   '            <nav class="cv-index" aria-label="CV overview"><a href="#projects">'
                   '<strong>6</strong>R&amp;D projects</a></nav>\n'
-                  '          </header>\n          <details class="caps">')
+                  '          </header>\n          <nav class="profile-actions"')
         self.assertTrue(self.errors(checks.check_cv_sections))
 
     def test_section_shipped_folded(self):
@@ -79,7 +79,12 @@ class IntegrityGuardTests(unittest.TestCase):
         self.assertTrue(self.errors(checks.check_cv_sections))
 
     def test_publication_without_an_author_role(self):
-        self.edit("index.html", '<span class="pub-role"', '<span class="pub-rolex"')
+        path = self.tmp / "index.html"
+        text = path.read_text(encoding="utf-8")
+        start = text.index('<section class="section" id="publications">')
+        self.assertIn('<span class="pub-role"', text[start:])
+        text = text[:start] + text[start:].replace('<span class="pub-role"', '<span class="pub-rolex"', 1)
+        path.write_text(text, encoding="utf-8")
         self.assertTrue(self.errors(checks.check_publication_roles))
 
     def test_simulations_link_put_back_while_switched_off(self):

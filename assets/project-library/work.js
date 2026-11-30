@@ -23,7 +23,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         artifact: {
           en: "A game-grounded RAG agent with text and voice interaction, optional visual context, logging, and an operator workflow.",
-          ko: "게임 지식 기반 RAG, 텍스트·음성 상호작용, 선택형 시각 맥락, 기록, 운영 워크플로를 갖춘 에이전트입니다.",
+          ko: "게임 지식 기반 RAG, 텍스트, 음성 상호작용, 선택형 시각 맥락, 기록, 운영 워크플로를 갖춘 에이전트입니다.",
         },
         evidence: {
           en: "Across the project, we conducted in-depth interviews with approximately 30 participants and surveys of approximately 200 participants recruited through partner organizations; design principles were published at ACM IUI 2026.",
@@ -37,7 +37,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         responsibility: {
           en: "As lead student researcher, I connect field research, requirements, system design, prototyping, evaluation, and publication. My direct work includes interviews, interaction design, RAG and multimodal implementation, data analysis, and research synthesis.",
-          ko: "학생연구원 총괄로서 현장 연구부터 요구사항 도출, 시스템 설계, 프로토타이핑, 평가, 논문화까지 연결합니다. 인터뷰, 상호작용 설계, RAG·멀티모달 구현, 데이터 분석, 연구 종합을 직접 수행했습니다.",
+          ko: "학생연구원 총괄로서 현장 연구부터 요구사항 도출, 시스템 설계, 프로토타이핑, 평가, 논문화까지 연결합니다. 인터뷰, 상호작용 설계, RAG, 멀티모달 구현, 데이터 분석, 연구 종합을 직접 수행했습니다.",
         },
         evaluation: {
           en: "Across the project, we conducted in-depth interviews with approximately 30 participants and surveys of approximately 200 participants recruited through partner organizations.",
@@ -49,7 +49,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         lesson: {
           en: "Accessible assistance depends on matching what the system can perceive, communicate, and do to each player's needs.",
-          ko: "접근성을 높이려면 시스템의 인식·표현·실행 방식을 각 플레이어의 필요에 맞춰야 합니다.",
+          ko: "접근성을 높이려면 시스템의 인식, 표현, 실행 방식을 각 플레이어의 필요에 맞춰야 합니다.",
         },
         problem: {
           en: "Players with disabilities encounter barriers to accessing information, perceiving game state, and entering commands. A text-based assistant can introduce new barriers when it conflicts with screen readers, input needs, or the pace of play.",
@@ -57,7 +57,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         build: {
           en: "I developed a domain-grounded research assistant with game-specific knowledge, RAG, text and voice interaction, optional visual context, interaction logging, and an operator workflow for studies and iteration.",
-          ko: "게임별 지식과 RAG, 텍스트·음성 상호작용, 선택적 화면 맥락, 상호작용 로그, 연구 운영 도구를 결합한 도메인 특화 어시스턴트를 개발했습니다.",
+          ko: "게임별 지식과 RAG, 텍스트, 음성 상호작용, 선택적 화면 맥락, 상호작용 로그, 연구 운영 도구를 결합한 도메인 특화 어시스턴트를 개발했습니다.",
         },
         decision: {
           en: "I organized assistance around the barrier occurring in the moment: Explainer for information, Reader for perception, and Surrogate for player-authorized execution. This makes modality and player agency part of the system architecture.",
@@ -69,11 +69,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         outcomeSystem: {
           en: "A working GAIA research platform and a modular development roadmap for the Explainer, Reader, and Surrogate roles.",
-          ko: "작동하는 GAIA 연구 플랫폼과 Explainer·Reader·Surrogate 역할별 후속 개발 로드맵을 마련했습니다.",
+          ko: "작동하는 GAIA 연구 플랫폼과 Explainer, Reader, Surrogate 역할별 후속 개발 로드맵을 마련했습니다.",
         },
         outcomeEvidence: {
-          en: "The studies identified the value of information support, mismatches in how guidance is presented, and the burden of entering commands. Findings led to publications at CHI, IUI, HCI Korea, and Korean journals and conferences.",
-          ko: "연구를 통해 정보 지원의 가치, 안내 방식의 불일치, 명령 입력 부담을 확인했습니다. 결과는 CHI·IUI·HCI Korea와 국내 학술지·학회 발표로 이어졌습니다.",
+          en: "The work has led to an IUI conference paper, a CHI Extended Abstract, and publications in Korean journals and conferences.",
+          ko: "연구 결과는 IUI 학술대회 논문, CHI 확장 초록, 국내 학술지 논문과 학술대회 발표로 이어졌습니다.",
         },
         outcomeValue: {
           en: "The project connects KAIST research with disability communities, the National Rehabilitation Center, game-industry partners, and international accessibility organizations.",
@@ -117,8 +117,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "데이터 품질 측정과 검증을 자동화하고 버전별 변경 이력을 관리하는 엔진입니다.",
         },
         evidence: {
-          en: "I tested the engine on enterprise data and documented module- and test-level results in a formal report.",
-          ko: "기업 데이터로 엔진을 시험하고 모듈·테스트 단위 결과를 공식 보고서에 정리했습니다.",
+          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          ko: "제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 DQM 기준 4개를 모두 충족했습니다.",
         },
       },
       editorial: {
@@ -127,12 +127,12 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "결과의 일관성과 검증 가능성, 재현성을 유지하면서 기업 데이터 품질 검증을 어떻게 자동화할 수 있을까?",
         },
         responsibility: {
-          en: "I independently built the DQM v1.0 engine within SKAIWORLDWIDE's 2024–2026 government-funded R&D project. I owned rule translation, architecture, implementation, version control, testing, and verification for the engine; the broader funded project remained a team effort.",
-          ko: "SKAIWORLDWIDE의 2024~2026년 정부 지원 R&D 과제에서 DQM v1.0 엔진을 단독 개발했습니다. 엔진 범위의 규칙 해석, 아키텍처, 구현, 버전 관리, 시험, 검증을 맡았으며 전체 과제는 팀 단위로 수행되었습니다.",
+          en: "As a freelance graph AI and data-quality developer at SKAIWORLDWIDE since April 2026, I independently designed and built DQM v1.0 within a government-funded R&D project.",
+          ko: "2026년 4월부터 스카이월드와이드의 프리랜서 그래프 AI 및 데이터 품질 개발자로 정부 지원 연구개발 과제의 DQM v1.0을 단독 설계하고 개발했습니다.",
         },
         evaluation: {
-          en: "The release was checked against real enterprise data and documented in a formal verification report.",
-          ko: "실제 기업 데이터로 릴리스를 검증하고 공식 검증 보고서에 기록했습니다.",
+          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          ko: "제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 DQM 기준 4개를 모두 충족했습니다.",
         },
         outcome: {
           en: "I prepared the version-controlled engine and its verification report for technical handoff.",
@@ -147,24 +147,24 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "운영 조직은 실제 데이터에 많은 품질 규칙을 적용해야 하지만 수작업 검사는 느리고 재현하기 어렵습니다. 확률적 모델은 그럴듯한 설명을 만들 수 있어도 고객이 필요로 하는 정확한 감사 추적성을 약화시킬 수 있습니다.",
         },
         build: {
-          en: "I built a versioned engine that applies deterministic rules and statistical checks to enterprise datasets, detects and corrects quality errors, infers structural relationships, and records reviewable results.",
-          ko: "기업 데이터에 결정론적 규칙과 통계 검사를 적용해 품질 오류를 탐지·보정하고 구조적 관계를 추론하며, 검토 가능한 결과를 기록하는 버전형 엔진을 구축했습니다.",
+          en: "Independently designed and built DQM v1.0, an inspection and correction workflow for the source tables behind an enterprise AI platform’s retrieval and graph services. Combined schema rules, statistical checks, and anomaly detection to identify errors and propose corrections, with uncertain cases routed to human review. The submitted software met all four criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          ko: "기업 AI 플랫폼의 검색과 그래프 서비스에 사용하는 원천 테이블을 점검하고 보정하는 DQM v1.0을 단독 설계하고 개발했다. 스키마 규칙, 통계 검사, 이상 탐지를 결합해 오류를 찾고 수정안을 제시하며, 불확실한 사례는 사람이 검토하도록 구성했다. 제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 4개 기준을 충족했다.",
         },
         decision: {
           en: "Where identical inputs needed to produce identical, inspectable outputs, I chose explicit rules and statistics over an LLM.",
           ko: "동일한 입력에 대해 동일하고 검토 가능한 결과가 필요한 구간에는 LLM 대신 명시적 규칙과 통계를 적용했습니다.",
         },
         validation: {
-          en: "I tested the engine on enterprise datasets and documented its behavior in a formal results report. My scope covered technical implementation and verification; final client acceptance was outside my role.",
-          ko: "기업 데이터셋으로 엔진을 시험하고 동작과 결과를 공식 보고서에 정리했습니다. 제 역할은 기술 구현과 검증까지였으며 최종 고객 인수는 담당 범위 밖이었습니다.",
+          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          ko: "제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 DQM 기준 4개를 모두 충족했습니다.",
         },
         outcomeSystem: {
           en: "A version-controlled verification engine, with a formal report documenting its results.",
           ko: "버전 관리형 검증 엔진과 검증 결과를 정리한 공식 보고서입니다.",
         },
         outcomeEvidence: {
-          en: "Each rule-level result can be reproduced and inspected instead of being accepted as an opaque model judgment.",
-          ko: "불투명한 모델 판단에 의존하지 않고 규칙별 결과를 재현하고 점검할 수 있도록 만들었습니다.",
+          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          ko: "제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 DQM 기준 4개를 모두 충족했습니다.",
         },
         outcomeValue: {
           en: "The engine provides an auditable foundation for recurring data-quality checks and future rule expansion.",
@@ -205,7 +205,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         artifact: {
           en: "A community-reviewed game concept, narrative, mechanics, visual journey, and care-centered design method.",
-          ko: "공동체가 검토한 게임 콘셉트·서사·메커니즘·비주얼 여정과 돌봄 중심 설계 방법입니다.",
+          ko: "공동체가 검토한 게임 콘셉트, 서사, 메커니즘, 비주얼 여정과 돌봄 중심 설계 방법입니다.",
         },
         evidence: {
           en: "Two workshop cycles involved six Haenyeo and one Haenam; participants refined mechanics and representation.",
@@ -227,7 +227,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         outcome: {
           en: "The work produced a community-reviewed game concept, narrative, mechanics, visual journey, and care-centered design method; a playable build remains future work.",
-          ko: "공동체가 검토한 게임 콘셉트·서사·메커니즘·시각적 여정과 돌봄 중심 설계 방법을 만들었으며 플레이 가능한 빌드는 후속 과제입니다.",
+          ko: "공동체가 검토한 게임 콘셉트, 서사, 메커니즘, 시각적 여정과 돌봄 중심 설계 방법을 만들었으며 플레이 가능한 빌드는 후속 과제입니다.",
         },
         problem: {
           en: "Jeju Haenyeo pass on ecological knowledge through diving, daily practice, and relationships across generations. Written records alone cannot fully convey how breathing, mutual responsibility, and environmental change shape that work.",
@@ -243,7 +243,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         validation: {
           en: "Evidence came from preparatory meetings, interviews with two senior Haenyeo, two participatory workshop cycles, a four-day design sprint, six Haenyeo plus one Haenam representing three villages and Jeju City, and consultation with Haenyeo Museum experts.",
-          ko: "사전 회의, 고령 해녀 2명 인터뷰, 2차례 참여형 워크숍, 4일 디자인 스프린트, 3개 마을·제주시를 대표한 해녀 6명과 해남 1명, 해녀박물관 전문가 자문으로 검증했습니다.",
+          ko: "사전 회의, 고령 해녀 2명 인터뷰, 2차례 참여형 워크숍, 4일 디자인 스프린트, 3개 마을, 제주시를 대표한 해녀 6명과 해남 1명, 해녀박물관 전문가 자문으로 검증했습니다.",
         },
         outcomeSystem: {
           en: "A community-reviewed game concept, narrative, mechanics, visual journey, and reusable care-centered design method.",
@@ -255,7 +255,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         outcomeValue: {
           en: "The community recognized shared ownership; the Haenyeo Museum identified value for education and international interpretation. A playable prototype remains future work.",
-          ko: "공동체는 공동 소유감을 확인했고 해녀박물관은 교육·국제 관람객 해설 도구의 가치를 확인했습니다. 플레이 가능한 프로토타입은 후속 과제입니다.",
+          ko: "공동체는 공동 소유감을 확인했고 해녀박물관은 교육, 국제 관람객 해설 도구의 가치를 확인했습니다. 플레이 가능한 프로토타입은 후속 과제입니다.",
         },
         lesson: {
           en: "Co-design required time to build trust, discuss differing interpretations, and let the community shape how its knowledge would be represented.",
@@ -292,7 +292,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Contributed to adaptive spatial rules and multimodal visual-haptic feedback within an international consortium.",
-          ko: "국제 컨소시엄에서 적응형 공간 규칙과 멀티모달 시각·햅틱 피드백에 기여했습니다.",
+          ko: "국제 컨소시엄에서 적응형 공간 규칙과 멀티모달 시각, 햅틱 피드백에 기여했습니다.",
         },
         artifact: {
           en: "A real-time XR interface that repositions virtual content around physical conditions.",
@@ -310,7 +310,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         responsibility: {
           en: "As a student researcher, I contributed to adaptive spatial behavior and visual-haptic feedback within an international research and industry consortium.",
-          ko: "학생연구원으로서 국제 산학 컨소시엄의 적응형 공간 동작과 시각·햅틱 피드백 연구에 기여했습니다.",
+          ko: "학생연구원으로서 국제 산학 컨소시엄의 적응형 공간 동작과 시각, 햅틱 피드백 연구에 기여했습니다.",
         },
         outcome: {
           en: "The project produced a real-time interface that repositions virtual content around physical conditions.",
@@ -318,11 +318,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         problem: {
           en: "Room geometry, obstacles, and user position change, while many XR layouts assume a stable calibrated space. That mismatch can reduce safety, reachability, and presence.",
-          ko: "방 구조·장애물·사용자 위치는 변하지만 많은 XR 레이아웃은 고정된 보정 공간을 가정합니다. 이 불일치는 안전성·도달 가능성·현존감을 떨어뜨립니다.",
+          ko: "방 구조, 장애물, 사용자 위치는 변하지만 많은 XR 레이아웃은 고정된 보정 공간을 가정합니다. 이 불일치는 안전성, 도달 가능성, 현존감을 떨어뜨립니다.",
         },
         build: {
           en: "The team developed a research interface that senses physical conditions and adjusts the position or presentation of virtual content through visual and haptic feedback.",
-          ko: "현실 공간의 조건을 감지하고 가상 콘텐츠의 위치와 표현 방식을 시각·햅틱 피드백과 함께 조정하는 연구용 인터페이스를 개발했습니다.",
+          ko: "현실 공간의 조건을 감지하고 가상 콘텐츠의 위치와 표현 방식을 시각, 햅틱 피드백과 함께 조정하는 연구용 인터페이스를 개발했습니다.",
         },
         decision: {
           en: "We treated environmental fit as a continuous interaction problem, not a one-time calibration step.",
@@ -330,11 +330,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         validation: {
           en: "We developed and reviewed the interface within an international consortium. I focused on adaptive spatial behavior and visual-haptic feedback, while evaluation addressed the integrated system rather than isolating my module.",
-          ko: "국제 컨소시엄과 함께 인터페이스를 개발하고 검토했습니다. 저는 적응형 공간 동작과 시각·햅틱 피드백에 집중했으며, 평가는 제 모듈만 분리하지 않고 통합 시스템을 대상으로 진행했습니다.",
+          ko: "국제 컨소시엄과 함께 인터페이스를 개발하고 검토했습니다. 저는 적응형 공간 동작과 시각, 햅틱 피드백에 집중했으며, 평가는 제 모듈만 분리하지 않고 통합 시스템을 대상으로 진행했습니다.",
         },
         outcomeSystem: {
           en: "Adaptive spatial behavior and visual-haptic interaction components for the consortium's real-time XR system.",
-          ko: "컨소시엄의 실시간 XR 시스템을 위한 적응형 공간 동작과 시각·햅틱 상호작용 구성요소입니다.",
+          ko: "컨소시엄의 실시간 XR 시스템을 위한 적응형 공간 동작과 시각, 햅틱 상호작용 구성요소입니다.",
         },
         outcomeEvidence: {
           en: "The integrated system demonstrated an approach to environment-responsive XR. My contribution focused on component design and implementation.",
@@ -342,7 +342,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         outcomeValue: {
           en: "Connected human-centered interface work across KAIST, Fraunhofer, NYU, UniSA, Anipen, and bHaptics.",
-          ko: "KAIST·Fraunhofer·NYU·UniSA·Anipen·bHaptics의 인간 중심 인터페이스 연구를 연결했습니다.",
+          ko: "KAIST, Fraunhofer, NYU, UniSA, Anipen, bHaptics의 인간 중심 인터페이스 연구를 연결했습니다.",
         },
         lesson: {
           en: "As a room changes, users still need to understand where virtual content is, how to reach it, and what its feedback means.",
@@ -375,7 +375,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "Analyzed aircraft detectability across altitude, terrain, and weather using vision and simulation.",
-          ko: "컴퓨터 비전과 시뮬레이션으로 고도·지형·기상별 항공기 피탐성을 분석했습니다.",
+          ko: "컴퓨터 비전과 시뮬레이션으로 고도, 지형, 기상별 항공기 피탐성을 분석했습니다.",
         },
         design: {
           en: "Developed camouflage color schemes and patterns for different environmental conditions.",
@@ -393,7 +393,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       editorial: {
         question: {
           en: "How can we compare camouflage color and pattern proposals across altitude, terrain, and weather without relying only on subjective visual judgment?",
-          ko: "주관적 시각 판단에만 의존하지 않고 고도·지형·기상별 위장 색상과 패턴 제안을 어떻게 비교할 수 있을까?",
+          ko: "주관적 시각 판단에만 의존하지 않고 고도, 지형, 기상별 위장 색상과 패턴 제안을 어떻게 비교할 수 있을까?",
         },
         responsibility: {
           en: "As a student researcher on the Handong Global University-KAI project, I developed camouflage color schemes and patterns and supported image-based effectiveness analysis.",
@@ -401,7 +401,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         evaluation: {
           en: "We compared detectability across altitude, terrain, and weather conditions.",
-          ko: "고도·지형·기상 조건에 따라 피탐성을 비교 평가했습니다.",
+          ko: "고도, 지형, 기상 조건에 따라 피탐성을 비교 평가했습니다.",
         },
         outcome: {
           en: "Selected design directions were incorporated into the sponsored project's outputs.",
@@ -413,7 +413,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         build: {
           en: "A simulation and computer-vision comparison workflow for KF-21 camouflage proposals under varied environmental conditions.",
-          ko: "다양한 환경 조건에서 KF-21 위장 제안을 비교하는 시뮬레이션·컴퓨터 비전 워크플로입니다.",
+          ko: "다양한 환경 조건에서 KF-21 위장 제안을 비교하는 시뮬레이션, 컴퓨터 비전 워크플로입니다.",
         },
         decision: {
           en: "We compared proposals across conditions instead of treating one preferred rendering as universal evidence.",
@@ -470,7 +470,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Optimized preprocessing, detection flow, anchor boxes, and the physical sensor enclosure.",
-          ko: "전처리·탐지 흐름·앵커 박스와 물리 센서 인클로저를 함께 최적화했습니다.",
+          ko: "전처리, 탐지 흐름, 앵커 박스와 물리 센서 인클로저를 함께 최적화했습니다.",
         },
         artifact: {
           en: "An object-tracking pipeline connected to IoT hardware in a 3D-printed enclosure.",
@@ -484,11 +484,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
       editorial: {
         question: {
           en: "How can roadside sensors track dense traffic while meeting the practical constraints of hardware, enclosure design, and installation?",
-          ko: "도로변 센서가 하드웨어·하우징·설치 조건을 충족하면서 혼잡한 교통 상황을 추적하려면 어떻게 설계해야 할까요?",
+          ko: "도로변 센서가 하드웨어, 하우징, 설치 조건을 충족하면서 혼잡한 교통 상황을 추적하려면 어떻게 설계해야 할까요?",
         },
         responsibility: {
           en: "I worked across preprocessing, detection-flow and anchor-box tuning, IoT integration, and 3D-printed enclosure development.",
-          ko: "전처리, 탐지 흐름·앵커박스 조정, IoT 통합, 3D 프린팅 하우징 개발을 수행했습니다.",
+          ko: "전처리, 탐지 흐름, 앵커박스 조정, IoT 통합, 3D 프린팅 하우징 개발을 수행했습니다.",
         },
         outcome: {
           en: "I helped produce an integrated research prototype spanning sensing, enclosure fabrication, and road-scene detection.",
@@ -508,7 +508,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         decision: {
           en: "We co-designed the physical and model layers so camera placement, protection, preprocessing, and detection behavior could be tuned as one system.",
-          ko: "카메라 배치·보호·전처리·탐지 동작을 하나의 시스템으로 조정하도록 물리 계층과 모델 계층을 함께 설계했습니다.",
+          ko: "카메라 배치, 보호, 전처리, 탐지 동작을 하나의 시스템으로 조정하도록 물리 계층과 모델 계층을 함께 설계했습니다.",
         },
         validation: {
           en: "We integrated sensing hardware, enclosure fabrication, and road-scene detection in one prototype. An independent benchmark or deployment study remained future work.",
@@ -516,7 +516,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         outcomeSystem: {
           en: "An IoT roadside-sensing and object-tracking research prototype with a fabricated enclosure.",
-          ko: "제작 하우징을 포함한 IoT 도로변 센싱·객체 추적 연구 프로토타입입니다.",
+          ko: "제작 하우징을 포함한 IoT 도로변 센싱, 객체 추적 연구 프로토타입입니다.",
         },
         outcomeEvidence: {
           en: "I helped implement end-to-end integration from physical sensing and data preprocessing to the detection workflow.",
@@ -554,19 +554,19 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "Twelve players with disabilities exposed information, perception, and execution barriers in Minecraft tasks.",
-          ko: "장애인 플레이어 12명의 Minecraft 과업에서 정보·지각·실행 장벽이 드러났습니다.",
+          ko: "장애인 플레이어 12명의 Minecraft 과업에서 정보, 지각, 실행 장벽이 드러났습니다.",
         },
         design: {
           en: "Mapped each active gap to Explainer, Reader, or player-authorized Surrogate support.",
-          ko: "각 간극을 Explainer·Reader·사용자 승인형 Surrogate 지원에 연결했습니다.",
+          ko: "각 간극을 Explainer, Reader, 사용자 승인형 Surrogate 지원에 연결했습니다.",
         },
         artifact: {
           en: "A master's thesis, Information-Perception-Execution framework, and three-role GAIA model.",
-          ko: "석사학위논문과 정보·지각·실행 프레임워크, 세 가지 GAIA 역할 모델을 정리했습니다.",
+          ko: "석사학위논문과 정보, 지각, 실행 프레임워크, 세 가지 GAIA 역할 모델을 정리했습니다.",
         },
         evidence: {
           en: "Controlled mixed-method evidence showed information value alongside modality and input mismatches.",
-          ko: "통제된 혼합방법 연구에서 정보 지원의 가치와 모달리티·입력 불일치를 함께 확인했습니다.",
+          ko: "통제된 혼합방법 연구에서 정보 지원의 가치와 모달리티, 입력 불일치를 함께 확인했습니다.",
         },
       },
       palette: "ink",
@@ -577,31 +577,31 @@ window.PROJECT_LIBRARY_DESIGNS = {
       editorial: {
         question: {
           en: "When, how, and for whom does a domain-specific AI assistant reduce or reproduce accessibility barriers during mainstream gameplay?",
-          ko: "도메인 특화 AI 어시스턴트는 주류 게임 플레이에서 언제·어떻게·누구에게 접근성 장벽을 줄이거나 재생산하는가?",
+          ko: "도메인 특화 AI 어시스턴트는 주류 게임 플레이에서 언제, 어떻게, 누구에게 접근성 장벽을 줄이거나 재생산하는가?",
         },
         gap: {
           en: "Game AI assistants are often evaluated for answer quality or model capability. Less is known about how they work alongside assistive technology and the sensory, motor, and practical demands of live play.",
-          ko: "게임 AI 어시스턴트는 주로 답변 품질이나 모델 성능으로 평가됩니다. 보조 기술과 함께 사용할 때, 또는 실제 플레이의 지각·운동·조작 요구에 대응할 때의 경험은 충분히 연구되지 않았습니다.",
+          ko: "게임 AI 어시스턴트는 주로 답변 품질이나 모델 성능으로 평가됩니다. 보조 기술과 함께 사용할 때, 또는 실제 플레이의 지각, 운동, 조작 요구에 대응할 때의 경험은 충분히 연구되지 않았습니다.",
         },
         contribution: {
           en: "In my master's thesis, I connect a mixed-methods evaluation of AI-assisted Minecraft play to the Information-Perception-Execution framework and three corresponding assistant roles: Explainer, Reader, and Surrogate.",
-          ko: "석사학위논문에서 AI 보조 Minecraft 플레이의 혼합방법 평가를 정보·지각·실행 간극 프레임워크와 Explainer·Reader·Surrogate의 세 역할로 연결했습니다.",
+          ko: "석사학위논문에서 AI 보조 Minecraft 플레이의 혼합방법 평가를 정보, 지각, 실행 간극 프레임워크와 Explainer, Reader, Surrogate의 세 역할로 연결했습니다.",
         },
         method: {
           en: "12 players with disabilities, ages 23–53; six configuration and early-game tasks under counterbalanced baseline and GAIA conditions; task outcomes, interaction logs, post-task questionnaires, 30–60 minute interviews, and reflexive thematic analysis. Six participants completed both questionnaires, so quantitative comparisons are exploratory.",
-          ko: "장애인 플레이어 12명(23~53세), 기준선과 GAIA 조건을 교차 배치한 설정·초반 플레이 과업 6개, 과업 결과·상호작용 로그·사후 설문·30~60분 인터뷰, 성찰적 주제 분석을 사용했습니다. 양 조건 설문을 완료한 6명의 정량 비교는 탐색적입니다.",
+          ko: "장애인 플레이어 12명(23~53세), 기준선과 GAIA 조건을 교차 배치한 설정, 초반 플레이 과업 6개, 과업 결과, 상호작용 로그, 사후 설문, 30~60분 인터뷰, 성찰적 주제 분석을 사용했습니다. 양 조건 설문을 완료한 6명의 정량 비교는 탐색적입니다.",
         },
         takeaway: {
           en: "I found that accessibility depends less on raw model capability than on whether the assistant's modalities match how each player can perceive and act.",
-          ko: "접근성은 모델의 능력 자체보다 어시스턴트의 모달리티가 각 플레이어의 지각·행동 방식과 맞는지에 더 크게 좌우된다는 점을 확인했습니다.",
+          ko: "접근성은 모델의 능력 자체보다 어시스턴트의 모달리티가 각 플레이어의 지각, 행동 방식과 맞는지에 더 크게 좌우된다는 점을 확인했습니다.",
         },
         finding1: {
           en: "Information gaps were tractable. For players who could see the overlay and execute inputs, GAIA reduced search and memory burden while preserving agency.",
-          ko: "정보 간극은 해결 가능했습니다. 오버레이를 보고 입력을 수행할 수 있는 플레이어에게 GAIA는 탐색·기억 부담을 줄이면서 주체성을 유지했습니다.",
+          ko: "정보 간극은 해결 가능했습니다. 오버레이를 보고 입력을 수행할 수 있는 플레이어에게 GAIA는 탐색, 기억 부담을 줄이면서 주체성을 유지했습니다.",
         },
         finding2: {
           en: "Perception gaps exposed output mismatch. A visual text overlay was inaccessible to blind and low-vision players and could conflict with trusted screen-reader workflows.",
-          ko: "지각 간극은 출력 불일치를 드러냈습니다. 시각 텍스트 오버레이는 전맹·저시력 플레이어에게 접근 불가능했고 기존 스크린 리더와 충돌할 수 있었습니다.",
+          ko: "지각 간극은 출력 불일치를 드러냈습니다. 시각 텍스트 오버레이는 전맹, 저시력 플레이어에게 접근 불가능했고 기존 스크린 리더와 충돌할 수 있었습니다.",
         },
         finding3: {
           en: "Execution gaps required action, not more explanation. Correct advice did not help when typing or performing the instructed sequence was itself the barrier.",
@@ -613,7 +613,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         scope: {
           en: "One controlled Minecraft study with a disability-community sample; the prototype lacked native screen-reader integration, voice input, and a working Surrogate. Findings do not yet generalize to mobile, novice, or high-twitch multiplayer play.",
-          ko: "장애 커뮤니티 표본을 사용한 통제된 Minecraft 단일 연구입니다. 프로토타입에는 네이티브 스크린 리더, 음성 입력, 작동형 Surrogate가 없었으며 모바일·초보·고속 멀티플레이로 일반화할 수 없습니다.",
+          ko: "장애 커뮤니티 표본을 사용한 통제된 Minecraft 단일 연구입니다. 프로토타입에는 네이티브 스크린 리더, 음성 입력, 작동형 Surrogate가 없었으며 모바일, 초보, 고속 멀티플레이로 일반화할 수 없습니다.",
         },
       },
     },
@@ -631,7 +631,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "Achievement metrics miss voluntary constraint, rule boundaries, and relational play.",
-          ko: "성취 지표만으로는 자발적 제약·규칙 경계·관계적 놀이를 포착할 수 없었습니다.",
+          ko: "성취 지표만으로는 자발적 제약, 규칙 경계, 관계적 놀이를 포착할 수 없었습니다.",
         },
         design: {
           en: "Translated play theory into observable behavioral dimensions grounded in what the AI actually does.",
@@ -658,15 +658,15 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "Win rate, sample efficiency, and completion metrics capture achievement but miss voluntary constraint, recognition of rule boundaries, and adjustment to a co-player's frame.",
-          ko: "승률·표본 효율·완료율은 성취를 포착하지만 자발적 제약, 규칙 경계 인식, 함께 노는 상대의 틀에 대한 조율을 놓칩니다.",
+          ko: "승률, 표본 효율, 완료율은 성취를 포착하지만 자발적 제약, 규칙 경계 인식, 함께 노는 상대의 틀에 대한 조율을 놓칩니다.",
         },
         contribution: {
           en: "As first author, I translate ludic theory into three observable dimensions—intentional inefficiency, epistemic boundary awareness, and relational attunement—and connect them to measurable behavior and AI alignment.",
-          ko: "제1저자로서 놀이 이론을 의도적 비효율성·인식론적 경계 자각·관계적 조율의 세 관찰 가능 차원으로 구체화하고, 이를 행동 지표와 AI 정렬 문제에 연결했습니다.",
+          ko: "제1저자로서 놀이 이론을 의도적 비효율성, 인식론적 경계 자각, 관계적 조율의 세 관찰 가능 차원으로 구체화하고, 이를 행동 지표와 AI 정렬 문제에 연결했습니다.",
         },
         method: {
           en: "Theoretical synthesis and critical analysis of Suits, Sicart, Galloway, and Bateson, supported by benchmark examples and an examination of how win rate became a dominant measure of AI performance.",
-          ko: "Suits·Sicart·Galloway·Bateson의 이론을 종합하고 비판적으로 검토했습니다. 벤치마크 사례와 함께 승률이 AI 성능의 지배적인 평가 지표가 된 배경을 살펴봤습니다.",
+          ko: "Suits, Sicart, Galloway, Bateson의 이론을 종합하고 비판적으로 검토했습니다. 벤치마크 사례와 함께 승률이 AI 성능의 지배적인 평가 지표가 된 배경을 살펴봤습니다.",
         },
         takeaway: {
           en: "My central argument is that an AI can optimize victory while remaining unable to recognize or sustain the conditions that make interaction playful.",
@@ -682,15 +682,15 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding3: {
           en: "Relational attunement asks whether the system adapts signals, challenge, and surplus interaction to sustain a mutually accepted play frame.",
-          ko: "관계적 조율은 시스템이 상호 수용된 놀이 틀을 유지하도록 신호·도전·잉여 상호작용을 조정하는지 묻습니다.",
+          ko: "관계적 조율은 시스템이 상호 수용된 놀이 틀을 유지하도록 신호, 도전, 잉여 상호작용을 조정하는지 묻습니다.",
         },
         implication: {
           en: "Pair achievement metrics with constraint cost, boundary and reward-hacking diagnostics, relational surplus, and human judgment when evaluating cooperative game AI.",
-          ko: "협력형 게임 AI 평가에서 성취 지표에 제약 비용, 경계·보상 해킹 진단, 관계적 잉여, 인간 평가를 함께 사용해야 합니다.",
+          ko: "협력형 게임 AI 평가에서 성취 지표에 제약 비용, 경계, 보상 해킹 진단, 관계적 잉여, 인간 평가를 함께 사용해야 합니다.",
         },
         scope: {
           en: "A conceptual and measurement proposal, not an empirical validation. It cannot establish inner experience, solve the politics of player labor, or prevent the framework itself from becoming a target for metric gaming.",
-          ko: "경험적 검증이 아닌 개념·측정 제안입니다. 내적 경험을 판정하거나 플레이어 노동의 정치 문제를 해결하거나 프레임워크 자체의 지표 게임화를 막을 수 없습니다.",
+          ko: "경험적 검증이 아닌 개념, 측정 제안입니다. 내적 경험을 판정하거나 플레이어 노동의 정치 문제를 해결하거나 프레임워크 자체의 지표 게임화를 막을 수 없습니다.",
         },
       },
     },
@@ -712,7 +712,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Organized support by barrier, timing, and context, with setup labor as the first priority.",
-          ko: "지원을 장벽·시점·맥락으로 구성하고 초기 설정 부담을 첫 우선순위로 두었습니다.",
+          ko: "지원을 장벽, 시점, 맥락으로 구성하고 초기 설정 부담을 첫 우선순위로 두었습니다.",
         },
         artifact: {
           en: "A map of preferences across four types of AI support, with exploratory statistics adjusted for multiple comparisons.",
@@ -720,7 +720,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         evidence: {
           en: "Setup and automation averaged 6.31 of 7; individual regressions did not survive FDR correction.",
-          ko: "설정·자동화 평균은 7점 중 6.31이었고 개별 회귀계수는 FDR 보정 후 유의하지 않았습니다.",
+          ko: "설정, 자동화 평균은 7점 중 6.31이었고 개별 회귀계수는 FDR 보정 후 유의하지 않았습니다.",
         },
       },
       palette: "cobalt",
@@ -731,23 +731,23 @@ window.PROJECT_LIBRARY_DESIGNS = {
       editorial: {
         question: {
           en: "How do the AI-support preferences of players with disabilities differ by support type and intervention timing, and how are those preferences related to functional barriers?",
-          ko: "장애인 플레이어의 AI 지원 선호는 지원 유형·개입 시점에 따라 어떻게 달라지며 기능적 장벽과 어떤 관련이 있는가?",
+          ko: "장애인 플레이어의 AI 지원 선호는 지원 유형, 개입 시점에 따라 어떻게 달라지며 기능적 장벽과 어떤 관련이 있는가?",
         },
         gap: {
           en: "Accessibility is often designed from diagnosis labels or feature availability, with limited quantitative evidence separating setup, in-play guidance, assistive recommendation, and timing or reflection.",
-          ko: "접근성은 진단 범주나 기능 제공 여부를 중심으로 설계되어 왔으며, 초기 설정·플레이 중 안내·보조 추천·개입 시점과 성찰을 구분한 정량 근거는 부족했습니다.",
+          ko: "접근성은 진단 범주나 기능 제공 여부를 중심으로 설계되어 왔으며, 초기 설정, 플레이 중 안내, 보조 추천, 개입 시점과 성찰을 구분한 정량 근거는 부족했습니다.",
         },
         contribution: {
           en: "As first author, I mapped disability identity, functional barriers, play motivations, and four forms of preferred AI support across 112 players, with correction for multiple comparisons.",
-          ko: "제1저자로서 장애인 플레이어 112명의 장애 정체성·기능적 장벽·플레이 동기와 네 가지 AI 지원 선호를 다중비교 보정과 함께 분석했습니다.",
+          ko: "제1저자로서 장애인 플레이어 112명의 장애 정체성, 기능적 장벽, 플레이 동기와 네 가지 AI 지원 선호를 다중비교 보정과 함께 분석했습니다.",
         },
         method: {
           en: "Online survey of 112 players with disabilities; descriptive analysis, identity-barrier association tests, maximum-likelihood exploratory factor analysis with oblimin rotation, Friedman and Holm comparisons, Spearman correlations, multiple regression, and Benjamini-Hochberg FDR correction.",
-          ko: "장애인 플레이어 112명 온라인 설문, 기술통계, 정체성-장벽 연관 검정, 최대우도·oblimin 탐색적 요인분석, Friedman·Holm 비교, Spearman 상관, 다중회귀, Benjamini-Hochberg FDR 보정을 사용했습니다.",
+          ko: "장애인 플레이어 112명 온라인 설문, 기술통계, 정체성-장벽 연관 검정, 최대우도, oblimin 탐색적 요인분석, Friedman, Holm 비교, Spearman 상관, 다중회귀, Benjamini-Hochberg FDR 보정을 사용했습니다.",
         },
         takeaway: {
           en: "Players broadly welcomed AI support, but the strongest preference was for setup and automation, and barrier-specific relationships were more stable than motivation-based ones.",
-          ko: "플레이어는 전반적으로 AI 지원을 수용했지만 초기 설정·자동화 선호가 가장 높았고, 동기보다 장벽별 관련성이 더 안정적이었습니다.",
+          ko: "플레이어는 전반적으로 AI 지원을 수용했지만 초기 설정, 자동화 선호가 가장 높았고, 동기보다 장벽별 관련성이 더 안정적이었습니다.",
         },
         finding1: {
           en: "Identity and barrier partly overlapped but were not interchangeable. Functional difficulties extended beyond the corresponding diagnosis categories.",
@@ -755,7 +755,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding2: {
           en: "Setup and Automation ranked highest at M=6.31/7, ahead of Assistive Recommendation (5.93), In-Play Guidance (5.92), and Timing and Reflection (5.75).",
-          ko: "초기 설정·자동화는 평균 6.31/7로 보조 추천 5.93, 플레이 중 안내 5.92, 시점·성찰 5.75보다 높았습니다.",
+          ko: "초기 설정, 자동화는 평균 6.31/7로 보조 추천 5.93, 플레이 중 안내 5.92, 시점, 성찰 5.75보다 높았습니다.",
         },
         finding3: {
           en: "Visual barriers correlated positively with setup support and motor barriers with assistive recommendation; hearing barriers correlated negatively with both. Individual regression coefficients did not survive FDR correction.",
@@ -767,7 +767,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         scope: {
           en: "Exploratory, self-report, cross-sectional data from a Korean sample; several outcomes were single items and barriers were binary. Results identify design hypotheses, not universal preference laws.",
-          ko: "한국 표본의 탐색적·자기보고·횡단 자료이며 일부 결과는 단일 문항, 장벽은 이분형입니다. 보편 법칙이 아니라 설계 가설을 제시합니다.",
+          ko: "한국 표본의 탐색적, 자기보고, 횡단 자료이며 일부 결과는 단일 문항, 장벽은 이분형입니다. 보편 법칙이 아니라 설계 가설을 제시합니다.",
         },
       },
     },
@@ -812,15 +812,15 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "Assistive AI research offers accessibility functions, but provides little evidence about timing, flow, customization, and fair assistance inside a time-critical game loop.",
-          ko: "보조 AI 연구는 접근성 기능을 제안하지만 시간 압박이 있는 게임 루프에서 개입 시점·몰입·개인화·공정한 조력에 대한 근거가 부족했습니다.",
+          ko: "보조 AI 연구는 접근성 기능을 제안하지만 시간 압박이 있는 게임 루프에서 개입 시점, 몰입, 개인화, 공정한 조력에 대한 근거가 부족했습니다.",
         },
         contribution: {
           en: "As first author, I derived two empirically grounded principles: Dual Context Adaptation for protecting flow, and an Ethical Framework for Agency and Accomplishment for defining acceptable assistance.",
-          ko: "제1저자로서 몰입을 보호하는 이중 맥락 적응 원칙과 허용 가능한 조력의 경계를 정하는 주체성·성취 윤리 프레임워크를 도출했습니다.",
+          ko: "제1저자로서 몰입을 보호하는 이중 맥락 적응 원칙과 허용 가능한 조력의 경계를 정하는 주체성, 성취 윤리 프레임워크를 도출했습니다.",
         },
         method: {
           en: "Ethics-approved semi-structured interviews with seven professional accessibility playtesters who averaged 21 hours of play per week; a Discord-based GAIA prototype shown in a high-concentration fighting-game context; reflexive thematic analysis, audit trail, and participant feedback on themes.",
-          ko: "주당 평균 21시간 플레이하는 전문 접근성 플레이테스터 7명 대상 윤리 승인 반구조화 인터뷰, 고집중 격투게임 맥락의 Discord 기반 GAIA 프로토타입, 성찰적 주제 분석·감사 추적·참여자 주제 피드백을 사용했습니다.",
+          ko: "주당 평균 21시간 플레이하는 전문 접근성 플레이테스터 7명 대상 윤리 승인 반구조화 인터뷰, 고집중 격투게임 맥락의 Discord 기반 GAIA 프로토타입, 성찰적 주제 분석, 감사 추적, 참여자 주제 피드백을 사용했습니다.",
         },
         takeaway: {
           en: "I show that effective assistance is not maximal assistance: it reads both player and game state, protects flow, and keeps meaningful accomplishment with the player.",
@@ -828,7 +828,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding1: {
           en: "Timing divided acceptance. Participants welcomed support during onboarding, settings, and discovery, but rejected interruption during high-concentration play.",
-          ko: "개입 시점이 수용을 갈랐습니다. 온보딩·설정·탐색 단계 지원은 환영했지만 고집중 플레이 중 방해는 거부했습니다.",
+          ko: "개입 시점이 수용을 갈랐습니다. 온보딩, 설정, 탐색 단계 지원은 환영했지만 고집중 플레이 중 방해는 거부했습니다.",
         },
         finding2: {
           en: "Participants valued a single source of guidance, but lengthy answers, limited customization, and weak visual cues made the prototype harder to use.",
@@ -840,11 +840,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         implication: {
           en: "Sense dual context, adapt timing and modality, make assistance levels negotiable, and constrain automation around player-defined goals and fair play.",
-          ko: "이중 맥락을 감지하고 시점·모달리티를 조절하며 조력 수준을 협상 가능하게 하고 사용자 정의 목표와 공정한 플레이를 중심으로 자동화를 제한해야 합니다.",
+          ko: "이중 맥락을 감지하고 시점, 모달리티를 조절하며 조력 수준을 협상 가능하게 하고 사용자 정의 목표와 공정한 플레이를 중심으로 자동화를 제한해야 합니다.",
         },
         scope: {
           en: "Seven expert players recruited through one professional program; the external Discord prototype was a design stimulus, not a fully integrated or summatively evaluated in-game system.",
-          ko: "한 전문 프로그램에서 모집한 전문가 7명 표본이며 외부 Discord 프로토타입은 완전 통합·총괄 평가된 게임 내 시스템이 아니라 설계 자극물이었습니다.",
+          ko: "한 전문 프로그램에서 모집한 전문가 7명 표본이며 외부 Discord 프로토타입은 완전 통합, 총괄 평가된 게임 내 시스템이 아니라 설계 자극물이었습니다.",
         },
       },
     },
@@ -870,7 +870,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         artifact: {
           en: "A three-level requirements map for baseline access, workload reduction, and personalization.",
-          ko: "기본 접근·부담 완화·개인화를 구분하는 3단계 요구사항 지도를 제안했습니다.",
+          ko: "기본 접근, 부담 완화, 개인화를 구분하는 3단계 요구사항 지도를 제안했습니다.",
         },
         evidence: {
           en: "This conference analysis draws on the same survey of 112 players as the later accessibility-preferences journal article.",
@@ -889,7 +889,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "Diagnosis-based settings and single-modality assistants can miss the mismatch between a game's demands and the ways a player perceives information and acts on it.",
-          ko: "진단명에 따른 설정과 단일 방식의 AI 지원만으로는 게임의 요구와 플레이어의 지각·행동 방식 사이의 불일치를 충분히 다루기 어렵습니다.",
+          ko: "진단명에 따른 설정과 단일 방식의 AI 지원만으로는 게임의 요구와 플레이어의 지각, 행동 방식 사이의 불일치를 충분히 다루기 어렵습니다.",
         },
         contribution: {
           en: "I co-developed a barrier-centered requirements map with three levels: To Play for basic access, Easy Play for reducing effort, and Better Play for personalized strategy and experience.",
@@ -905,15 +905,15 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding1: {
           en: "Disability category did not determine one fixed barrier. Visual, auditory, motor, cognitive, and communication difficulties crossed diagnostic boundaries and combined differently by context.",
-          ko: "장애 범주는 하나의 고정 장벽을 결정하지 않았습니다. 시각·청각·운동·인지·의사소통 어려움은 진단 경계를 넘어 맥락별로 다르게 결합했습니다.",
+          ko: "장애 범주는 하나의 고정 장벽을 결정하지 않았습니다. 시각, 청각, 운동, 인지, 의사소통 어려움은 진단 경계를 넘어 맥락별로 다르게 결합했습니다.",
         },
         finding2: {
           en: "To Play requirements centered on modality conversion and alternative input: game-state narration, spatial audio translated to visual or haptic form, voice or gaze input, and selectable communication responses.",
-          ko: "To Play 요구는 게임 상태 음성화, 공간 음향의 시각·촉각 변환, 음성·시선 입력, 선택형 의사소통 답변 등 모달리티 변환과 대체 입력에 집중됐습니다.",
+          ko: "To Play 요구는 게임 상태 음성화, 공간 음향의 시각, 촉각 변환, 음성, 시선 입력, 선택형 의사소통 답변 등 모달리티 변환과 대체 입력에 집중됐습니다.",
         },
         finding3: {
           en: "Easy and Better Play introduced a tension: setup automation, summaries, navigation, and strategy were desired, but high-intensity intervention and over-automation could increase load or erode challenge.",
-          ko: "Easy·Better Play에서는 설정 자동화·요약·길 찾기·전략 지원을 원했지만 고강도 상황 개입과 과도한 자동화는 부담을 높이거나 도전을 훼손할 수 있었습니다.",
+          ko: "Easy, Better Play에서는 설정 자동화, 요약, 길 찾기, 전략 지원을 원했지만 고강도 상황 개입과 과도한 자동화는 부담을 높이거나 도전을 훼손할 수 있었습니다.",
         },
         implication: {
           en: "Build a context filter, multimodal output and input, adaptive intervention timing, and an explicit player-controlled assistance ladder from hint to authorized execution.",
@@ -921,7 +921,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         scope: {
           en: "This paper shares the same N=112 survey lineage as the accessibility-preferences paper and is not an independent dataset. Online self-report may overrepresent connected communities; cognitive load was subjective, genre was not modeled, and the principles require prototype and usability validation.",
-          ko: "이 논문은 접근성 선호 논문과 동일한 N=112 설문 계보를 공유하며 독립 데이터셋이 아닙니다. 온라인 자기보고는 연결된 커뮤니티를 과대표할 수 있고 인지 부하는 주관적이며 장르를 모델링하지 않았으므로 원칙에 대한 프로토타입·사용성 검증이 필요합니다.",
+          ko: "이 논문은 접근성 선호 논문과 동일한 N=112 설문 계보를 공유하며 독립 데이터셋이 아닙니다. 온라인 자기보고는 연결된 커뮤니티를 과대표할 수 있고 인지 부하는 주관적이며 장르를 모델링하지 않았으므로 원칙에 대한 프로토타입, 사용성 검증이 필요합니다.",
         },
       },
     },
@@ -939,7 +939,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "Five hardcore players with disabilities described iterative adaptation across personal, social, cultural, and game resources.",
-          ko: "장애인 하드코어 플레이어 5명은 개인·사회·문화·게임 자원을 넘나드는 반복적 적응을 설명했습니다.",
+          ko: "장애인 하드코어 플레이어 5명은 개인, 사회, 문화, 게임 자원을 넘나드는 반복적 적응을 설명했습니다.",
         },
         design: {
           en: "Reframed adaptation as a resource system rather than an individual deficit.",
@@ -966,23 +966,23 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "Prior work identifies individual tools and barriers, but offers limited cross-disability evidence on how coping strategies and personal, social, cultural, and game resources evolve together over time.",
-          ko: "선행연구는 개별 도구와 장벽을 다루지만 대처 전략과 개인·사회·문화·게임 자원이 시간에 따라 함께 진화하는 과정을 장애 전반에서 설명한 근거는 부족했습니다.",
+          ko: "선행연구는 개별 도구와 장벽을 다루지만 대처 전략과 개인, 사회, 문화, 게임 자원이 시간에 따라 함께 진화하는 과정을 장애 전반에서 설명한 근거는 부족했습니다.",
         },
         contribution: {
           en: "As co-first author, I helped model adaptation as an iterative cycle linking personal strategy, assistive technology, social support, and the modifiability of the game environment.",
-          ko: "공동 제1저자로서 개인 전략·보조 기술·사회적 지원·게임 환경의 수정 가능성이 이어지는 반복적 적응 과정을 모델링했습니다.",
+          ko: "공동 제1저자로서 개인 전략, 보조 기술, 사회적 지원, 게임 환경의 수정 가능성이 이어지는 반복적 적응 과정을 모델링했습니다.",
         },
         method: {
           en: "Semi-structured interviews with five hardcore players with disabilities; disability and play-history presurvey; inductive thematic analysis with iterative cross-checking against participant accounts.",
-          ko: "하드코어 장애인 플레이어 5명 반구조화 인터뷰, 장애·플레이 이력 사전 설문, 참여자 진술과 반복 교차검토한 귀납적 주제 분석을 사용했습니다.",
+          ko: "하드코어 장애인 플레이어 5명 반구조화 인터뷰, 장애, 플레이 이력 사전 설문, 참여자 진술과 반복 교차검토한 귀납적 주제 분석을 사용했습니다.",
         },
         takeaway: {
           en: "Players persist when they can iteratively combine personal strategy with game, social, and cultural resources; when the environment cannot be modified, even expert players leave.",
-          ko: "플레이어는 개인 전략을 게임·사회·문화 자원과 반복적으로 결합할 수 있을 때 지속하며 환경을 수정할 수 없으면 숙련자도 떠납니다.",
+          ko: "플레이어는 개인 전략을 게임, 사회, 문화 자원과 반복적으로 결합할 수 있을 때 지속하며 환경을 수정할 수 없으면 숙련자도 떠납니다.",
         },
         finding1: {
           en: "Coping was active and iterative: practice, custom settings, assistive devices, accessibility tools, and social play styles were refined through trial and error.",
-          ko: "대처는 능동적·반복적이었습니다. 연습, 맞춤 설정, 보조기기, 접근성 도구, 사회적 플레이 스타일을 시행착오로 개선했습니다.",
+          ko: "대처는 능동적, 반복적이었습니다. 연습, 맞춤 설정, 보조기기, 접근성 도구, 사회적 플레이 스타일을 시행착오로 개선했습니다.",
         },
         finding2: {
           en: "Social resources could turn a barrier into a sustainable strategy. Real-time directions from friends let a low-vision participant continue complex raids.",
@@ -994,7 +994,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         implication: {
           en: "Design AI to help players discover, combine, and refine resources, not to replace the experimentation and challenge they value.",
-          ko: "AI는 플레이어가 자원을 발견·조합·개선하도록 도와야 하며 플레이어가 가치 있게 여기는 실험과 도전을 대체해서는 안 됩니다.",
+          ko: "AI는 플레이어가 자원을 발견, 조합, 개선하도록 도와야 하며 플레이어가 가치 있게 여기는 실험과 도전을 대체해서는 안 됩니다.",
         },
         scope: {
           en: "Five self-report interviews, skewed toward hearing disabilities and hardcore multiplayer play; players who had already stopped gaming were not represented.",
@@ -1024,7 +1024,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         artifact: {
           en: "A historical and conceptual periodization with a future design agenda.",
-          ko: "역사적·개념적 시대 구분과 미래 설계 의제를 정리했습니다.",
+          ko: "역사적, 개념적 시대 구분과 미래 설계 의제를 정리했습니다.",
         },
         evidence: {
           en: "As first author, I synthesized eight sources and selected game examples into a conceptual history and future design agenda for game characters.",
@@ -1043,7 +1043,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "NPCs are commonly described by scripted functions, while newer systems blur the boundary between background object, narrative actor, simulated agent, and co-player.",
-          ko: "NPC는 주로 스크립트 기능으로 설명돼 왔지만 최신 시스템은 배경 객체·서사 행위자·시뮬레이션 에이전트·협력 플레이어의 경계를 흐립니다.",
+          ko: "NPC는 주로 스크립트 기능으로 설명돼 왔지만 최신 시스템은 배경 객체, 서사 행위자, 시뮬레이션 에이전트, 협력 플레이어의 경계를 흐립니다.",
         },
         contribution: {
           en: "As first author, I trace the NPC from rule-bound game function to increasingly autonomous social actor and define the design boundaries needed to preserve character identity and player agency.",
@@ -1067,7 +1067,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding3: {
           en: "Future NPC design must negotiate autonomous goals, learning, cooperation, and the risk that agent initiative reduces player control or narrative coherence.",
-          ko: "미래 NPC 설계는 자율 목표·학습·협력과 함께 에이전트 주도성이 플레이어 통제나 서사 정합성을 줄이는 위험을 다뤄야 합니다.",
+          ko: "미래 NPC 설계는 자율 목표, 학습, 협력과 함께 에이전트 주도성이 플레이어 통제나 서사 정합성을 줄이는 위험을 다뤄야 합니다.",
         },
         implication: {
           en: "Constrain AI-NPC autonomy within the game's rules and identity, prioritize cooperation that strengthens player agency, and evaluate effects on enjoyment and control.",
@@ -1120,15 +1120,15 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "Game knowledge is fragmented across tutorials, communities, and media, while general LLMs can hallucinate, become outdated, and ignore the player's immediate game context.",
-          ko: "게임 지식은 튜토리얼·커뮤니티·미디어에 흩어져 있고 일반 LLM은 환각·지식 노후화·즉시 게임 맥락 누락의 문제가 있습니다.",
+          ko: "게임 지식은 튜토리얼, 커뮤니티, 미디어에 흩어져 있고 일반 LLM은 환각, 지식 노후화, 즉시 게임 맥락 누락의 문제가 있습니다.",
         },
         contribution: {
           en: "A Street Fighter 6 Discord assistant combining a curated database, FAISS retrieval, GPT-4 Turbo, and text, voice, image, and video support, plus an answer-level evaluation.",
-          ko: "정제 DB, FAISS 검색, GPT-4 Turbo, 텍스트·음성·이미지·영상 지원을 결합한 Street Fighter 6 Discord 어시스턴트와 답변 단위 평가를 제시합니다.",
+          ko: "정제 DB, FAISS 검색, GPT-4 Turbo, 텍스트, 음성, 이미지, 영상 지원을 결합한 Street Fighter 6 Discord 어시스턴트와 답변 단위 평가를 제시합니다.",
         },
         method: {
           en: "Web-crawled and manually curated Street Fighter 6 knowledge; 19 researcher-authored beginner questions and expected answers; ROUGE-1 lexical overlap and RDASS semantic similarity; qualitative inspection of top and bottom responses in live game context.",
-          ko: "웹 크롤링·수기 정제 Street Fighter 6 지식, 연구진이 만든 초보 질문·기대답변 19개, ROUGE-1 단어 중복과 RDASS 의미 유사도, 상·하위 답변의 실제 게임 맥락 질적 검토를 사용했습니다.",
+          ko: "웹 크롤링, 수기 정제 Street Fighter 6 지식, 연구진이 만든 초보 질문, 기대답변 19개, ROUGE-1 단어 중복과 RDASS 의미 유사도, 상, 하위 답변의 실제 게임 맥락 질적 검토를 사용했습니다.",
         },
         takeaway: {
           en: "RAG helped with step-by-step instructions and button inputs, but text similarity did not reliably indicate whether an answer would work in the game.",
@@ -1174,7 +1174,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Scored cultural relevance, coherence, consistency, and acceptability separately, with human escalation as a requirement.",
-          ko: "문화적 관련성·정합성·일관성·수용성을 분리해 평가하고 인간 검토를 필수로 두었습니다.",
+          ko: "문화적 관련성, 정합성, 일관성, 수용성을 분리해 평가하고 인간 검토를 필수로 두었습니다.",
         },
         artifact: {
           en: "PLETH: 12 cultural profiles by nine moral scenarios across four criteria.",
@@ -1201,11 +1201,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         contribution: {
           en: "As co-first author, I co-led the development of PLETH, a few-shot prompting and LLM-as-a-judge framework combining twelve Hofstede-derived profiles, nine Moral Machine trolley scenarios, and four evaluation criteria.",
-          ko: "공동 제1저자로서 Hofstede 기반 12개 프로필, Moral Machine 트롤리 딜레마 9개, 4개 평가 기준을 결합한 few-shot·LLM-as-a-judge 프레임워크 PLETH의 개발을 공동 주도했습니다.",
+          ko: "공동 제1저자로서 Hofstede 기반 12개 프로필, Moral Machine 트롤리 딜레마 9개, 4개 평가 기준을 결합한 few-shot, LLM-as-a-judge 프레임워크 PLETH의 개발을 공동 주도했습니다.",
         },
         method: {
           en: "GPT-4o generated decisions for one neutral control and twelve cultural profiles across nine scenarios; another LLM scored coherence, ethical acceptability, cultural relevance, and consistency from 1 to 5.",
-          ko: "GPT-4o가 중립 대조군 1개와 문화 프로필 12개로 9개 시나리오를 판단하고 다른 LLM이 정합성·윤리적 수용성·문화 관련성·일관성을 1~5점으로 평가했습니다.",
+          ko: "GPT-4o가 중립 대조군 1개와 문화 프로필 12개로 9개 시나리오를 판단하고 다른 LLM이 정합성, 윤리적 수용성, 문화 관련성, 일관성을 1~5점으로 평가했습니다.",
         },
         takeaway: {
           en: "Cultural prompting improved cultural relevance and consistency, but made visible a real tension between context-sensitive norms and universal ethical principles.",
@@ -1247,7 +1247,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "Player difficulty can be informational, practical, or emotional rather than one uniform state.",
-          ko: "플레이어의 어려움은 하나의 상태가 아니라 정보적·실행적·정서적 문제일 수 있습니다.",
+          ko: "플레이어의 어려움은 하나의 상태가 아니라 정보적, 실행적, 정서적 문제일 수 있습니다.",
         },
         design: {
           en: "Routed states to separate problem-solving and emotion-regulation strategies with explicitly governed memory.",
@@ -1274,7 +1274,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "Existing game assistants emphasize information and technique while often ignoring frustration, conflict, and other affective barriers that determine whether play continues.",
-          ko: "기존 게임 어시스턴트는 정보·기술 지원에 집중하고 플레이 지속을 좌우하는 좌절·갈등 같은 정서 장벽을 놓칩니다.",
+          ko: "기존 게임 어시스턴트는 정보, 기술 지원에 집중하고 플레이 지속을 좌우하는 좌절, 갈등 같은 정서 장벽을 놓칩니다.",
         },
         contribution: {
           en: "As co-first author, I co-designed a hybrid GAIA service framework and UX scenario that routes player difficulty to either a problem-solving strategy or an emotion-regulation strategy using game context and dialogue state.",
@@ -1282,7 +1282,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         method: {
           en: "Conceptual architecture and scenario design: an overlaid chat interface, real-time gameplay context, LLM classification, separate strategy databases, and long-term memory for high-intensity emotional episodes.",
-          ko: "개념 아키텍처·시나리오 설계로 오버레이 채팅, 실시간 게임 맥락, LLM 분류, 분리된 전략 DB, 고강도 감정 에피소드 장기 기억을 구성했습니다.",
+          ko: "개념 아키텍처, 시나리오 설계로 오버레이 채팅, 실시간 게임 맥락, LLM 분류, 분리된 전략 DB, 고강도 감정 에피소드 장기 기억을 구성했습니다.",
         },
         takeaway: {
           en: "The proposed framework separates practical gameplay help from emotional support, using the player's situation to choose the appropriate response.",
@@ -1290,11 +1290,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding1: {
           en: "Information and skill difficulties require settings, rules, or strategy retrieval grounded in the current game context.",
-          ko: "정보·기술 어려움에는 현재 게임 맥락에 근거한 설정·규칙·전략 검색이 필요합니다.",
+          ko: "정보, 기술 어려움에는 현재 게임 맥락에 근거한 설정, 규칙, 전략 검색이 필요합니다.",
         },
         finding2: {
           en: "Emotion-regulation difficulty requires a separate response path for labeling, expressing, and regulating affect rather than another gameplay hint.",
-          ko: "감정 조절 어려움에는 또 다른 게임 힌트가 아니라 감정 구체화·표현·조절을 위한 별도 경로가 필요합니다.",
+          ko: "감정 조절 어려움에는 또 다른 게임 힌트가 아니라 감정 구체화, 표현, 조절을 위한 별도 경로가 필요합니다.",
         },
         finding3: {
           en: "The proposed long-term-memory component could personalize later support when similar difficulty patterns recur; this remains an unimplemented design hypothesis.",
@@ -1306,7 +1306,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         scope: {
           en: "A two-page conceptual conference paper with no implemented-system or participant evaluation; the authors call for a working prototype, user study, and emotion-strategy database.",
-          ko: "구현 시스템이나 참여자 평가가 없는 2쪽 개념 학술대회 논문이며 작동형 프로토타입·사용자 연구·감정 전략 DB가 후속 과제입니다.",
+          ko: "구현 시스템이나 참여자 평가가 없는 2쪽 개념 학술대회 논문이며 작동형 프로토타입, 사용자 연구, 감정 전략 DB가 후속 과제입니다.",
         },
       },
     },
@@ -1324,19 +1324,19 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "Six early LLM-NPC studies exposed hallucination, latency, memory, and realism-led design gaps.",
-          ko: "초기 LLM-NPC 연구 6편에서 환각·지연·기억·사실성 중심 설계의 공백이 드러났습니다.",
+          ko: "초기 LLM-NPC 연구 6편에서 환각, 지연, 기억, 사실성 중심 설계의 공백이 드러났습니다.",
         },
         design: {
           en: "Defined the NPC's job, constraints, and evaluation needs before selecting an LLM.",
-          ko: "LLM을 선택하기 전에 NPC의 역할·제약·평가 요구를 정의하도록 제안했습니다.",
+          ko: "LLM을 선택하기 전에 NPC의 역할, 제약, 평가 요구를 정의하도록 제안했습니다.",
         },
         artifact: {
           en: "A technical, design, and evaluation decision framework with a research agenda.",
-          ko: "기술·설계·평가 의사결정 프레임워크와 연구 의제를 정리했습니다.",
+          ko: "기술, 설계, 평가 의사결정 프레임워크와 연구 의제를 정리했습니다.",
         },
         evidence: {
           en: "As second author, I helped synthesize six early LLM-NPC studies into a practical technical, design, and evaluation agenda.",
-          ko: "제2저자로 초기 LLM-NPC 연구 6편을 종합해 기술·설계·평가를 아우르는 실무적 연구 의제를 정리했습니다.",
+          ko: "제2저자로 초기 LLM-NPC 연구 6편을 종합해 기술, 설계, 평가를 아우르는 실무적 연구 의제를 정리했습니다.",
         },
       },
       palette: "ink",
@@ -1347,7 +1347,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       editorial: {
         question: {
           en: "What technical, design, and evaluation challenges define the emerging use of LLMs for game NPCs?",
-          ko: "게임 NPC에 LLM을 활용하는 초기 연구를 규정하는 기술·설계·평가 과제는 무엇인가?",
+          ko: "게임 NPC에 LLM을 활용하는 초기 연구를 규정하는 기술, 설계, 평가 과제는 무엇인가?",
         },
         gap: {
           en: "Early LLM-NPC prototypes emphasized realistic behavior, but offered limited guidance on system constraints, the model's role in the game, or how to evaluate the experience.",
@@ -1355,7 +1355,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         contribution: {
           en: "A scoping review that organizes six 2023 studies into technical, design, and evaluation challenges and translates them into a research agenda.",
-          ko: "2023년 연구 6편을 기술·설계·평가 과제로 구조화하고 연구 의제로 전환한 주제범위 문헌고찰입니다.",
+          ko: "2023년 연구 6편을 기술, 설계, 평가 과제로 구조화하고 연구 의제로 전환한 주제범위 문헌고찰입니다.",
         },
         method: {
           en: "Six 2023 papers involving implemented game NPCs and interaction strategies were selected and coded through a scoping-review approach.",
@@ -1363,23 +1363,23 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         takeaway: {
           en: "Adding an LLM is not a design rationale: the NPC's game role, latency and memory constraints, and target experience must be explicit.",
-          ko: "LLM을 추가하는 것 자체는 설계 근거가 아닙니다. NPC의 게임 역할, 지연·기억 제약, 목표 경험을 명시해야 합니다.",
+          ko: "LLM을 추가하는 것 자체는 설계 근거가 아닙니다. NPC의 게임 역할, 지연, 기억 제약, 목표 경험을 명시해야 합니다.",
         },
         finding1: {
           en: "Technical challenges centered on hallucination, memory and capacity limits, and response latency.",
-          ko: "기술 과제는 환각, 기억·용량 한계, 응답 지연에 집중됐습니다.",
+          ko: "기술 과제는 환각, 기억, 용량 한계, 응답 지연에 집중됐습니다.",
         },
         finding2: {
           en: "Design challenges included realism bias, an unclear functional role for the LLM, and weak selection of data for persona, knowledge, and context.",
-          ko: "설계 과제는 현실성 편향, 불분명한 LLM 기능 배치, 페르소나·지식·맥락 데이터 선택의 취약성이었습니다.",
+          ko: "설계 과제는 현실성 편향, 불분명한 LLM 기능 배치, 페르소나, 지식, 맥락 데이터 선택의 취약성이었습니다.",
         },
         finding3: {
           en: "Evaluation lacked game-specific UX studies, concrete targets, and measures of NPC capability or believability.",
-          ko: "평가는 게임 특화 UX 연구, 구체적 평가 대상, NPC 역량·신뢰성 지표가 부족했습니다.",
+          ko: "평가는 게임 특화 UX 연구, 구체적 평가 대상, NPC 역량, 신뢰성 지표가 부족했습니다.",
         },
         implication: {
           en: "Define the NPC's function first, engineer memory and latency around it, then evaluate player experience and capability in an actual game loop.",
-          ko: "NPC 기능을 먼저 정의하고 이에 맞춰 기억·지연을 설계한 뒤 실제 게임 루프에서 플레이어 경험과 역량을 평가해야 합니다.",
+          ko: "NPC 기능을 먼저 정의하고 이에 맞춰 기억, 지연을 설계한 뒤 실제 게임 루프에서 플레이어 경험과 역량을 평가해야 합니다.",
         },
         scope: {
           en: "Only six papers from one fast-moving publication year; the authors identify the evidence base as insufficient and call for more empirical work.",
@@ -1409,7 +1409,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         artifact: {
           en: "A one-page technical literature-review abstract about autonomy, infrastructure, and coordination.",
-          ko: "자율성·공유 인프라·조정을 다룬 한 페이지 기술 문헌검토 초록입니다.",
+          ko: "자율성, 공유 인프라, 조정을 다룬 한 페이지 기술 문헌검토 초록입니다.",
         },
         evidence: {
           en: "As corresponding author, I helped analyze HYBE's multi-label structure as a decentralized management strategy; this publication is a conference abstract.",
@@ -1436,7 +1436,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         method: {
           en: "This conference abstract presents a focused technical literature review of HYBE's multi-label management structure; it does not report databases, corpus size, or an appraisal protocol.",
-          ko: "HYBE 멀티레이블 경영 구조에 초점을 둔 기술적 문헌고찰 초록이며 DB·문헌 수·평가 절차는 보고하지 않았습니다.",
+          ko: "HYBE 멀티레이블 경영 구조에 초점을 둔 기술적 문헌고찰 초록이며 DB, 문헌 수, 평가 절차는 보고하지 않았습니다.",
         },
         takeaway: {
           en: "Independent labels can preserve distinct artist strategies and identities inside a shared corporate portfolio, but that premise is not yet a validated cross-industry result.",
@@ -1444,11 +1444,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding1: {
           en: "The structure separates label-level creative identity from group-level ownership and resource coordination.",
-          ko: "구조는 레이블 단위 창작 정체성을 그룹 단위 소유·자원 조정과 분리합니다.",
+          ko: "구조는 레이블 단위 창작 정체성을 그룹 단위 소유, 자원 조정과 분리합니다.",
         },
         finding2: {
           en: "Decentralization is presented as a mechanism for managerial and market flexibility after acquisition.",
-          ko: "분산화는 인수 이후 경영·시장 유연성을 위한 메커니즘으로 제시됩니다.",
+          ko: "분산화는 인수 이후 경영, 시장 유연성을 위한 메커니즘으로 제시됩니다.",
         },
         finding3: {
           en: "Transfer to other sectors remains a proposition because the abstract does not report comparative cases or outcome measures.",
@@ -1456,11 +1456,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         implication: {
           en: "Use the case to generate testable questions about autonomy, shared infrastructure, and post-M&A coordination rather than as proof of one optimal structure.",
-          ko: "단일 최적 구조의 증거가 아니라 자율성·공유 인프라·인수 후 조정에 관한 검증 가능한 질문을 만드는 사례로 사용해야 합니다.",
+          ko: "단일 최적 구조의 증거가 아니라 자율성, 공유 인프라, 인수 후 조정에 관한 검증 가능한 질문을 만드는 사례로 사용해야 합니다.",
         },
         scope: {
           en: "One-company, one-page conference abstract with no reproducible search protocol, comparison group, or causal outcome evidence.",
-          ko: "한 기업을 다룬 1쪽 학술대회 초록으로 재현 가능한 검색 절차·비교군·인과 결과 근거가 없습니다.",
+          ko: "한 기업을 다룬 1쪽 학술대회 초록으로 재현 가능한 검색 절차, 비교군, 인과 결과 근거가 없습니다.",
         },
       },
     },
@@ -1486,7 +1486,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         artifact: {
           en: "A longitudinal sentiment and keyword analysis spanning 2005 through 2024.",
-          ko: "2005년부터 2024년까지의 종단 감성·키워드 분석을 수행했습니다.",
+          ko: "2005년부터 2024년까지의 종단 감성, 키워드 분석을 수행했습니다.",
         },
         evidence: {
           en: "This work is available as an abstract-book entry; media sentiment is not stakeholder attitude or business performance. I am the corresponding author.",
@@ -1505,15 +1505,15 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "Corporate-transition narratives are often retrospective and selective; large-scale longitudinal news analysis can reveal how sentiment and strategic themes moved across the transition.",
-          ko: "기업 전환 서사는 회고적·선택적인 경우가 많으며 대규모 장기 뉴스 분석은 전환 전후 감성과 전략 주제의 변화를 드러낼 수 있습니다.",
+          ko: "기업 전환 서사는 회고적, 선택적인 경우가 많으며 대규모 장기 뉴스 분석은 전환 전후 감성과 전략 주제의 변화를 드러낼 수 있습니다.",
         },
         contribution: {
           en: "A longitudinal news-data analysis connecting sentiment and keyword patterns to the strategic transition from BigHit to HYBE.",
-          ko: "감성·키워드 패턴을 BigHit에서 HYBE로의 전략 전환과 연결한 장기 뉴스 데이터 분석입니다.",
+          ko: "감성, 키워드 패턴을 BigHit에서 HYBE로의 전략 전환과 연결한 장기 뉴스 데이터 분석입니다.",
         },
         method: {
           en: "45,393 Korean news articles from 2005–2024; lexicon-based analysis plus NLTK/TextBlob sentiment and keyword analysis; comparison of BigHit and HYBE eras.",
-          ko: "2005~2024년 한국 뉴스 45,393건, 사전 기반 분석과 NLTK/TextBlob 감성·키워드 분석, BigHit·HYBE 시기 비교를 사용했습니다.",
+          ko: "2005~2024년 한국 뉴스 45,393건, 사전 기반 분석과 NLTK/TextBlob 감성, 키워드 분석, BigHit, HYBE 시기 비교를 사용했습니다.",
         },
         takeaway: {
           en: "News coverage associated HYBE with a broader set of strategic themes, while average sentiment was lower than in the BigHit period and reflected internal conflict.",
@@ -1525,7 +1525,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding2: {
           en: "Growth and success language was associated with more positive BigHit-era coverage.",
-          ko: "성장·성공 언어는 BigHit 시기의 더 긍정적인 보도와 연결됐습니다.",
+          ko: "성장, 성공 언어는 BigHit 시기의 더 긍정적인 보도와 연결됐습니다.",
         },
         finding3: {
           en: "Innovation supported HYBE's positive narrative, while internal conflict reduced sentiment.",
@@ -1555,7 +1555,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "Content sequence and social form may matter more than positive or negative valence alone.",
-          ko: "긍정·부정의 방향만으로는 부족하며 콘텐츠 순서와 사회적 형식이 중요할 수 있습니다.",
+          ko: "긍정, 부정의 방향만으로는 부족하며 콘텐츠 순서와 사회적 형식이 중요할 수 있습니다.",
         },
         design: {
           en: "Tested content order and collaboration as separate experience-design levers.",
@@ -1563,7 +1563,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         artifact: {
           en: "A four-condition OptiTrack VR recycling study with individual and team play.",
-          ko: "개인·팀 플레이를 비교하는 4조건 OptiTrack VR 재활용 연구를 수행했습니다.",
+          ko: "개인, 팀 플레이를 비교하는 4조건 OptiTrack VR 재활용 연구를 수행했습니다.",
         },
         evidence: {
           en: "A journal study with 65 participants. Small, unequal groups and short-term self-report measures limit statistical power and generalization.",
@@ -1578,7 +1578,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       editorial: {
         question: {
           en: "How do positive and negative VR content, their sequence, and individual versus cooperative play shape environmental awareness?",
-          ko: "긍정·부정 VR 콘텐츠와 제시 순서, 개인·협력 플레이가 환경 인식에 어떤 영향을 주는가?",
+          ko: "긍정, 부정 VR 콘텐츠와 제시 순서, 개인, 협력 플레이가 환경 인식에 어떤 영향을 주는가?",
         },
         gap: {
           en: "VR environmental studies suggest attitude effects, but rarely separate content valence from social play format and presentation order.",
@@ -1586,15 +1586,15 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         contribution: {
           en: "A four-condition study showing that environmental-awareness outcomes depend on the interaction between content sequence and individual or team-based play.",
-          ko: "환경 인식 결과가 콘텐츠 순서와 개인·팀 플레이의 결합에 따라 달라짐을 보인 4조건 연구입니다.",
+          ko: "환경 인식 결과가 콘텐츠 순서와 개인, 팀 플레이의 결합에 따라 달라짐을 보인 4조건 연구입니다.",
         },
         method: {
           en: "65 university students ages 19–27; a projection-based VR recycling game using 12 OptiTrack Prime17W cameras; individual or three-person cooperative play with positive and negative content sequences; pre, mid, and post surveys; paired and independent-sample t-tests.",
-          ko: "19~27세 대학생 65명, OptiTrack Prime17W 12대 기반 프로젝션 VR 재활용 게임, 개인 또는 3인 협력 플레이와 긍정·부정 콘텐츠 순서, 사전·중간·사후 설문, 대응·독립표본 t검정을 사용했습니다.",
+          ko: "19~27세 대학생 65명, OptiTrack Prime17W 12대 기반 프로젝션 VR 재활용 게임, 개인 또는 3인 협력 플레이와 긍정, 부정 콘텐츠 순서, 사전, 중간, 사후 설문, 대응, 독립표본 t검정을 사용했습니다.",
         },
         takeaway: {
           en: "The study suggests that content order and the social format of play matter alongside positive or negative framing in VR environmental learning.",
-          ko: "이 연구는 VR 환경 학습에서 긍정·부정 프레이밍뿐 아니라 콘텐츠 순서와 함께 플레이하는 방식도 중요함을 시사합니다.",
+          ko: "이 연구는 VR 환경 학습에서 긍정, 부정 프레이밍뿐 아니라 콘텐츠 순서와 함께 플레이하는 방식도 중요함을 시사합니다.",
         },
         finding1: {
           en: "Positive content in individual play increased perceived importance of recycling.",
@@ -1610,7 +1610,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         implication: {
           en: "Design environmental games as an affective and social sequence: select not only what players see, but when and with whom they encounter it.",
-          ko: "환경 게임을 정서적·사회적 시퀀스로 설계해 무엇을 볼지뿐 아니라 언제 누구와 경험할지도 결정해야 합니다.",
+          ko: "환경 게임을 정서적, 사회적 시퀀스로 설계해 무엇을 볼지뿐 아니라 언제 누구와 경험할지도 결정해야 합니다.",
         },
         scope: {
           en: "One university-age sample, small and unequal condition cells, one recycling scenario, and short-term self-report outcomes limit statistical power and generalization.",
@@ -1659,7 +1659,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "A single forecasting pipeline struggles with heterogeneous, irregular product demand and can spend substantial effort on features that matter differently by pattern.",
-          ko: "단일 예측 파이프라인은 이질적·불규칙한 제품 수요를 다루기 어렵고 패턴별 중요도가 다른 변수에 불필요한 비용을 쓸 수 있습니다.",
+          ko: "단일 예측 파이프라인은 이질적, 불규칙한 제품 수요를 다루기 어렵고 패턴별 중요도가 다른 변수에 불필요한 비용을 쓸 수 있습니다.",
         },
         contribution: {
           en: "A three-stage forecasting pipeline: K-means demand-pattern clustering, cluster-specific LASSO feature selection, and LSTM sequence prediction.",
@@ -1667,7 +1667,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         method: {
           en: "U.S. retail data from 2014-01-01 to 2016-03-26; 2,548 products and 312,388 observations; 104 training weeks and 12 verification weeks; 24 demand-derived plus six external variables; mMAPE, RMSE, and MAE against LSTM and two partial hybrids.",
-          ko: "2014-01-01부터 2016-03-26까지의 미국 소매 데이터, 상품 2,548개와 관측치 312,388건, 학습 104주와 검증 12주, 수요 파생 변수 24개와 외생 변수 6개를 사용해 LSTM 및 두 부분 결합 모델과 mMAPE·RMSE·MAE를 비교했습니다.",
+          ko: "2014-01-01부터 2016-03-26까지의 미국 소매 데이터, 상품 2,548개와 관측치 312,388건, 학습 104주와 검증 12주, 수요 파생 변수 24개와 외생 변수 6개를 사용해 LSTM 및 두 부분 결합 모델과 mMAPE, RMSE, MAE를 비교했습니다.",
         },
         takeaway: {
           en: "Segment first, select features within each pattern, then forecast: on this dataset the full pipeline outperformed every partial model.",
@@ -1683,7 +1683,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding3: {
           en: "LASSO retained different feature sets by cluster, while lag and moving-average variables remained recurrent signals across patterns.",
-          ko: "LASSO는 군집별로 다른 변수 집합을 선택했고 시차·이동평균 변수는 패턴 전반에서 반복되는 신호였습니다.",
+          ko: "LASSO는 군집별로 다른 변수 집합을 선택했고 시차, 이동평균 변수는 패턴 전반에서 반복되는 신호였습니다.",
         },
         implication: {
           en: "For heterogeneous retail portfolios, model segmentation and feature governance should be designed together rather than added independently.",
@@ -1744,7 +1744,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         method: {
           en: "48 participants in four groups of 12; an OptiTrack recycling task with 30 items and a 60-second limit; each participant first played solo, then in multiplayer; adapted pre/post recycling-awareness survey.",
-          ko: "12명씩 4개 집단, 30개 물품·60초 제한 OptiTrack 재활용 과업, 모든 참여자가 개인 후 다인 플레이, 수정된 재활용 인식 사전·사후 설문을 사용했습니다.",
+          ko: "12명씩 4개 집단, 30개 물품, 60초 제한 OptiTrack 재활용 과업, 모든 참여자가 개인 후 다인 플레이, 수정된 재활용 인식 사전, 사후 설문을 사용했습니다.",
         },
         takeaway: {
           en: "Cooperative play was associated with higher task completion and greater willingness to make an effort to recycle; broad environmental attitudes changed less clearly.",
@@ -1768,7 +1768,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         scope: {
           en: "Fixed solo-to-group order, short exposure, limited demographic and statistical detail, and no long-term behavior measure constrain causal interpretation.",
-          ko: "개인 후 집단으로 고정된 순서, 짧은 노출, 제한된 인구통계·통계 정보, 장기 행동 측정 부재로 인과 해석에 한계가 있습니다.",
+          ko: "개인 후 집단으로 고정된 순서, 짧은 노출, 제한된 인구통계, 통계 정보, 장기 행동 측정 부재로 인과 해석에 한계가 있습니다.",
         },
       },
     },
@@ -1790,7 +1790,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Gamified three exercise types and measured anticipation, continuation, and interest.",
-          ko: "세 가지 운동을 게임화하고 기대감·지속 의향·흥미를 측정했습니다.",
+          ko: "세 가지 운동을 게임화하고 기대감, 지속 의향, 흥미를 측정했습니다.",
         },
         artifact: {
           en: "An early gamified eye-exercise pilot tested across two sessions.",
@@ -1809,7 +1809,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       editorial: {
         question: {
           en: "Can gamifying eye-movement exercises sustain anticipation, continuation, and interest better than conventional repetition?",
-          ko: "안구 운동을 게임화하면 기존 반복 운동보다 기대·지속 의향·흥미를 유지할 수 있는가?",
+          ko: "안구 운동을 게임화하면 기존 반복 운동보다 기대, 지속 의향, 흥미를 유지할 수 있는가?",
         },
         gap: {
           en: "Diplopia exercises can be repetitive and monotonous, creating an adherence problem even when the movement protocol itself is available.",
@@ -1821,7 +1821,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         method: {
           en: "Seven participants: four in a gamified condition and three controls; two exercise sessions 24 hours apart; 1–5 self-report ratings of anticipation, desire to continue, and interest.",
-          ko: "참여자 7명(게임형 4명, 대조 3명), 24시간 간격 2회 운동, 기대·지속 의향·흥미 1~5점 자기보고를 사용했습니다.",
+          ko: "참여자 7명(게임형 4명, 대조 3명), 24시간 간격 2회 운동, 기대, 지속 의향, 흥미 1~5점 자기보고를 사용했습니다.",
         },
         takeaway: {
           en: "Gamification showed a promising adherence signal, but this pilot did not establish rehabilitation efficacy.",
@@ -1845,7 +1845,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         scope: {
           en: "N=7, descriptive percentages only, and the paper does not establish that participants had diagnosed diplopia or stroke. No clinical efficacy claim is warranted.",
-          ko: "N=7의 기술적 비율만 제시하며 참여자의 복시·뇌졸중 진단이 확인되지 않습니다. 임상 효능을 주장할 수 없습니다.",
+          ko: "N=7의 기술적 비율만 제시하며 참여자의 복시, 뇌졸중 진단이 확인되지 않습니다. 임상 효능을 주장할 수 없습니다.",
         },
       },
     },
@@ -1867,7 +1867,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Converted saccade and smooth-pursuit exercises into gaze mechanics with staged difficulty and feedback.",
-          ko: "단속성·원활추종 운동을 단계형 난이도와 피드백을 갖춘 시선 메커니즘으로 전환했습니다.",
+          ko: "단속성, 원활추종 운동을 단계형 난이도와 피드백을 갖춘 시선 메커니즘으로 전환했습니다.",
         },
         artifact: {
           en: "A Meta Quest Pro eye-tracking VR game prototype.",
@@ -1898,7 +1898,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         method: {
           en: "A Meta Quest Pro prototype built with Unity, Oculus, and Meta Movement SDKs, with initial feedback from 24 elementary-school students.",
-          ko: "Unity·Oculus·Meta Movement SDK를 활용해 Meta Quest Pro 프로토타입을 구현하고, 초등학생 24명을 대상으로 초기 사용 경험을 확인했습니다.",
+          ko: "Unity, Oculus, Meta Movement SDK를 활용해 Meta Quest Pro 프로토타입을 구현하고, 초등학생 24명을 대상으로 초기 사용 경험을 확인했습니다.",
         },
         takeaway: {
           en: "The study established prototype feasibility and engagement direction, not therapeutic effectiveness.",
@@ -1918,11 +1918,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         implication: {
           en: "Use the prototype as a platform for ophthalmology-linked usability and clinical testing, with measures beyond enjoyment.",
-          ko: "프로토타입을 안과 연계 사용성·임상 검증 플랫폼으로 사용하고 재미 이상의 지표를 측정해야 합니다.",
+          ko: "프로토타입을 안과 연계 사용성, 임상 검증 플랫폼으로 사용하고 재미 이상의 지표를 측정해야 합니다.",
         },
         scope: {
           en: "Children rather than patients, sparse pilot-method detail, and no statistical or clinical endpoint; feasibility cannot be generalized to rehabilitation efficacy.",
-          ko: "환자가 아닌 아동 표본, 제한된 예비 방법 정보, 통계·임상 종점 부재로 구현 가능성을 재활 효능으로 일반화할 수 없습니다.",
+          ko: "환자가 아닌 아동 표본, 제한된 예비 방법 정보, 통계, 임상 종점 부재로 구현 가능성을 재활 효능으로 일반화할 수 없습니다.",
         },
       },
     },
@@ -1952,7 +1952,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         evidence: {
           en: "A one-page abstract with no reported N, instrument, effect estimate, or follow-up; it does not establish treatment efficacy.",
-          ko: "한 페이지 초록이며 표본 수·측정도구·효과 추정치·추적조사를 보고하지 않아 치료 효과를 입증하지 않습니다.",
+          ko: "한 페이지 초록이며 표본 수, 측정도구, 효과 추정치, 추적조사를 보고하지 않아 치료 효과를 입증하지 않습니다.",
         },
       },
       palette: "oxide",
@@ -1967,7 +1967,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         gap: {
           en: "Real-world exposure is resource-intensive and difficult to control, while prior VR designs did not sufficiently structure space and distance as person-specific exposure variables.",
-          ko: "현실 노출은 자원이 많이 들고 통제가 어려우며 기존 VR 설계는 공간·거리를 개인별 노출 변수로 충분히 구조화하지 못했습니다.",
+          ko: "현실 노출은 자원이 많이 들고 통제가 어려우며 기존 VR 설계는 공간, 거리를 개인별 노출 변수로 충분히 구조화하지 못했습니다.",
         },
         contribution: {
           en: "A preliminary VR comparison that uses spatial distance to control the intensity and progression of exposure to dogs.",
@@ -1975,7 +1975,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         method: {
           en: "Preliminary randomized two-group VR study; a realistic dog advanced through stages from far away to hand reach versus immediate closest-stage exposure; pre/post fear questionnaire. The one-page source does not report N, instrument, or statistics.",
-          ko: "예비 무작위 2집단 VR 연구로 현실적 개가 먼 거리에서 손 닿는 거리까지 단계적으로 접근하는 조건과 즉시 근접 조건을 비교하고 사전·사후 공포 설문을 사용했습니다. 1쪽 자료에는 N·도구·통계가 없습니다.",
+          ko: "예비 무작위 2집단 VR 연구로 현실적 개가 먼 거리에서 손 닿는 거리까지 단계적으로 접근하는 조건과 즉시 근접 조건을 비교하고 사전, 사후 공포 설문을 사용했습니다. 1쪽 자료에는 N, 도구, 통계가 없습니다.",
         },
         takeaway: {
           en: "The preliminary findings support further study of distance as an adjustable part of VR exposure design; they do not establish treatment effectiveness.",
@@ -1999,7 +1999,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         scope: {
           en: "One-page preliminary abstract with no sample size, demographics, validated measure, statistical test, effect size, clinical supervision, or follow-up. It does not establish treatment efficacy.",
-          ko: "표본 수·인구통계·검증 척도·통계 검정·효과크기·임상 감독·추적관찰이 없는 1쪽 예비 초록으로 치료 효능을 입증하지 않습니다.",
+          ko: "표본 수, 인구통계, 검증 척도, 통계 검정, 효과크기, 임상 감독, 추적관찰이 없는 1쪽 예비 초록으로 치료 효능을 입증하지 않습니다.",
         },
       },
     },
@@ -2029,7 +2029,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         evidence: {
           en: "Available metadata and abstract report improvement direction but no extractable magnitude, uncertainty, or external validity.",
-          ko: "확인 가능한 메타데이터와 초록은 개선 방향만 보고하며 크기·불확실성·외적 타당도는 제시하지 않습니다.",
+          ko: "확인 가능한 메타데이터와 초록은 개선 방향만 보고하며 크기, 불확실성, 외적 타당도는 제시하지 않습니다.",
         },
       },
       palette: "moss",
@@ -2040,7 +2040,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       editorial: {
         question: {
           en: "Can grouping retail products by time-series and demand-pattern features improve the predictive performance of multiple machine-learning models?",
-          ko: "시계열·수요 패턴 특징으로 소매 제품을 군집화하면 여러 머신러닝 모델의 예측 성능을 높일 수 있는가?",
+          ko: "시계열, 수요 패턴 특징으로 소매 제품을 군집화하면 여러 머신러닝 모델의 예측 성능을 높일 수 있는가?",
         },
         gap: {
           en: "A global forecasting model treats heterogeneous product-demand shapes alike, even though different patterns may require different decision boundaries.",
@@ -2048,11 +2048,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         contribution: {
           en: "A hybrid clustering approach that segments products before applying and comparing DNN, MLP, LSTM, random forest, and XGBoost demand models.",
-          ko: "제품을 먼저 세분화한 뒤 DNN·MLP·LSTM·랜덤포레스트·XGBoost 수요 모델을 적용·비교하는 결합 군집화 접근입니다.",
+          ko: "제품을 먼저 세분화한 뒤 DNN, MLP, LSTM, 랜덤포레스트, XGBoost 수요 모델을 적용, 비교하는 결합 군집화 접근입니다.",
         },
         method: {
           en: "1,624 retail products with three years of weekly demand; K-means over combined time-series and demand-pattern features; five forecasting model families compared with and without clustering.",
-          ko: "제품 1,624개의 3년 주간 수요, 시계열·수요 패턴 결합 특징의 K-means, 군집화 전후 5개 예측 모델군 비교를 사용했습니다.",
+          ko: "제품 1,624개의 3년 주간 수요, 시계열, 수요 패턴 결합 특징의 K-means, 군집화 전후 5개 예측 모델군 비교를 사용했습니다.",
         },
         takeaway: {
           en: "Segmenting heterogeneous demand before prediction can improve the fit of downstream models, but the accessible record does not expose exact gains.",
@@ -2064,7 +2064,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         finding2: {
           en: "Multiple neural and tree-based forecasters were tested under clustered and unclustered conditions.",
-          ko: "여러 신경망·트리 기반 예측기를 군집화 조건과 비군집 조건에서 비교했습니다.",
+          ko: "여러 신경망, 트리 기반 예측기를 군집화 조건과 비군집 조건에서 비교했습니다.",
         },
         finding3: {
           en: "The abstract reports improved forecasting after clustering, but does not give numerical estimates of the improvement.",
@@ -2072,11 +2072,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         implication: {
           en: "Use clustering as a model-selection and specialization layer, then publish cluster stability and per-model effect sizes for operational decisions.",
-          ko: "군집화를 모델 선택·특화 계층으로 사용하고 운영 판단을 위해 군집 안정성과 모델별 효과크기를 보고해야 합니다.",
+          ko: "군집화를 모델 선택, 특화 계층으로 사용하고 운영 판단을 위해 군집 안정성과 모델별 효과크기를 보고해야 합니다.",
         },
         scope: {
           en: "One retail dataset and abstract-level public results; the accessible record does not establish external validity, uncertainty, or exact improvement magnitudes.",
-          ko: "한 소매 데이터셋과 초록 수준 공개 결과로 외적 타당성·불확실성·정확한 향상 크기를 확인할 수 없습니다.",
+          ko: "한 소매 데이터셋과 초록 수준 공개 결과로 외적 타당성, 불확실성, 정확한 향상 크기를 확인할 수 없습니다.",
         },
       },
     },
@@ -2102,7 +2102,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         artifact: {
           en: "An early pipeline combining clustering, feature selection, and forecasting across 2,693 retail products.",
-          ko: "소매 상품 2,693개에 군집화·변수 선택·예측을 결합한 초기 파이프라인입니다.",
+          ko: "소매 상품 2,693개에 군집화, 변수 선택, 예측을 결합한 초기 파이프라인입니다.",
         },
         evidence: {
           en: "This one-page abstract does not report numerical results or uncertainty; the later preprint provides stronger evidence. I am fourth author.",
@@ -2129,7 +2129,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         method: {
           en: "2,693 retail products; two years of weekly demand; 24 demand-derived and six external variables; K-means, cluster-specific LASSO, and LSTM; mMAPE, RMSE, and MAE against four benchmarks.",
-          ko: "소매 제품 2,693개, 2년 주간 수요, 수요 파생 24개·외생 6개 변수, K-means·군집별 LASSO·LSTM, 4개 기준 모델과 mMAPE·RMSE·MAE를 비교했습니다.",
+          ko: "소매 제품 2,693개, 2년 주간 수요, 수요 파생 24개, 외생 6개 변수, K-means, 군집별 LASSO, LSTM, 4개 기준 모델과 mMAPE, RMSE, MAE를 비교했습니다.",
         },
         takeaway: {
           en: "The abstract proposes selecting features separately for each demand cluster before LSTM forecasting; the reported advantage is not quantified.",
@@ -2153,7 +2153,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         scope: {
           en: "One-page abstract without data provenance, split protocol, benchmark identities, numerical results, or uncertainty; the later preprint is the stronger evidence source.",
-          ko: "데이터 출처·분할 절차·기준 모델명·수치 결과·불확실성이 없는 1쪽 초록이며 후속 프리프린트가 더 강한 근거입니다.",
+          ko: "데이터 출처, 분할 절차, 기준 모델명, 수치 결과, 불확실성이 없는 1쪽 초록이며 후속 프리프린트가 더 강한 근거입니다.",
         },
       },
     },
@@ -2172,20 +2172,20 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       story: {
         research: {
-          en: "SK Group's overnight AI hackathon, organized by SK AX and sponsored by SK hynix.",
-          ko: "SK(주)AX 주관·SK하이닉스 후원으로 열린 SK그룹의 무박 2일 AI 해커톤입니다.",
+          en: "SK Group’s AI hackathon, organized by SK AX and sponsored by SK hynix.",
+          ko: "SK AX가 주관하고 SK하이닉스가 후원한 SK그룹의 AI 해커톤입니다.",
         },
         design: {
-          en: "The culminating stage of Pre-SKALA, after a three-week online AI bootcamp.",
-          ko: "3주간의 온라인 AI 부트캠프에 이은 Pre-SKALA의 최종 단계입니다.",
+          en: "The concluding hackathon of Pre-SKALA, an introductory program for SKALA (SK AI Leader Academy).",
+          ko: "SKALA(SK AI Leader Academy)의 사전 과정인 Pre-SKALA를 마무리하는 해커톤입니다.",
         },
         artifact: {
-          en: "The team's hackathon entry.",
-          ko: "팀의 해커톤 출품작입니다.",
+          en: "AI services addressing everyday challenges under the theme “AI Native Future.”",
+          ko: "“AI Native Future: AI로 다시 설계하다”를 주제로 일상의 불편을 해결하는 AI 서비스 개발 대회입니다.",
         },
         evidence: {
-          en: "Special Award for outstanding results.",
-          ko: "우수한 성과로 특별상 수상.",
+          en: "Received the Special Award.",
+          ko: "특별상을 수상했습니다.",
         },
       },
       palette: "award",
@@ -2200,28 +2200,28 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       editorial: {
         verifiedResult: {
-          en: "Received the Special Award at Pre-SKALA AI Hackathon 2026, SK Group's AI hackathon organized by SK AX and sponsored by SK hynix, for outstanding results on the mission to develop an AI service that solves everyday inconveniences under the theme \"AI Native Future: Redesigning with AI.\"",
-          ko: "SK그룹 AI 해커톤 Pre-SKALA AI 해커톤 2026(주관 SK AX, 후원 SK하이닉스)에서 \"AI Native Future, AI로 다시 설계하다\"를 주제로 한 \"일상 생활의 불편함을 해결하는 AI 서비스를 개발하라\" 미션에서 우수한 성과를 거두어 특별상 수상.",
+          en: "Received the Special Award at SK Group’s Pre-SKALA AI Hackathon 2026, organized by SK AX and sponsored by SK hynix. As the culminating event of Pre-SKALA, the introductory program for SKALA (SK AI Leader Academy), the hackathon challenged participants to develop AI services addressing everyday challenges under the theme “AI Native Future.”",
+          ko: "SK AX가 주관하고 SK하이닉스가 후원한 SK그룹의 Pre-SKALA AI 해커톤 2026에서 특별상을 수상했다. SKALA(SK AI Leader Academy)의 사전 과정인 Pre-SKALA를 마무리하는 대회로, “AI Native Future: AI로 다시 설계하다”를 주제로 일상의 불편을 해결하는 AI 서비스를 개발하는 행사다.",
         },
         selectionContext: {
-          en: "Organized by SK AX and sponsored by SK hynix as part of Pre-SKALA, the entry track to SKALA, SK's AI Leader Academy.",
-          ko: "SK(주)AX 주관, SK하이닉스 후원. SK그룹 AI 인재양성 프로그램 SKALA의 첫걸음인 Pre-SKALA의 일환입니다.",
+          en: "Organizer: SK AX. Sponsor: SK hynix.",
+          ko: "주관: SK AX. 후원: SK하이닉스.",
         },
         challenge: {
           en: "Theme \"AI Native Future: Redesigning with AI\"; mission: develop an AI service that solves everyday inconveniences.",
           ko: "주제 \"AI Native Future, AI로 다시 설계하다\", 미션 \"일상 생활의 불편함을 해결하는 AI 서비스를 개발하라\".",
         },
         contribution: {
-          en: "Competed as a team and received the Special Award for outstanding results.",
-          ko: "팀으로 참가해 우수한 성과로 특별상을 받았습니다.",
+          en: "Received the Special Award at Pre-SKALA AI Hackathon 2026.",
+          ko: "Pre-SKALA AI 해커톤 2026에서 특별상을 수상했습니다.",
         },
         criteria: {
-          en: "A Special Award at SK Group's AI hackathon.",
-          ko: "SK그룹 AI 해커톤에서 받은 특별상입니다.",
+          en: "Special Award, Pre-SKALA AI Hackathon 2026.",
+          ko: "Pre-SKALA AI 해커톤 2026 특별상입니다.",
         },
         validates: {
-          en: "Strong results in a selective corporate AI hackathon.",
-          ko: "기업 AI 해커톤에서 거둔 우수한 성과입니다.",
+          en: "Recognition at SK Group’s AI service development hackathon.",
+          ko: "SK그룹의 AI 서비스 개발 해커톤 수상 성과입니다.",
         },
       },
     },
@@ -2261,21 +2261,21 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "FDE",
       spineVenue: "FDE",
       awardName: {
-        en: "KRAFTON Cofathon: AI Native Battlegrounds | Top 3 Solo Finalist",
-        ko: "KRAFTON 코파톤: AI Native Battlegrounds | 개인 참가 Top 3",
+        en: "Top 3 Finalist (Solo) – KRAFTON FDE Track",
+        ko: "Top 3 이내 선정(개인 참가) – 크래프톤 FDE 트랙",
       },
       editorial: {
         verifiedResult: {
-          en: "Placed in the top 3 as a solo entrant. I built a working AI application and prepared the blind-review submission in under four hours.",
-          ko: "개인 참가로 Top 3 선정. 4시간 이내에 AI 애플리케이션을 단독 개발하고 블라인드 심사용 제출물을 완성했습니다.",
+          en: "Placed in the top 3 in the KRAFTON Forward Deployed Engineer track at Cofathon: AI Native Battlegrounds. The hiring-linked hackathon tested problem definition and application development with AI; KRAFTON hosted the event with CJ Olive Young as domain partner and OpenAI as technology partner.",
+          ko: "Cofathon: AI Native Battlegrounds의 크래프톤 FDE(Forward Deployed Engineer) 트랙에서 Top 3에 선정되었다. AI를 활용한 문제 정의와 애플리케이션 구현 역량을 평가하는 채용 연계 해커톤으로, 크래프톤이 주최하고 CJ올리브영이 도메인 파트너, OpenAI가 기술 파트너로 참여했다.",
         },
         selectionContext: {
-          en: "The one-day final covered requirements discovery, implementation, verification, and submission. The event offered prizes and a recruiting fast-track.",
-          ko: "하루 동안 진행된 결선에서 요구사항 파악, 구현, 검증, 제출을 모두 수행했습니다. 대회에는 시상과 채용 우대 혜택이 마련되어 있었습니다.",
+          en: "Host: KRAFTON. Domain partner: CJ Olive Young. Technology partner: OpenAI.",
+          ko: "주최: 크래프톤. 도메인 파트너: CJ올리브영. 기술 파트너: OpenAI.",
         },
         challenge: {
           en: "Participants had to communicate with virtual stakeholders, define an unseen business problem, plan a solution, and implement a working application under a compressed event schedule.",
-          ko: "가상 이해관계자와 소통해 처음 보는 비즈니스 문제를 정의하고 압축된 일정 안에 해결안을 기획·구현해 작동형 애플리케이션을 제출해야 했습니다.",
+          ko: "가상 이해관계자와 소통해 처음 보는 비즈니스 문제를 정의하고 압축된 일정 안에 해결안을 기획, 구현해 작동형 애플리케이션을 제출해야 했습니다.",
         },
         contribution: {
           en: "I handled the full workflow independently: interviewing virtual stakeholders, defining requirements, directing AI-assisted development, testing the application, and preparing the blind-review submission.",
@@ -2283,7 +2283,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         criteria: {
           en: "An individual finalist placement for a working AI application, developed and submitted solo.",
-          ko: "작동하는 AI 애플리케이션을 단독 개발·제출해 얻은 개인 결선 진출 성과입니다.",
+          ko: "작동하는 AI 애플리케이션을 단독 개발, 제출해 얻은 개인 결선 진출 성과입니다.",
         },
         validates: {
           en: "Independent delivery of a working AI product from an unfamiliar and initially ambiguous brief.",
@@ -2293,14 +2293,14 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "icdr-2026-ai-hackathon",
-      sourceIndex: 2,
+      sourceIndex: 11,
       shortTitle: {
         en: "ICDR AI Hackathon",
         ko: "ICDR AI 해커톤",
       },
       category: {
-        en: "Hackathon",
-        ko: "해커톤",
+        en: "Research activity",
+        ko: "연구 활동",
       },
       story: {
         research: {
@@ -2316,8 +2316,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "KSCDR 해커톤용으로 개발한 AI 기반 접근성 프로토타입입니다.",
         },
         evidence: {
-          en: "Participated among 918 teams and 2,251+ participants.",
-          ko: "팀 918개, 참가자 2,251명 이상이 참여한 행사에 참가했습니다.",
+          en: "Developed an AI accessibility solution for the ICDR 2026 hackathon.",
+          ko: "ICDR 2026 연계 해커톤에서 AI 접근성 솔루션을 개발했습니다.",
         },
       },
       palette: "award",
@@ -2332,12 +2332,12 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       editorial: {
         verifiedResult: {
-          en: "Developed an AI-powered accessibility solution at KSCDR's AI Hackathon for People with Disabilities alongside ICDR 2026 (918 teams; 2,251+ participants).",
-          ko: "KSCDR AI Hackathon for People with Disabilities(ICDR 2026 병행)에서 장애인을 위한 AI 기반 접근성 솔루션을 개발했습니다.",
+          en: "Developed an AI accessibility solution for the AI Hackathon for People with Disabilities, organized by the King Salman Center for Disability Research alongside ICDR 2026 in Riyadh. Boeing Saudi Arabia was the strategic sponsor.",
+          ko: "리야드에서 열린 ICDR 2026 연계 장애인 AI 해커톤에서 AI 접근성 솔루션을 개발했다. King Salman Center for Disability Research가 주최하고 Boeing Saudi Arabia가 전략 후원사로 참여한 행사다.",
         },
         selectionContext: {
-          en: "Organized by the King Salman Center for Disability Research with Boeing Saudi Arabia as strategic sponsor.",
-          ko: "King Salman Center for Disability Research 주최, Boeing Saudi Arabia 전략 스폰서.",
+          en: "Organizer: King Salman Center for Disability Research. Strategic sponsor: Boeing Saudi Arabia.",
+          ko: "주최: King Salman Center for Disability Research. 전략 후원: Boeing Saudi Arabia.",
         },
         challenge: {
           en: "Build an AI accessibility solution under hackathon constraints for people with disabilities.",
@@ -2348,8 +2348,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "참가자로서 AI 기반 접근성 솔루션을 개발했습니다.",
         },
         criteria: {
-          en: "Participation in a large international accessibility AI hackathon.",
-          ko: "대규모 국제 접근성 AI 해커톤 참가.",
+          en: "Hackathon participation and prototype development.",
+          ko: "해커톤 참가와 프로토타입 개발 활동입니다.",
         },
         validates: {
           en: "Delivery of an accessibility-focused AI prototype in a competitive international setting.",
@@ -2359,7 +2359,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "game-society-best-presentation",
-      sourceIndex: 3,
+      sourceIndex: 2,
       shortTitle: {
         en: "Accessible AI Paper Award",
         ko: "접근성 AI 논문상",
@@ -2375,7 +2375,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Synthesized barrier interpretation and a To Play, Easy Play, Better Play design hierarchy.",
-          ko: "장벽 해석과 To Play·Easy Play·Better Play 설계 위계를 종합했습니다.",
+          ko: "장벽 해석과 To Play, Easy Play, Better Play 설계 위계를 종합했습니다.",
         },
         artifact: {
           en: "A six-page Korea Game Society conference paper that I co-authored.",
@@ -2393,17 +2393,17 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "KGS",
       spineVenue: "KGS",
       awardName: {
-        en: "Best Presentation Award, Korea Game Society Spring Conference 2026",
-        ko: "2026 한국게임학회 춘계학술발표대회 우수발표논문상",
+        en: "Outstanding Presentation Paper Award – Accessibility AI\n                      Research",
+        ko: "우수발표논문상 – 접근성 AI 연구",
       },
       editorial: {
         verifiedResult: {
-          en: "The paper received the Best Presentation Award, with me contributing as second author.",
-          ko: "제2저자로 참여한 논문이 우수발표논문상을 받았습니다.",
+          en: "Received the Outstanding Presentation Paper Award at the Korea Game Society Spring Conference 2026. As second author, helped translate responses from 112 players with disabilities into accessibility requirements and design principles for game AI assistance.",
+          ko: "한국게임학회 2026 춘계학술발표대회에서 우수발표논문상을 수상했다. 제2저자로서 장애인 플레이어 112명의 응답을 게임 AI 지원의 접근성 요구사항과 설계 원칙으로 구체화했다.",
         },
         selectionContext: {
-          en: "The six-page paper (pp. 83–88) was presented at Tech University of Korea on 30 May 2026. I contributed as second author, rather than as the presenter.",
-          ko: "6쪽 분량의 논문(83~88쪽)이 2026년 5월 30일 한국공학대학교에서 발표되었습니다. 저는 발표자가 아닌 제2저자로 연구에 기여했습니다.",
+          en: "Awarding organization: Korea Game Society.",
+          ko: "수여 기관: 한국게임학회.",
         },
         challenge: {
           en: "The team synthesized open-ended responses from 112 players with disabilities into evidence-based barrier categories, accessibility requirements, and design principles.",
@@ -2425,7 +2425,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "edu40-ta-excellence",
-      sourceIndex: 4,
+      sourceIndex: 3,
       shortTitle: {
         en: "Education4.0 Q First Place",
         ko: "Education4.0 Q 최우수상",
@@ -2437,7 +2437,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "Question-centered teaching support required a clear record of planning, operation, and reflection.",
-          ko: "질문 중심 수업 지원은 계획·운영·성찰을 명확하게 기록해야 했습니다.",
+          ko: "질문 중심 수업 지원은 계획, 운영, 성찰을 명확하게 기록해야 했습니다.",
         },
         design: {
           en: "Structured teaching operations and reflection for institutional review and reuse.",
@@ -2459,21 +2459,21 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "KAIST",
       spineVenue: "KAIST",
       awardName: {
-        en: "Top Excellence Award (1st Place), Education4.0 Q TA Activity Report",
-        ko: "Education4.0 Q 조교 활동보고서 최우수상(1위)",
+        en: "Top Excellence Award (1st Place) – Education4.0 Q TA\n                      Report",
+        ko: "최우수상(1위) – Education4.0 Q 조교 활동보고서",
       },
       editorial: {
         verifiedResult: {
-          en: "I won first place and received KAIST's Top Excellence Award for the Education4.0 Q TA Activity Report on 23 March 2026.",
-          ko: "2026년 3월 23일 KAIST Education4.0 Q 조교 활동보고서 평가에서 1위에 선정되어 최우수상을 받았습니다.",
+          en: "Received KAIST’s Top Excellence Award for an Education4.0 Q teaching assistant report. The report documented the planning and delivery of course support centered on student questions and interaction.",
+          ko: "Education4.0 Q 조교 활동보고서로 KAIST 최우수상을 수상했다. 학생의 질문과 상호작용을 중심으로 수업 지원을 기획하고 운영한 과정을 정리했다.",
         },
         selectionContext: {
-          en: "KAIST awarded the first-place distinction for teaching-assistant practice within its question-centered Education4.0 Q learning model.",
-          ko: "KAIST는 질문 중심 Education4.0 Q 학습 모델의 조교 실천 평가에서 1위 성과에 최우수상을 수여했습니다.",
+          en: "Awarding institution: KAIST.",
+          ko: "수여 기관: KAIST.",
         },
         challenge: {
           en: "The assessed work was a TA activity report documenting how question-centered course support was planned, operated, and reflected upon.",
-          ko: "질문 중심 수업 지원을 어떻게 기획·운영하고 성찰했는지 기록한 조교 활동보고서가 평가 대상이었습니다.",
+          ko: "질문 중심 수업 지원을 어떻게 기획, 운영하고 성찰했는지 기록한 조교 활동보고서가 평가 대상이었습니다.",
         },
         contribution: {
           en: "I wrote the report, documenting the design and operation of question-centered teaching support and the lessons learned from practice.",
@@ -2491,7 +2491,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "asan-climate-tech-team",
-      sourceIndex: 5,
+      sourceIndex: 4,
       shortTitle: {
         en: "Climate-Tech Venture Selection",
         ko: "기후테크 창업팀 선정",
@@ -2507,7 +2507,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Integrated AR scanning, incentives, environmental data, AI modeling, and IP planning.",
-          ko: "AR 스캔·인센티브·환경 데이터·AI 모델링·지식재산 계획을 통합했습니다.",
+          ko: "AR 스캔, 인센티브, 환경 데이터, AI 모델링, 지식재산 계획을 통합했습니다.",
         },
         artifact: {
           en: "A venture submission that I led as the named team representative.",
@@ -2525,17 +2525,17 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "ASAN",
       spineVenue: "ASAN",
       awardName: {
-        en: "Asan UniverCT Climate-Tech Venture Team",
-        ko: "아산 UniverCT 기후테크 창업팀",
+        en: "Selected Climate-Tech Venture Team",
+        ko: "기후테크 창업팀 선정",
       },
       editorial: {
         verifiedResult: {
-          en: "I represented Glean when the team was selected for KAIST's Asan UniverCT climate-tech program.",
-          ko: "Glean의 팀 대표로 KAIST 아산 UniverCT 기후테크 프로그램에 선정되었습니다.",
+          en: "Selected as a climate-tech venture team in KAIST’s Asan UniverCT program, supported by the Asan Nanum Foundation. As team representative, led venture planning and AI modeling for Glean, an AR recycling-reward service.",
+          ko: "아산나눔재단이 지원하는 KAIST 아산 UniverCT 프로그램의 기후테크 창업팀으로 선정되었다. 팀 대표로 AR 재활용 리워드 서비스 Glean의 사업 기획과 AI 모델링을 이끌었다.",
         },
         selectionContext: {
-          en: "Selected teams received mentorship and venture-development support from the Asan Nanum Foundation.",
-          ko: "선정팀은 아산나눔재단의 멘토링과 사업화 지원을 받았습니다.",
+          en: "Program: KAIST Asan UniverCT. Supporting foundation: Asan Nanum Foundation.",
+          ko: "운영 프로그램: KAIST 아산 UniverCT. 지원: 아산나눔재단.",
         },
         challenge: {
           en: "Teams had to frame a climate problem as a viable venture and develop it through university-linked entrepreneurship support toward a demonstrable concept.",
@@ -2543,7 +2543,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         contribution: {
           en: "As team representative, I led venture coordination, AI modeling, and patent development for Glean's AR litter-scanning and recycling-reward service.",
-          ko: "팀 대표로 Glean의 AR 쓰레기 스캔·재활용 리워드 서비스에 대한 사업 총괄, AI 모델링, 특허 개발을 이끌었습니다.",
+          ko: "팀 대표로 Glean의 AR 쓰레기 스캔, 재활용 리워드 서비스에 대한 사업 총괄, AI 모델링, 특허 개발을 이끌었습니다.",
         },
         criteria: {
           en: "Selection for a climate-tech entrepreneurship program, with mentorship and venture-development support.",
@@ -2557,7 +2557,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "pohang-media-facade-camp",
-      sourceIndex: 6,
+      sourceIndex: 5,
       shortTitle: {
         en: "Underwater Media Art",
         ko: "수중 미디어 아트",
@@ -2580,8 +2580,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "건축물의 미디어 파사드에 맞춰 구현한 Unreal Engine 콘텐츠입니다.",
         },
         evidence: {
-          en: "The co-hosts awarded our media-façade prototype the Grand Prize, and I led its technical implementation.",
-          ko: "공동 주최 기관이 우리 미디어파사드 프로토타입에 대상을 수여했으며 제가 기술 구현을 총괄했습니다.",
+          en: "Received the Top Excellence Award (Handong Global University President’s Award) for the team’s media-façade prototype.",
+          ko: "팀의 미디어 파사드 프로토타입으로 최우수상인 한동대학교 총장상을 수상했습니다.",
         },
       },
       palette: "award",
@@ -2591,29 +2591,29 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "HGU",
       spineVenue: "HGU",
       awardName: {
-        en: "Handong Global University President's Award, Pohang Culture and Arts Factory Media-Façade Hackathon",
-        ko: "한동대학교 총장상, 포항문화예술공장 미디어파사드 해커톤",
+        en: "Top Excellence Award (Handong Global University President's Award) –\n                      Media-Façade\n                      Division",
+        ko: "최우수상(한동대학교 총장상) – 미디어 파사드 부문",
       },
       editorial: {
         verifiedResult: {
-          en: "I led the technical development of the Unreal Engine media-façade prototype that received the hackathon's Grand Prize and HGU President's Award.",
-          ko: "해커톤 대상인 한동대학교 총장상을 받은 Unreal Engine 미디어 파사드 프로토타입의 기술 개발을 주도했습니다.",
+          en: "Received the Top Excellence Award (Handong Global University President’s Award) in the media-façade division of the Pohang Culture & Arts Factory Hackathon. Led the Unreal Engine implementation of a working prototype for projection on a large architectural surface.",
+          ko: "포항문화예술공장 해커톤 미디어 파사드 부문에서 최우수상인 한동대학교 총장상을 수상했다. 대형 건축물 외벽에 영상을 투사하는 프로토타입의 Unreal Engine 구현을 이끌었다.",
         },
         selectionContext: {
-          en: "The five-day Unreal Engine program brought together 20 participants and offered KRW 5 million in prizes and benefits. Our prototype received the top distinction, the HGU President's Award.",
-          ko: "20명이 참여한 5일간의 Unreal Engine 프로그램으로, 500만원 상당의 시상이 마련되었습니다. 우리 프로토타입은 최고상인 한동대학교 총장상을 받았습니다.",
+          en: "Event institutions: Pohang City, Pohang Cultural Foundation, KT, Handong Global University.",
+          ko: "행사 관련 기관: 포항시, 포항문화재단, KT, 한동대학교.",
         },
         challenge: {
           en: "The team had to turn an environmental and smart-city theme into large-scale content that could run reliably on a real architectural media surface.",
-          ko: "환경·스마트시티 주제를 실제 건축 미디어 표면에서 안정적으로 구동되는 대형 콘텐츠로 구현해야 했습니다.",
+          ko: "환경, 스마트시티 주제를 실제 건축 미디어 표면에서 안정적으로 구동되는 대형 콘텐츠로 구현해야 했습니다.",
         },
         contribution: {
           en: "I led the Unreal Engine implementation and technical delivery of the working underwater media-façade experience.",
           ko: "실제로 구동되는 수중 미디어 파사드 경험의 Unreal Engine 구현과 기술 개발을 총괄했습니다.",
         },
         criteria: {
-          en: "The hackathon's Grand Prize, awarded to the team's media-facade prototype. I led its technical implementation.",
-          ko: "팀의 미디어 파사드 프로토타입으로 해커톤 대상을 받았으며, 저는 기술 구현을 주도했습니다.",
+          en: "Top Excellence Award (Handong Global University President’s Award), Media-Façade Division.",
+          ko: "미디어 파사드 부문 최우수상인 한동대학교 총장상입니다.",
         },
         validates: {
           en: "Leading the technical realization of a large-scale interactive-media concept under a fixed production schedule.",
@@ -2623,7 +2623,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "eye-tracking-vr-research-award",
-      sourceIndex: 7,
+      sourceIndex: 6,
       shortTitle: {
         en: "Eye-Tracking VR Excellence",
         ko: "시선 추적 VR 우수상",
@@ -2639,7 +2639,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
         },
         design: {
           en: "Combined gaze interaction, exercise logic, and a preliminary user-facing experience.",
-          ko: "시선 상호작용·운동 논리·예비 사용자 경험을 하나로 결합했습니다.",
+          ko: "시선 상호작용, 운동 논리, 예비 사용자 경험을 하나로 결합했습니다.",
         },
         artifact: {
           en: "The seven-author Eye-Tracking-Based VR Interactive Game for Eye Exercises paper.",
@@ -2657,17 +2657,17 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "KMMS",
       spineVenue: "KMMS",
       awardName: {
-        en: "2023 KMMS Fall Undergraduate Paper Competition",
-        ko: "2023 한국멀티미디어학회 추계학부생논문경진대회",
+        en: "Excellence Award – Eye-Tracking VR Research",
+        ko: "우수상 – 시선 추적 VR 연구",
       },
       editorial: {
         verifiedResult: {
-          en: "I received an Excellence Award as fourth author of “Eye-tracking-based VR interactive game for eye exercises” on 17 November 2023.",
-          ko: "2023년 11월 17일 「안구 운동을 위한 시선 추적 기반 VR 인터랙티브 게임」의 제4저자로 우수상을 받았습니다.",
+          en: "Received the Excellence Award at the Korea Multimedia Society Fall Undergraduate Paper Competition for research on an eye-tracking VR game for eye exercises. Contributed to the design and development of the gaze-controlled prototype.",
+          ko: "한국멀티미디어학회 추계 학부생 논문경진대회에서 안구 운동을 위한 시선 추적 VR 게임 연구로 우수상을 수상했다. 시선 제어 프로토타입의 설계와 개발에 참여했다.",
         },
         selectionContext: {
-          en: "The society's fall undergraduate paper competition recognized the seven-author research team's gaze-controlled VR prototype.",
-          ko: "학회 추계학부생논문경진대회에서 저자 7명이 수행한 시선 제어 VR 프로토타입 연구로 수상했습니다.",
+          en: "Awarding organization: Korea Multimedia Society.",
+          ko: "수여 기관: 한국멀티미디어학회.",
         },
         challenge: {
           en: "The paper had to present a viable gaze-controlled VR game that translated eye exercises into interactive mechanics and a preliminary user-facing prototype.",
@@ -2689,7 +2689,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "watchers-metaverse-excellence",
-      sourceIndex: 8,
+      sourceIndex: 7,
       shortTitle: {
         en: "Watchers VR Excellence",
         ko: "Watchers VR 우수상",
@@ -2704,16 +2704,16 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "팀은 안구 근육 운동 요구를 일관된 Meta Quest Pro 경험으로 전환했습니다.",
         },
         design: {
-          en: "I contributed VR content research and experience design; Youngsung Lee served as team lead.",
-          ko: "VR 콘텐츠 조사와 경험 설계에 기여했으며, 이영성이 팀 리드를 맡았습니다.",
+          en: "Contributed VR content research and user-experience design.",
+          ko: "VR 콘텐츠 조사와 사용자 경험 설계에 기여했습니다.",
         },
         artifact: {
           en: "Watchers, an integrated demonstrable XR experience by Team EyeCU.",
           ko: "Team EyeCU가 구현한 통합형 XR 경험 Watchers입니다.",
         },
         evidence: {
-          en: "Team EyeCU received the Excellence Award, named for Skonec Entertainment's CEO, with KRW 5 million and a recruitment benefit. Youngsung Lee led the team.",
-          ko: "Team EyeCU는 스코넥엔터테인먼트 대표이사상인 우수상과 상금 500만원, 채용 우대 혜택을 받았습니다. 팀장은 이영성이었습니다.",
+          en: "Team EyeCU received the Excellence Award (Skonec Entertainment CEO Award) for Watchers.",
+          ko: "EyeCU 팀의 Watchers로 우수상인 스코넥엔터테인먼트 대표이사상을 받았습니다.",
         },
       },
       palette: "award",
@@ -2723,25 +2723,25 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "NIPA",
       spineVenue: "NIPA",
       awardName: {
-        en: "2023 Metaverse Developer Contest, Adult Division",
-        ko: "2023 메타버스 개발자 경진대회 성인 부문",
+        en: "Excellence Award (Skonec Entertainment CEO Award) –\n                      Metaverse Developer Contest",
+        ko: "우수상(스코넥엔터테인먼트 대표이사상) – 메타버스 개발자\n                      경진대회",
       },
       editorial: {
         verifiedResult: {
-          en: "Excellence Award, Skonec Entertainment CEO Award, Team EyeCU, for Watchers, dated 18 October 2023.",
-          ko: "Watchers를 개발한 Team EyeCU로 2023년 10월 18일 우수상·스코넥엔터테인먼트 대표이사상을 수상했습니다.",
+          en: "Received the Excellence Award (Skonec Entertainment CEO Award) in the 2023 Metaverse Developer Contest for Watchers, a gaze-controlled VR eye-exercise application. Designed its VR content and user experience as part of Team EyeCU. The contest was hosted by Korea’s Ministry of Science and ICT to develop metaverse talent and applications.",
+          ko: "시선 제어 VR 안구 운동 애플리케이션 Watchers로 2023 메타버스 개발자 경진대회 우수상인 스코넥엔터테인먼트 대표이사상을 수상했다. EyeCU 팀에서 VR 콘텐츠와 사용자 경험을 설계했다. 과학기술정보통신부가 메타버스 인재 발굴과 콘텐츠 개발을 위해 주최한 대회다.",
         },
         selectionContext: {
-          en: "The contest awarded 37 teams from a KRW 219 million prize pool. Watchers won the Skonec task award, with KRW 5 million, recruitment benefits, and an opportunity to discuss joint development.",
-          ko: "총상금 2억 1,900만원 규모의 대회에서 37개 팀을 시상했습니다. Watchers는 스코넥 지정과제 수상작으로 선정되어 500만원과 채용 우대 혜택, 공동개발 협의 기회를 받았습니다.",
+          en: "Host: Ministry of Science and ICT. Organizers: Korea Radio Promotion Association, Korea Metaverse Industry Association, National IT Industry Promotion Agency. Awarding company: Skonec Entertainment.",
+          ko: "주최: 과학기술정보통신부. 주관: 한국전파진흥협회, 한국메타버스산업협회, 정보통신산업진흥원. 수여 기업: 스코넥엔터테인먼트.",
         },
         challenge: {
           en: "The team had to create a Meta Quest Pro application that turned eye-muscle rehabilitation exercises into a coherent, demonstrable VR experience.",
           ko: "안구 근육 재활 운동을 일관되고 시연 가능한 Meta Quest Pro VR 경험으로 구현해야 했습니다.",
         },
         contribution: {
-          en: "I contributed VR content research and experience design to Watchers as a member of Team EyeCU; Youngsung Lee served as team lead.",
-          ko: "Team EyeCU의 구성원으로 Watchers의 VR 콘텐츠 조사와 경험 설계에 기여했으며, 이영성이 팀 리드를 맡았습니다.",
+          en: "Designed VR content and user experience for Watchers as part of Team EyeCU.",
+          ko: "EyeCU 팀에서 Watchers의 VR 콘텐츠와 사용자 경험을 설계했습니다.",
         },
         criteria: {
           en: "A team award for the Skonec-designated task in the 2023 Metaverse Developer Contest.",
@@ -2755,7 +2755,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "esg-ar-encouragement-prize",
-      sourceIndex: 9,
+      sourceIndex: 8,
       shortTitle: {
         en: "Glean Startup Award",
         ko: "Glean 창업 수상",
@@ -2767,11 +2767,11 @@ window.PROJECT_LIBRARY_DESIGNS = {
       story: {
         research: {
           en: "CGreen framed recycling behavior, user incentives, and XR participation as one venture problem.",
-          ko: "CGreen은 재활용 행동·사용자 인센티브·XR 참여를 하나의 벤처 문제로 정의했습니다.",
+          ko: "CGreen은 재활용 행동, 사용자 인센티브, XR 참여를 하나의 벤처 문제로 정의했습니다.",
         },
         design: {
           en: "I integrated the ESG problem, service concept, incentive model, and competition narrative.",
-          ko: "ESG 문제·서비스 콘셉트·인센티브 모델·대회 서사를 통합했습니다.",
+          ko: "ESG 문제, 서비스 콘셉트, 인센티브 모델, 대회 서사를 통합했습니다.",
         },
         artifact: {
           en: "The Glean venture proposal that I led as the named team representative.",
@@ -2789,21 +2789,21 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "HGU",
       spineVenue: "HGU",
       awardName: {
-        en: "Handong Global University President's Award, Startup Idea Competition",
-        ko: "한동대학교 총장상, 창업아이디어 경진대회",
+        en: "Handong Global University President's Award",
+        ko: "한동대학교 총장상",
       },
       editorial: {
         verifiedResult: {
-          en: "I represented Team CGreen when we received the Handong Global University President's Award on 24 November 2022.",
-          ko: "Team CGreen의 대표로 참여해 2022년 11월 24일 한동대학교 총장상을 받았습니다.",
+          en: "Received the Handong Global University President’s Award in the university’s Startup Idea Competition. Led the venture proposal and submission for Glean, an XR recycling-reward service, as Team CGreen’s representative.",
+          ko: "한동대학교 창업 아이디어 경진대회에서 총장상을 수상했다. CGreen 팀 대표로 XR 재활용 리워드 서비스 Glean의 창업 제안과 출품을 이끌었다.",
         },
         selectionContext: {
-          en: "The award was presented in the university's final competition for student venture teams.",
-          ko: "학생 벤처팀을 대상으로 한 교내 창업아이디어 경진대회 본선에서 받은 상입니다.",
+          en: "Awarding institution: Handong Global University.",
+          ko: "수여 기관: 한동대학교.",
         },
         challenge: {
           en: "CGreen proposed Glean, an XR and metaverse recycling-reward application connecting environmentally responsible behavior with user incentives.",
-          ko: "CGreen은 환경 책임 행동을 사용자 보상과 연결한 XR·메타버스 재활용 리워드 앱 Glean을 제안했습니다.",
+          ko: "CGreen은 환경 책임 행동을 사용자 보상과 연결한 XR, 메타버스 재활용 리워드 앱 Glean을 제안했습니다.",
         },
         contribution: {
           en: "As the named team representative, I led the venture submission and helped frame the ESG problem, XR service concept, and competition delivery.",
@@ -2821,7 +2821,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "cynophobia-vr-research-award",
-      sourceIndex: 10,
+      sourceIndex: 9,
       shortTitle: {
         en: "VR Exposure Research Award",
         ko: "VR 노출 연구 수상",
@@ -2855,21 +2855,21 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "KMMS",
       spineVenue: "KMMS",
       awardName: {
-        en: "2022 KMMS Spring Undergraduate Paper Competition",
-        ko: "2022 한국멀티미디어학회 춘계학부생논문경진대회",
+        en: "Excellence Presentation Award – VR Exposure Research",
+        ko: "우수발표상 – VR 노출 연구",
       },
       editorial: {
         verifiedResult: {
-          en: "I received an Excellence Presentation Award as second author of the VR cynophobia exposure paper on 13 May 2022.",
-          ko: "2022년 5월 13일 개 공포증 VR 노출 연구 논문의 제2저자로 우수발표상을 받았습니다.",
+          en: "Received the Excellence Presentation Award at the Korea Multimedia Society Spring Undergraduate Paper Competition for research on staged VR exposure for cynophobia. As second author, co-designed a prototype that adjusts the distance to a virtual dog to vary exposure intensity.",
+          ko: "한국멀티미디어학회 춘계 학부생 논문경진대회에서 개 공포증을 위한 단계적 VR 노출 연구로 우수발표상을 수상했다. 제2저자로서 가상 개와의 거리를 조절해 노출 강도를 바꾸는 프로토타입을 공동 설계했다.",
         },
         selectionContext: {
-          en: "A society undergraduate paper competition recognized the team's preliminary research on staged spatial exposure. The result is paper-level and shared across the author team.",
-          ko: "학회 학부생논문경진대회가 단계적 공간 노출 예비 연구를 인정한 팀 단위 논문 수상입니다.",
+          en: "Awarding organization: Korea Multimedia Society.",
+          ko: "수여 기관: 한국멀티미디어학회.",
         },
         challenge: {
           en: "The research had to turn distance and spatial progression into a controllable VR exposure design and communicate preliminary evidence within a one-page conference format.",
-          ko: "거리·공간 진행을 조절 가능한 VR 노출 설계로 만들고 1쪽 학술대회 형식에 예비 근거를 전달해야 했습니다.",
+          ko: "거리, 공간 진행을 조절 가능한 VR 노출 설계로 만들고 1쪽 학술대회 형식에 예비 근거를 전달해야 했습니다.",
         },
         contribution: {
           en: "As second author, I contributed to the VR exposure research and preparation of the paper.",
@@ -2887,7 +2887,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "db-snubiz-startup-challenge",
-      sourceIndex: 11,
+      sourceIndex: 10,
       shortTitle: {
         en: "Top 14 Global Startup Finalist",
         ko: "글로벌 창업 본선 14팀",
@@ -2898,20 +2898,20 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       story: {
         research: {
-          en: "A global startup competition narrowed 152 applications to 38 teams, then 14 finalists.",
-          ko: "글로벌 창업대회는 지원 152팀을 38팀, 다시 결선 14팀으로 좁혔습니다.",
+          en: "An international university startup competition co-hosted by SNU Business School and the DB Kim Jun Ki Cultural Foundation.",
+          ko: "서울대학교 경영대학과 DB김준기문화재단이 공동 주최한 국제 대학생 창업 경진대회입니다.",
         },
         design: {
           en: "I contributed to developing the blockchain venture proposition and delivering the final pitch.",
-          ko: "블록체인 벤처 제안을 개발하고 본선 피치를 준비·발표하는 데 기여했습니다.",
+          ko: "블록체인 벤처 제안을 개발하고 본선 피치를 준비, 발표하는 데 기여했습니다.",
         },
         artifact: {
           en: "A blockchain venture proposal and final-round presentation prepared with the team.",
           ko: "팀과 함께 준비한 블록체인 창업 제안서와 본선 발표입니다.",
         },
         evidence: {
-          en: "The team advanced to the final 14 from 152 applications.",
-          ko: "총 152개 지원팀 가운데 본선 14팀에 선정되었습니다.",
+          en: "The team was selected among the 14 finalists.",
+          ko: "본선 14팀에 선정되었습니다.",
         },
       },
       palette: "award",
@@ -2921,29 +2921,29 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "SNU",
       spineVenue: "SNU",
       awardName: {
-        en: "Top 14 Finalist, DB-SNUbiz Global Startup Challenge",
-        ko: "본선 14팀, DB-SNUbiz 글로벌 창업 챌린지",
+        en: "Top 14 Finalist – Global Startup Challenge",
+        ko: "본선 14팀 선정 – 글로벌 창업 챌린지",
       },
       editorial: {
         verifiedResult: {
-          en: "My team advanced from 152 applicants to the final 14 and presented its venture proposal in the live final on 21 July 2021.",
-          ko: "152개 지원팀 가운데 본선 14팀에 선정되어 2021년 7월 21일 현장 결선에서 벤처 제안을 발표했습니다.",
+          en: "Selected among the 14 finalists in the DB-SNUbiz Global Startup Challenge, an international university startup competition co-hosted by Seoul National University Business School and the DB Kim Jun Ki Cultural Foundation. Co-developed and presented the team’s blockchain venture proposal.",
+          ko: "서울대학교 경영대학과 DB김준기문화재단이 공동 주최한 국제 대학생 창업 경진대회 DB-SNUbiz Global Startup Challenge의 본선 14팀에 선정되었다. 팀의 블록체인 사업 제안을 공동 작성하고 발표했다.",
         },
         selectionContext: {
-          en: "152 applications, 33 domestic and 119 international, narrowed to 38 in the first selection and 14 final teams for live presentations.",
-          ko: "국내 33팀·해외 119팀, 총 152개 지원팀에서 1차 38팀을 거쳐 14개 본선팀으로 선발됐습니다.",
+          en: "Co-hosts: Seoul National University Business School and DB Kim Jun Ki Cultural Foundation.",
+          ko: "공동 주최: 서울대학교 경영대학, DB김준기문화재단.",
         },
         challenge: {
           en: "Finalists had to present a global startup proposal live to business-school, venture-capital, and industry judges.",
-          ko: "본선팀은 경영대학·벤처투자·산업 전문가 심사자 앞에서 글로벌 창업안을 라이브로 발표해야 했습니다.",
+          ko: "본선팀은 경영대학, 벤처투자, 산업 전문가 심사자 앞에서 글로벌 창업안을 라이브로 발표해야 했습니다.",
         },
         contribution: {
           en: "I contributed to developing the team's blockchain solution and preparing and delivering the final pitch.",
-          ko: "팀의 블록체인 솔루션 개발과 본선 피치 준비·발표에 기여했습니다.",
+          ko: "팀의 블록체인 솔루션 개발과 본선 피치 준비, 발표에 기여했습니다.",
         },
         criteria: {
           en: "Finalist selection followed by a live venture presentation to business-school, venture-capital, and industry judges.",
-          ko: "본선 진출 후 경영대학·벤처투자·산업 전문가 심사위원 앞에서 창업 제안을 발표했습니다.",
+          ko: "본선 진출 후 경영대학, 벤처투자, 산업 전문가 심사위원 앞에서 창업 제안을 발표했습니다.",
         },
         validates: {
           en: "Experience developing and presenting a venture proposal in an international startup competition.",

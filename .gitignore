@@ -11,6 +11,11 @@
 !laboratory.html
 !LICENSE
 !README.md
+!AGENTS.md
+!cv/
+!cv/*.html
+!cv/*.pdf
+!cv/build-manifest.json
 !404.html
 !favicon.ico
 !apple-touch-icon.png
