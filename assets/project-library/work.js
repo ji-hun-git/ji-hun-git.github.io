@@ -2172,20 +2172,20 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       story: {
         research: {
-          en: "SK AX's two-day AI hackathon for the top 100 completers of the Pre-SKALA online AI bootcamp.",
-          ko: "Pre-SKALA 온라인 AI 부트캠프 우수 수료자 100명이 참가한 SK AX의 무박 2일 AI 해커톤입니다.",
+          en: "An overnight AI hackathon hosted by SK AX as part of Pre-SKALA, the entry track to SKALA, SK's AI Leader Academy.",
+          ko: "SK의 AI Leader Academy인 SKALA의 첫걸음, Pre-SKALA의 일환으로 SK AX가 주최한 무박 2일 AI 해커톤입니다.",
         },
         design: {
-          en: "I competed as a member of the three-person team Aska!a.",
-          ko: "3인 팀 Aska!a의 팀원으로 참가했습니다.",
+          en: "We defined the problem and built an AI solution for the assigned mission.",
+          ko: "주어진 미션에 맞춰 문제를 정의하고 AI 해결안을 만들었습니다.",
         },
         artifact: {
           en: "The team's hackathon entry.",
           ko: "팀의 해커톤 출품작입니다.",
         },
         evidence: {
-          en: "Received one of two Special Awards.",
-          ko: "특별상(2팀 선정) 수상.",
+          en: "Special Award for solving the assigned mission end to end with outstanding results.",
+          ko: "주어진 미션을 끝까지 해결해 뛰어난 성과를 거두어 특별상 수상.",
         },
       },
       palette: "award",
@@ -2200,24 +2200,24 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       editorial: {
         verifiedResult: {
-          en: "Received one of two Special Awards as a member of the three-person team Aska!a.",
-          ko: "3인 팀 Aska!a로 특별상(2팀 선정)을 수상했습니다.",
+          en: "Received the Special Award at Pre-SKALA AI Hackathon 2026, an overnight AI hackathon hosted by SK AX as part of Pre-SKALA, the entry track to SKALA, SK's AI Leader Academy, for solving the assigned mission end to end with outstanding results.",
+          ko: "SK의 AI Leader Academy인 SKALA의 첫걸음, Pre-SKALA의 일환으로 SK AX가 주최한 무박 2일 AI 해커톤에서 주어진 미션을 끝까지 해결해 뛰어난 성과를 거두어 특별상 수상.",
         },
         selectionContext: {
-          en: "Hosted by SK AX and sponsored by SK hynix; open to the top 100 completers of the Pre-SKALA online AI bootcamp.",
-          ko: "SK AX 주최, SK하이닉스 후원. Pre-SKALA 온라인 AI 부트캠프 우수 수료자 100명이 참가했습니다.",
+          en: "Hosted by SK AX and sponsored by SK hynix as part of Pre-SKALA, the entry track to SKALA, SK's AI Leader Academy.",
+          ko: "SK AX 주최, SK하이닉스 후원. SK의 AI Leader Academy인 SKALA의 첫걸음, Pre-SKALA의 일환입니다.",
         },
         challenge: {
           en: "Define a problem and build an AI solution as a team within a two-day hackathon.",
           ko: "무박 2일 해커톤 안에서 팀으로 문제를 정의하고 AI 해결안을 만들어야 했습니다.",
         },
         contribution: {
-          en: "Competed as one of three team members.",
-          ko: "3인 팀원 중 한 명으로 참가했습니다.",
+          en: "Solved the assigned mission end to end within the overnight hackathon.",
+          ko: "무박 2일 해커톤 안에서 주어진 미션을 끝까지 해결했습니다.",
         },
         criteria: {
-          en: "A team Special Award at a selective corporate AI hackathon.",
-          ko: "선발제 기업 AI 해커톤에서 받은 팀 특별상입니다.",
+          en: "A Special Award at SK AX's corporate AI hackathon.",
+          ko: "SK AX 기업 AI 해커톤에서 받은 특별상입니다.",
         },
         validates: {
           en: "Team delivery of an AI solution under a compressed hackathon schedule.",
