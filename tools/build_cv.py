@@ -40,7 +40,8 @@ RESUME_PUBLICATIONS = (
     "cv-work-gaia-design-principles", "cv-work-press-start-to-continue",
 )
 RESUME_AWARDS = (
-    "cv-work-pre-skala-ai-hackathon-2026", "cv-work-krafton-fde-challenge",
+    "cv-work-pre-skala-ai-hackathon-2026", "cv-work-icdr-2026-ai-hackathon",
+    "cv-work-krafton-fde-challenge",
     "cv-work-edu40-ta-excellence",
 )
 LABELS = {
@@ -185,19 +186,9 @@ def section_records(parsed, section_id, lang, *, selected=None, compact=False):
     heading = LABELS[lang][section_id]
     if selected:
         heading = ("Selected " + heading[0].lower() + heading[1:]) if lang == "en" else "주요 " + heading
-        if section_id == "awards":
-            heading = "Selected honors and awards" if lang == "en" else "주요 수상 및 선정"
     content = []
     prior_year = None
-    activity = parsed.first(cls="activity-label", within=section)
-    activity_note = parsed.first(cls="activity-note", within=section)
-    activity_started = False
     for record_number, node in enumerate(nodes, 1):
-        if not selected and activity and node["start"] > activity["start"] and not activity_started:
-            content.append('<h3 class="activity-heading">' + sanitise(parsed.inner(activity)) + "</h3>")
-            if activity_note:
-                content.append('<p class="activity-note">' + sanitise(parsed.inner(activity_note)) + "</p>")
-            activity_started = True
         year = node["attrs"].get("data-year")
         if section_id == "publications" and not selected and year and year != prior_year:
             content.append(f'<h3 class="year-heading">{html.escape(year)}</h3>')

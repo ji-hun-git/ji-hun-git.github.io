@@ -17,6 +17,9 @@ This repository publishes Jihun Chae's bilingual research portfolio and CV.
 - Awards start with the recognition, then the event's purpose and organizer.
   Distinguish organizer, sponsor, funder and collaborator. Participation is an
   activity, not an award or a finalist selection. Never invent a reason for an award.
+- Keep honors, awards and activities in reverse chronological order. Identify
+  participation in each activity's metadata. Keep the Saudi ICDR hackathon visible
+  among recent activities and include it in the research engineer resume.
 - For hackathon entries, publish only approved award facts and public event
   context. Do not add undisclosed project ideas, implementation, architecture
   or internal judging details to public copy or commit metadata.

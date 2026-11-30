@@ -4,16 +4,16 @@
   "print_stylesheet": "assets/print-cv.css",
   "editions": {
     "jihun-chae-academic-en": {
-      "html_sha256": "453ada58aad6d83f10026938fd7943efa873628a9124713257a496f7c56f9e49",
-      "pdf_sha256": "23dbd7a2e62f8f233fb1e08399cefa2ae5f066adb4e9349792828228fedc6224"
+      "html_sha256": "fc925092954d3dc78b377dfa2646a3498c9d13202d8099d305419fe44c7c7de7",
+      "pdf_sha256": "64e3d79a54aa9b2b7f6f55c1032452be30ddeaca379b4654721b86f323e9f264"
     },
     "jihun-chae-academic-ko": {
-      "html_sha256": "a9808081bc820ad80192be6ef1b725a70fd0c10466db3975e31d79dd87f39120",
-      "pdf_sha256": "928d4c2699af5501af6d917d536e24790a9be5bf3b60680373118096d169ecb6"
+      "html_sha256": "62bb72e13a4069027f999d1f0fe005beceaafef899d545a1225c79d8ebb3f59f",
+      "pdf_sha256": "45eaa6e2a6eabcb156d6eb10a0818b97c698d0d3fca85b0156595781e77b4555"
     },
     "jihun-chae-research-engineer-en": {
-      "html_sha256": "b22bf5a8844b79a5c7cb9faada858f7f282784647eb82ac5dcba864f76bd699e",
-      "pdf_sha256": "a0b34ba4b3d1d3b6396cf5eef2a904fad27ba95283dc9747883b2f8f2e9e7668"
+      "html_sha256": "edb7a6853b62fba589a953a599153fa27b700de8b867613b37999b75eead2548",
+      "pdf_sha256": "e26fe9e546c897c481be0b9100f36358bbc8a1fcda680f6cfa8ea808228ea0a3"
     }
   }
 }
