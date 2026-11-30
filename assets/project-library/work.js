@@ -2160,8 +2160,74 @@ window.PROJECT_LIBRARY_DESIGNS = {
   ],
   awards: [
     {
-      slug: "krafton-fde-challenge",
+      slug: "pre-skala-ai-hackathon-2026",
       sourceIndex: 0,
+      shortTitle: {
+        en: "Pre-SKALA Special Award",
+        ko: "Pre-SKALA 특별상",
+      },
+      category: {
+        en: "Hackathon",
+        ko: "해커톤",
+      },
+      story: {
+        research: {
+          en: "SK AX's two-day AI hackathon for the top 100 completers of the Pre-SKALA online AI bootcamp.",
+          ko: "Pre-SKALA 온라인 AI 부트캠프 우수 수료자 100명이 참가한 SK AX의 무박 2일 AI 해커톤입니다.",
+        },
+        design: {
+          en: "I competed as a member of the three-person team Aska!a.",
+          ko: "3인 팀 Aska!a의 팀원으로 참가했습니다.",
+        },
+        artifact: {
+          en: "The team's hackathon entry.",
+          ko: "팀의 해커톤 출품작입니다.",
+        },
+        evidence: {
+          en: "Received one of two Special Awards.",
+          ko: "특별상(2팀 선정) 수상.",
+        },
+      },
+      palette: "award",
+      pattern: "plain",
+      height: "standard",
+      width: "regular",
+      mark: "SK",
+      spineVenue: "SKALA",
+      awardName: {
+        en: "Special Award – Pre-SKALA AI Hackathon 2026",
+        ko: "특별상 – Pre-SKALA AI 해커톤 2026",
+      },
+      editorial: {
+        verifiedResult: {
+          en: "Received one of two Special Awards as a member of the three-person team Aska!a.",
+          ko: "3인 팀 Aska!a로 특별상(2팀 선정)을 수상했습니다.",
+        },
+        selectionContext: {
+          en: "Hosted by SK AX and sponsored by SK hynix; open to the top 100 completers of the Pre-SKALA online AI bootcamp.",
+          ko: "SK AX 주최, SK하이닉스 후원. Pre-SKALA 온라인 AI 부트캠프 우수 수료자 100명이 참가했습니다.",
+        },
+        challenge: {
+          en: "Define a problem and build an AI solution as a team within a two-day hackathon.",
+          ko: "무박 2일 해커톤 안에서 팀으로 문제를 정의하고 AI 해결안을 만들어야 했습니다.",
+        },
+        contribution: {
+          en: "Competed as one of three team members.",
+          ko: "3인 팀원 중 한 명으로 참가했습니다.",
+        },
+        criteria: {
+          en: "A team Special Award at a selective corporate AI hackathon.",
+          ko: "선발제 기업 AI 해커톤에서 받은 팀 특별상입니다.",
+        },
+        validates: {
+          en: "Team delivery of an AI solution under a compressed hackathon schedule.",
+          ko: "압축된 해커톤 일정 안에서 팀으로 AI 해결안을 완성한 경험입니다.",
+        },
+      },
+    },
+    {
+      slug: "krafton-fde-challenge",
+      sourceIndex: 1,
       shortTitle: {
         en: "Top 3 Solo Finalist",
         ko: "개인 참가 Top 3",
@@ -2227,7 +2293,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "icdr-2026-ai-hackathon",
-      sourceIndex: 1,
+      sourceIndex: 2,
       shortTitle: {
         en: "ICDR AI Hackathon",
         ko: "ICDR AI 해커톤",
@@ -2293,7 +2359,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "game-society-best-presentation",
-      sourceIndex: 2,
+      sourceIndex: 3,
       shortTitle: {
         en: "Accessible AI Paper Award",
         ko: "접근성 AI 논문상",
@@ -2359,7 +2425,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "edu40-ta-excellence",
-      sourceIndex: 3,
+      sourceIndex: 4,
       shortTitle: {
         en: "Education4.0 Q First Place",
         ko: "Education4.0 Q 최우수상",
@@ -2425,7 +2491,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "asan-climate-tech-team",
-      sourceIndex: 4,
+      sourceIndex: 5,
       shortTitle: {
         en: "Climate-Tech Venture Selection",
         ko: "기후테크 창업팀 선정",
@@ -2491,7 +2557,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "pohang-media-facade-camp",
-      sourceIndex: 5,
+      sourceIndex: 6,
       shortTitle: {
         en: "Underwater Media Art",
         ko: "수중 미디어 아트",
@@ -2557,7 +2623,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "eye-tracking-vr-research-award",
-      sourceIndex: 6,
+      sourceIndex: 7,
       shortTitle: {
         en: "Eye-Tracking VR Excellence",
         ko: "시선 추적 VR 우수상",
@@ -2623,7 +2689,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "watchers-metaverse-excellence",
-      sourceIndex: 7,
+      sourceIndex: 8,
       shortTitle: {
         en: "Watchers VR Excellence",
         ko: "Watchers VR 우수상",
@@ -2689,7 +2755,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "esg-ar-encouragement-prize",
-      sourceIndex: 8,
+      sourceIndex: 9,
       shortTitle: {
         en: "Glean Startup Award",
         ko: "Glean 창업 수상",
@@ -2755,7 +2821,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "cynophobia-vr-research-award",
-      sourceIndex: 9,
+      sourceIndex: 10,
       shortTitle: {
         en: "VR Exposure Research Award",
         ko: "VR 노출 연구 수상",
@@ -2821,7 +2887,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
     },
     {
       slug: "db-snubiz-startup-challenge",
-      sourceIndex: 10,
+      sourceIndex: 11,
       shortTitle: {
         en: "Top 14 Global Startup Finalist",
         ko: "글로벌 창업 본선 14팀",
