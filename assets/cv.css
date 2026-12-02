@@ -409,36 +409,30 @@ body.ko .cv-overview h2 {
   text-wrap: balance;
 }
 /* Below an open section, then the next title's own 16px row padding. */
-.content > section {
+.content > .section {
   margin-bottom: var(--section-gap);
 }
 /* The toolkit's lower hairline is the upper rule of the section list below
    it, so the first row is spaced like the others; both are the section
-   rules' colour, so the folded list reads as seven like rules. */
+   rules' colour. Methods and Tools always remains visible. */
 .caps {
   border-block: 1px solid var(--line);
-  padding: 0;
+  padding: 0 0 var(--space-1);
   margin-bottom: 0;
   background: color-mix(in srgb, var(--band) 55%, var(--card));
 }
 /* Subhead. */
-.caps summary {
+.caps-title {
   padding: var(--space-3) 0 var(--space-5);
   font-size: var(--fs-16);
   font-weight: var(--fw-strong);
   line-height: var(--lh-title);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  cursor: pointer;
 }
-body.ko .caps summary {
+body.ko .caps-title {
   text-transform: none;
   letter-spacing: 0.02em;
-}
-/* The last row sits as far above the closing hairline as the next title
-   sits below it. */
-.caps[open] {
-  padding-bottom: var(--space-1);
 }
 .caps-row {
   display: grid;
@@ -450,8 +444,8 @@ body.ko .caps summary {
   gap: var(--space-2) var(--space-3);
   padding: var(--space-1) 0;
 }
-/* The first row sits as close to its summary as the rows sit to each other. */
-.caps summary + .caps-row {
+/* The first row sits as close to its heading as the rows sit to each other. */
+.caps-title + .caps-row {
   padding-top: 0;
 }
 .caps .k {
@@ -615,20 +609,20 @@ html:not(.cv-folds) .section-toggle {
      until site.js has opened the section it points into, the sections and
      the footer keep their place unpainted, so the folded list is not drawn
      and then pushed out of view. */
-  html.cv-folding.cv-landing .content > section,
+  html.cv-folding.cv-landing .content > .section,
   html.cv-folding.cv-landing .site-footer {
     visibility: hidden;
   }
   /* Folded, the five headings read as a numbered list of contents: each row
      keeps its hairline, and no gap opens between the rows. */
-  html.cv-folding:not([data-mode="full"]) .content > section,
-  .content > section:has(> .section-body[hidden]) {
+  html.cv-folding:not([data-mode="full"]) .content > .section,
+  .content > .section:has(> .section-body[hidden]) {
     margin-bottom: 0;
   }
   /* Folded, the last row's hairline closes the list: the footer adds no
      second rule (two hairlines never stack). */
   html.cv-folding:not([data-mode="full"]) .site-footer,
-  .content > section:last-of-type:has(> .section-body[hidden]) + .site-footer {
+  .content > .section:last-of-type:has(> .section-body[hidden]) + .site-footer {
     border-top: 0;
     padding-top: 0;
   }
@@ -643,10 +637,8 @@ html:not(.cv-folds) .section-toggle {
   /* The disclosure mark at the row's right end: a chevron drawn with two
      borders, pointing down while the section is folded and up while it is
      open. It has no text, so screen readers hear aria-expanded alone.
-     "Methods and tools" carries the same mark in the same column. The 8px
-     box and its -7px / -1px nudges are optical, not spacing. */
-  html:is(.cv-folds, .cv-folding) .section-toggle::after,
-  .caps summary::after {
+     The 8px box and its -7px / -1px nudges are optical, not spacing. */
+  html:is(.cv-folds, .cv-folding) .section-toggle::after {
     content: "";
     position: absolute;
     top: 50%;
@@ -665,18 +657,9 @@ html:not(.cv-folds) .section-toggle {
     top: calc(var(--space-3) + 0.65em);
   }
   html.cv-folds .section-toggle[aria-expanded="true"]::after,
-  html.cv-folding[data-mode="full"] .section-toggle::after,
-  .caps[open] summary::after {
+  html.cv-folding[data-mode="full"] .section-toggle::after {
     margin-top: -1px;
     transform: rotate(-135deg);
-  }
-  .caps summary {
-    position: relative;
-    list-style: none;
-    padding-right: var(--space-8);
-  }
-  .caps summary::-webkit-details-marker {
-    display: none;
   }
   /* Publications: the button covers the row; the Scholar link lies above
      it, beside its title (the column gap), and the row's end belongs to the
@@ -716,38 +699,27 @@ html:not(.cv-folds) .section-toggle {
 /* Phones: a narrower chevron column. */
 @media screen and (max-width: 760px) {
   html:is(.cv-folds, .cv-folding) .section-toggle,
-  html:is(.cv-folds, .cv-folding) .section-head,
-  .caps summary {
+  html:is(.cv-folds, .cv-folding) .section-head {
     padding-right: var(--space-6);
   }
-  html:is(.cv-folds, .cv-folding) .section-toggle::after,
-  .caps summary::after {
+  html:is(.cv-folds, .cv-folding) .section-toggle::after {
     right: var(--space-1);
   }
 }
 /* Hover colours only where a pointer hovers: after a tap on a touch screen
    :hover sticks, and the row would look selected. */
 @media screen and (hover: hover) {
-  html.cv-folds .section-toggle:hover,
-  .caps summary:hover {
+  html.cv-folds .section-toggle:hover {
     color: var(--accent);
   }
-  html.cv-folds .section-toggle:hover::after,
-  .caps summary:hover::after {
+  html.cv-folds .section-toggle:hover::after {
     border-color: var(--accent);
   }
 }
 @media (forced-colors: active) {
   html:is(.cv-folds, .cv-folding) .section-toggle::after,
-  html.cv-folds .section-toggle:hover::after,
-  .caps summary::after,
-  .caps summary:hover::after {
+  html.cv-folds .section-toggle:hover::after {
     border-color: ButtonText;
-  }
-  /* "Methods and tools" is a disclosure like the five section rows (buttons),
-     not a link: the same system colour. */
-  .caps summary {
-    color: ButtonText;
   }
   /* The Publications row's ring takes the system colour, like every other
      focus ring on the page. */
@@ -1325,12 +1297,8 @@ body.ko .pub-group-n::after {
   .caps {
     margin-bottom: var(--space-3);
   }
-  .caps summary {
+  .caps-title {
     padding: var(--space-2) 0;
-    list-style: none;
-  }
-  .caps summary::-webkit-details-marker {
-    display: none;
   }
   .pub-value {
     padding: 0;
@@ -1379,7 +1347,7 @@ body.ko .pub-group-n::after {
   .contact-list a[data-print]::after {
     content: " (" attr(data-print) ")";
   }
-  .content > section {
+  .content > .section {
     margin: var(--space-5) 0;
   }
   .caps {
@@ -1587,14 +1555,12 @@ html[data-theme="dark"] .p-chip[data-m]::before {
 .item-title a,
 .pub-link,
 .ft-contact a,
-.title-aside,
-.caps summary {
+.title-aside {
   transition: color 0.3s ease, background-color 0.35s var(--ease-spacex, cubic-bezier(0.22, 1, 0.36, 1)),
     border-color 0.35s ease, box-shadow 0.35s ease, opacity 0.3s ease,
     transform 0.25s ease;
 }
-html:is(.cv-folds, .cv-folding) .section-toggle::after,
-.caps summary::after {
+html:is(.cv-folds, .cv-folding) .section-toggle::after {
   transition: transform 0.35s var(--ease-spacex, cubic-bezier(0.22, 1, 0.36, 1)),
     border-color 0.25s ease, margin-top 0.35s var(--ease-spacex, cubic-bezier(0.22, 1, 0.36, 1)),
     opacity 0.25s ease;
@@ -1706,8 +1672,7 @@ html:is(.cv-folds, .cv-folding) .section-toggle::after,
   }
   /* Chevron column stays tappable on narrow screens. */
   html:is(.cv-folds, .cv-folding) .section-toggle,
-  html:is(.cv-folds, .cv-folding) .section-head,
-  .caps summary {
+  html:is(.cv-folds, .cv-folding) .section-head {
     padding-right: var(--space-6);
   }
 }

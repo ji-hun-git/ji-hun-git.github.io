@@ -11,6 +11,9 @@ def check_layout(page):
     assert page.locator('a[download], .cv-download, a[href$=".pdf"]').count() == 0
     assert page.locator('#selected-publications, #selected-projects').count() == 0
     assert page.locator('.profile-actions, .full-cv-action, .portfolio-return').count() == 0
+    assert page.locator('details.caps, .caps summary, .caps button').count() == 0
+    assert page.locator('.caps-row:visible').count() == 6
+    assert page.locator('.caps li:visible').count() == 43
     assert page.evaluate("""() => {
       const box = document.querySelector('.cv-overview').getBoundingClientRect();
       return [...document.querySelectorAll('.cv-overview h2, .cv-introduction, .research-statement')]

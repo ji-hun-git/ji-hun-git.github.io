@@ -31,6 +31,8 @@ This repository publishes Jihun Chae's bilingual research portfolio and CV.
   with light mode as the default and existing theme preferences respected.
   Do not restore the Full CV / Research overview navigation controls. Detailed
   records remain accessible through section disclosures and existing CV URLs.
+- Keep all six Methods and Tools categories permanently visible. Its heading
+  is not a disclosure control. Preserve the bilingual methods and tool lists.
 - Preserve complete career records in the Full CV. The research overview contains
   the identity diagram; selected publication and project previews were removed
   at the owner's request.
