@@ -1363,6 +1363,11 @@ def check_type_and_space(browser, base, findings):
             open_all_sections(page)
             page.evaluate("() => { document.querySelector('details.caps').open = true; }")
             page.mouse.move(1, 1)
+            # Opening the sections moves the pointer over headings. Wait for
+            # finite hover transitions before comparing final palette tokens.
+            page.evaluate("""() => Promise.all(document.getAnimations()
+              .filter(a => a.effect?.getTiming().iterations !== Infinity)
+              .map(a => a.finished.catch(() => {})))""")
             typed = page.evaluate(TYPE_SCALE)
             if typed["measured"] < 100 or typed["bad"]:
                 fail(where, "%d of %d texts are off the type scale"
