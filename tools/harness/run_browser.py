@@ -896,9 +896,7 @@ def check_portfolio_routes(browser, base, findings):
                       duplicateIds: [...document.querySelectorAll('[id]')].map(el => el.id)
                         .filter((id, i, all) => all.indexOf(id) !== i),
                       removedSectionLinks: document.querySelectorAll('a[href="#selected-publications"], a[href="#selected-projects"]').length,
-                      badProfileLinks: [...document.querySelectorAll('.profile-actions a[href^="#"]')]
-                        .filter(a => a.checkVisibility() && !document.getElementById(a.hash.slice(1))?.checkVisibility())
-                        .map(a => a.getAttribute('href')),
+                      profileActions: document.querySelectorAll('.profile-actions, .full-cv-action, .portfolio-return').length,
                       downloads: document.querySelectorAll('a[download], .cv-download, a[href$=".pdf"]').length,
                       centeredIntro: [...document.querySelectorAll('.cv-overview h2, .cv-introduction, .research-statement')]
                         .every(el => getComputedStyle(el).textAlign === 'center' &&
@@ -910,7 +908,7 @@ def check_portfolio_routes(browser, base, findings):
                                 "counts": CV_COUNTS, "previews": 0, "directions": 3,
                                 "diagramVisible": not full,
                                 "recordsVisible": CV_ITEMS if full else 0, "opened": 5 if full else 0,
-                                "overflow": 0, "duplicateIds": [], "removedSectionLinks": 0, "badProfileLinks": [],
+                                "overflow": 0, "duplicateIds": [], "removedSectionLinks": 0, "profileActions": 0,
                                 "downloads": 0, "centeredIntro": True}
                     if seen != expected:
                         fail(where, "portfolio/CV content or visibility differs", json.dumps(seen, ensure_ascii=False))
@@ -920,12 +918,12 @@ def check_portfolio_routes(browser, base, findings):
                         fail(where + " print", "overview printed or canonical records missing")
                     page.emulate_media(media="screen")
                     count += 1
-                # The full CV return link preserves the current language and reaches the portfolio.
-                page.locator('.portfolio-return').click()
+                # The existing home brand preserves language and reaches the portfolio.
+                page.locator('.site-brand').click()
                 page.wait_for_load_state("load")
                 if page.evaluate("document.documentElement.dataset.mode") != "portfolio" or \
                         page.evaluate("document.documentElement.lang") != lang:
-                    fail(where + " return", "Research overview link lost mode or language")
+                    fail(where + " home", "Home brand lost mode or language")
                 ctx.close()
 
     # Removing previews must not remove their complete records or break the
