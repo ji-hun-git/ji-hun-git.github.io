@@ -34,7 +34,9 @@ On Linux, install browser system dependencies with
 selected publication and project previews have been removed. The bookshelf contains
 39 of those records; education and patents/certifications remain in the CV.
 
-The default English and Korean routes show the research overview diagram.
+The default English and Korean routes show the research overview diagram in
+light mode, unless a reader has chosen another theme. There are no Full CV or
+Research overview navigation controls; detailed records use section disclosures.
 All five detailed sections start folded. `?view=cv` hides the overview and
 opens all five sections. Without JavaScript, every canonical entry is visible.
 Stable `#cv-work-*` and legacy `?work=<slug>` links open the containing section.
@@ -79,8 +81,8 @@ python tools/build_og_card.py
   bilingual records, and KF-21 hover, touch, keyboard, cooldown and fallback paths.
 - `lab_checks.py`: local simulation interactions and controls.
 
-- `web_cv_checks.py`: Firefox and WebKit overview/CV navigation, both languages
-  and themes, mobile/desktop centering, absence of PDF links or downloads, and
+- `web_cv_checks.py`: Firefox and WebKit keyboard disclosures and existing CV URLs, both languages
+  and themes, mobile/desktop centering, absence of CV navigation controls, PDF links or downloads, and
   complete records with JavaScript disabled.
 
 The broad browser suites target Chromium; the public web CV is also checked in

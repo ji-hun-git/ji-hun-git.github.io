@@ -55,10 +55,10 @@ class IntegrityGuardTests(unittest.TestCase):
         self.assertTrue(self.errors(checks.check_bilingual_pairs))
 
     def test_counter_strip_that_comes_back(self):
-        self.edit("index.html", '          </header>\n          <nav class="profile-actions"',
+        self.edit("index.html", '<!-- PORTFOLIO:START -->',
                   '            <nav class="cv-index" aria-label="CV overview"><a href="#projects">'
                   '<strong>6</strong>R&amp;D projects</a></nav>\n'
-                  '          </header>\n          <nav class="profile-actions"')
+                  '<!-- PORTFOLIO:START -->')
         self.assertTrue(self.errors(checks.check_cv_sections))
 
     def test_section_shipped_folded(self):
@@ -73,9 +73,9 @@ class IntegrityGuardTests(unittest.TestCase):
         self.assertTrue(self.errors(checks.check_web_cv_only))
 
     def test_cv_download_control_returns(self):
-        self.edit("index.html", '<nav class="profile-actions"',
+        self.edit("index.html", '<!-- PORTFOLIO:START -->',
                   '<a href="cv/jihun-chae-academic-en.pdf" download>CV</a>'
-                  '<nav class="profile-actions"')
+                  '<!-- PORTFOLIO:START -->')
         self.assertTrue(self.errors(checks.check_web_cv_only))
 
     def test_section_button_that_controls_nothing(self):

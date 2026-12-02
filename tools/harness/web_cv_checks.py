@@ -10,6 +10,7 @@ def check_layout(page):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "horizontal overflow"
     assert page.locator('a[download], .cv-download, a[href$=".pdf"]').count() == 0
     assert page.locator('#selected-publications, #selected-projects').count() == 0
+    assert page.locator('.profile-actions, .full-cv-action, .portfolio-return').count() == 0
     assert page.evaluate("""() => {
       const box = document.querySelector('.cv-overview').getBoundingClientRect();
       return [...document.querySelectorAll('.cv-overview h2, .cv-introduction, .research-statement')]
@@ -47,10 +48,13 @@ def main():
                         expect(page.locator('#research-directions')).to_be_visible()
                         check_layout(page)
                         palette = page.locator('html').evaluate("el => getComputedStyle(el).getPropertyValue('--paper').trim()")
-                        assert palette == ('#252a32' if theme == 'dark' else '#e9edf1'), palette
-                        # Keyboard activation of the full-CV route must reveal every record.
-                        page.locator('.full-cv-action').focus()
+                        assert palette == ('#151515' if theme == 'dark' else '#ffffff'), palette
+                        # The career stays accessible through keyboard-operated disclosures.
+                        page.locator('.section-toggle').first.focus()
                         page.keyboard.press('Enter')
+                        expect(page.locator('#projects .item:visible')).to_have_count(6)
+                        # Previously shared full-CV URLs still reveal every record.
+                        page.goto(base + path + '?view=cv&theme=' + theme, wait_until='load')
                         expect(page.locator('html')).to_have_attribute('data-mode', 'full')
                         expect(page.locator('#cv-content .item:visible')).to_have_count(CV_ITEMS)
                         expect(page.locator('#research-directions')).not_to_be_visible()
@@ -70,6 +74,7 @@ def main():
             page = context.new_page()
             for path in ['/', '/ko.html']:
                 page.goto(base + path, wait_until='load')
+                expect(page.locator('html')).to_have_attribute('data-theme', 'light')
                 expect(page.locator('#cv-content .item:visible')).to_have_count(CV_ITEMS)
                 check_layout(page)
             context.close()

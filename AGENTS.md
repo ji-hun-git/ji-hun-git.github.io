@@ -27,7 +27,10 @@ This repository publishes Jihun Chae's bilingual research portfolio and CV.
   carries dates (2026–Present). Do not promote Student to Candidate.
 - Use natural English and Korean. Avoid self-evaluative superlatives, repeated
   technology lists, invented metrics and middle-dot punctuation in new prose.
-- Center the research introduction and use the owner's Snow Country gray palette.
+- Center the research introduction. Use white and neutral charcoal surfaces,
+  with light mode as the default and existing theme preferences respected.
+  Do not restore the Full CV / Research overview navigation controls. Detailed
+  records remain accessible through section disclosures and existing CV URLs.
 - Preserve complete career records in the Full CV. The research overview contains
   the identity diagram; selected publication and project previews were removed
   at the owner's request.

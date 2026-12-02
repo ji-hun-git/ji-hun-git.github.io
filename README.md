@@ -40,7 +40,7 @@ are not build inputs. `AGENTS.md` contains the ongoing editorial requirements.
 ## Design and accessibility
 
 `assets/site.css` owns the type, color and spacing tokens. `assets/cv.css` uses
-the Snow Country gray palette and one text font stack, Barlow with Pretendard for Korean, six sizes and two weights.
+white and neutral charcoal surfaces and one text font stack, Barlow with Pretendard for Korean, six sizes and two weights.
 The portfolio and CV retain keyboard disclosure controls, visible focus, reduced
 motion, a real language link, local theme preference and a complete print view.
 All detailed sections ship open for readers without JavaScript. On mobile, the
