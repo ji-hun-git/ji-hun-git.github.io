@@ -424,7 +424,7 @@ MAIN_COLUMN = """() => {
   for (const el of main.querySelectorAll('*')) {
     if (!own(el) || !el.checkVisibility() || el.closest('.pl-sr-only')) continue;
     const where = el.closest('.cv-overview') ? 'overview'
-      : el.closest('details.caps > summary') ? 'caps'
+      : el.closest('.caps-title') ? 'caps'
       : el.closest('.section-title, .section-head') ? 'headings'
       : el.closest('.site-footer') ? 'footer' : 'other';
     placed[where].push(el.textContent.replace(/\\s+/g, ' ').trim());
@@ -434,7 +434,8 @@ MAIN_COLUMN = """() => {
     rows: [...main.querySelectorAll('.section-toggle')].map((b) =>
       Math.round(b.getBoundingClientRect().height)),
     counters: document.querySelectorAll('.cv-index').length,
-    capsOpen: document.querySelector('details.caps').open,
+    capsRowsVisible: [...document.querySelectorAll('.caps-row')].filter(el => el.checkVisibility()).length,
+    capsCollapsible: document.querySelectorAll('details.caps, .caps summary, .caps button').length,
     items: [...main.querySelectorAll('.item')].filter((el) => el.checkVisibility()).length,
   };
 }"""
@@ -521,8 +522,8 @@ def check_section_folds(browser, base, findings):
                 fail(where, "the overview's counter strip is back")
             if seen["placed"]["overview"] != want["overview"]:
                 fail(where, "the overview shows %r" % seen["placed"]["overview"])
-            if seen["placed"]["caps"] != want["caps"] or seen["capsOpen"]:
-                fail(where, "Methods and tools is not one folded summary: %r"
+            if seen["placed"]["caps"] != want["caps"] or seen["capsRowsVisible"] != 6 or seen["capsCollapsible"]:
+                fail(where, "Methods and Tools must show all six rows without a disclosure: %r"
                      % seen["placed"]["caps"])
             titles = [t for t in seen["placed"]["headings"] if t in want["titles"]]
             if titles != want["titles"]:
@@ -776,7 +777,7 @@ def check_section_folds(browser, base, findings):
             ctx.close()
             count += 1
 
-    # No sideways scroll, folded or open (Methods and tools too: its longest
+    # No sideways scroll, folded or open (always-visible Methods and Tools: its longest
     # items have no break opportunity); also with the text enlarged in the
     # browser (sizes are rem, so they follow the reader's default font size:
     # WCAG 1.4.4), where the header's controls take a row of their own rather
@@ -798,7 +799,6 @@ def check_section_folds(browser, base, findings):
             for state in ("folded", "open"):
                 if state == "open":
                     open_all_sections(page)
-                    page.evaluate("() => { document.querySelector('details.caps').open = true; }")
                 wide = page.evaluate("() => document.documentElement.scrollWidth - innerWidth")
                 if wide > 0:
                     fail("%s %s" % (where, state), "the page scrolls sideways by %dpx" % wide)
@@ -1359,7 +1359,6 @@ def check_type_and_space(browser, base, findings):
                     fail(where, "Reader mode button %r still present" % gone)
             # The CV whole: every section and the toolkit open.
             open_all_sections(page)
-            page.evaluate("() => { document.querySelector('details.caps').open = true; }")
             page.mouse.move(1, 1)
             # Opening the sections moves the pointer over headings. Wait for
             # finite hover transitions before comparing final palette tokens.

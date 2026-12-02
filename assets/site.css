@@ -211,8 +211,7 @@ button {
   }
   /* CV disclosures and the sidebar CTA are not filled chrome. */
   .section-toggle:hover,
-  .sidebar .button:hover,
-  .caps summary:hover {
+  .sidebar .button:hover {
     background: transparent;
   }
 }

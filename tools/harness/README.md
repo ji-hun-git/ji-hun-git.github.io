@@ -37,6 +37,8 @@ selected publication and project previews have been removed. The bookshelf conta
 The default English and Korean routes show the research overview diagram in
 light mode, unless a reader has chosen another theme. There are no Full CV or
 Research overview navigation controls; detailed records use section disclosures.
+Methods and Tools always displays all six categories and 43 items per language;
+it has no collapse control. The generated web CVs use the same method lists.
 All five detailed sections start folded. `?view=cv` hides the overview and
 opens all five sections. Without JavaScript, every canonical entry is visible.
 Stable `#cv-work-*` and legacy `?work=<slug>` links open the containing section.
