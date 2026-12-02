@@ -11,7 +11,7 @@
          hash here; static_checks.py prints it. frame-ancestors cannot be set
          from a meta tag. -->
     <meta
-      content="default-src 'self'; script-src 'self' 'sha256-kgmq4lIbNhaeMCNyWMXFU+EcppGsjdPQvw3it5iN6ZY='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-GTFAntl0ng+MscC6PrcwK8DnvS8byl8HppJlYvnMXys='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
       http-equiv="Content-Security-Policy"
     />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -225,8 +225,8 @@
       rel="stylesheet"
     />
 
-    <link href="assets/site.css?v=143-20261202e" rel="stylesheet" />
-    <link href="assets/cv.css?v=143-20261202e" rel="stylesheet" />
+    <link href="assets/site.css?v=144-20261202f" rel="stylesheet" />
+    <link href="assets/cv.css?v=144-20261202f" rel="stylesheet" />
     <!--
       Bookshelf stays disabled. Its public source is synchronized with this
       career record; keep work.js current when updating the canonical page.
@@ -314,13 +314,13 @@
         }
         const style = document.createElement("link");
         style.rel = "stylesheet";
-        style.href = "assets/project-library/library.css?v=143-20261202e";
+        style.href = "assets/project-library/library.css?v=144-20261202f";
         style.setAttribute("blocking", "render");
         document.head.append(style);
         const scripts = [
-          "assets/project-library/work.js?v=143-20261202e",
-          "assets/project-library/project-icons.js?v=143-20261202e",
-          "assets/project-library/library.js?v=143-20261202e",
+          "assets/project-library/work.js?v=144-20261202f",
+          "assets/project-library/project-icons.js?v=144-20261202f",
+          "assets/project-library/library.js?v=144-20261202f",
         ];
         for (const src of scripts) {
           const hint = document.createElement("link");
@@ -525,10 +525,10 @@
           </ol></div></section>
           </div>
           <!-- PORTFOLIO:END -->
-          <details class="caps">
-            <summary id="capabilities-title">
+          <section class="caps" aria-labelledby="capabilities-title">
+            <h2 class="caps-title" id="capabilities-title">
               <span lang="ko">방법과 도구</span>
-            </summary>
+            </h2>
             <div class="caps-row">
               <span class="k"
                 ><span lang="ko">탐색</span></span
@@ -561,6 +561,12 @@
               
               <ul class="v" lang="ko">
                 <li>에이전트 아키텍처</li>
+                <li>컨텍스트 설계</li>
+                <li>프롬프트 설계</li>
+                <li>도구 및 API 연동</li>
+                <li>LLM API</li>
+                <li>공개 가중치 모델(Gemma)</li>
+                <li>워크플로 자동화</li>
                 <li>BM25 기반 검색 증강 생성(RAG)</li>
                 <li>음성 인식(faster-whisper)</li>
                 <li>OCR(RapidOCR)</li>
@@ -577,6 +583,10 @@
               
               <ul class="v" lang="ko">
                 <li>혼합 방법 평가</li>
+                <li>평가 설계</li>
+                <li>기준선 비교</li>
+                <li>현장 평가</li>
+                <li>정량적 유형화 연구</li>
                 <li>주제 분석</li>
                 <li>사용성 평가</li>
               </ul>
@@ -598,17 +608,18 @@
             </div>
             <div class="caps-row">
               <span class="k"
-                ><span lang="ko">플랫폼·장비</span></span
+                ><span lang="ko">플랫폼 및 장비</span></span
               >
               <ul class="v">
                 <li>Unity</li>
                 <li>Unreal Engine</li>
+                <li>Minecraft AI integrations</li>
                 <li>OptiTrack</li>
-                <li>Meta Quest Pro</li>
+                <li>Meta Quest Pro (eye tracking)</li>
                 <li>HoloLens 2</li>
               </ul>
             </div>
-          </details>
+          </section>
           <!-- Each numbered section is a disclosure: the button in its h2
                shows or hides <div id="<section>-body">. The sections ship
                open, so the page is whole without scripts and on paper;
@@ -2298,6 +2309,6 @@
         </main>
       </div>
     </div>
-    <script defer="" src="assets/site.js?v=143-20261202e"></script>
+    <script defer="" src="assets/site.js?v=144-20261202f"></script>
   </body>
 </html>

@@ -376,21 +376,18 @@
     if (!openFor(target)) return;
     target.scrollIntoView({ behavior: "instant" });
   });
-  // On paper the CV is whole: the toolkit and every section open for printing
+  // On paper the CV is whole: every career section opens for printing
   // (the browser's Print, Ctrl+P) and return to how the reader left them
   // afterwards. cv.css also prints folded sections, for a print that sends no
   // events.
-  const toolkit = document.querySelector("details.caps");
   let beforePrint = null;
   window.addEventListener("beforeprint", () => {
     if (beforePrint) return;
-    beforePrint = { toolkit: toolkit?.open, folds: folds.map(isOpen) };
-    if (toolkit) toolkit.open = true;
+    beforePrint = { folds: folds.map(isOpen) };
     folds.forEach((fold) => setOpen(fold, true, { instant: true }));
   });
   window.addEventListener("afterprint", () => {
     if (!beforePrint) return;
-    if (toolkit) toolkit.open = beforePrint.toolkit;
     folds.forEach((fold, i) => setOpen(fold, beforePrint.folds[i], { instant: true }));
     beforePrint = null;
   });
