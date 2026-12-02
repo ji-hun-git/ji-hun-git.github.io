@@ -123,15 +123,15 @@ const rendererRegistry = {
 // page so a slow or blocked CDN never holds up the simulations. Until it
 // arrives the equations stay hidden (no raw TeX); if it fails, a short note
 // replaces them.
-const KATEX_BASE = "https://cdn.jsdelivr.net/npm/katex@0.16.47/dist/";
+const KATEX_BASE = "https://cdn.jsdelivr.net/npm/katex@0.18.2/dist/";
 const KATEX = {
   css: {
     href: `${KATEX_BASE}katex.min.css`,
-    integrity: "sha256-AomgLPRRpE3XOt1oOglkQlI2OHGsEXE6ZHtzLO6LHuM=",
+    integrity: "sha256-fckbkmCNtfNSPP2lIN82MHsrOJ4XJdcazm5O+N7gZsc=",
   },
   core: {
     src: `${KATEX_BASE}katex.min.js`,
-    integrity: "sha256-op0pYdMUbeWUnXisfBqdk65UlVutIqbbT76Dbojov0g=",
+    integrity: "sha256-kDVNtgKTbYE9qt2jkaQ3bQcfXRJB2M/d8JHfTC44cw0=",
   },
   autoRender: {
     src: `${KATEX_BASE}contrib/auto-render.min.js`,
