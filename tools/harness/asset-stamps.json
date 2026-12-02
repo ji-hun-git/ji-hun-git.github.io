@@ -11,13 +11,13 @@
   },
   "index.html": {
     "n_assets": 7,
-    "sha256": "be17ae502a2ef1c8",
-    "stamp": "141-20261202c"
+    "sha256": "3f2385496ae1ef9f",
+    "stamp": "142-20261202d"
   },
   "ko.html": {
     "n_assets": 7,
-    "sha256": "be17ae502a2ef1c8",
-    "stamp": "141-20261202c"
+    "sha256": "3f2385496ae1ef9f",
+    "stamp": "142-20261202d"
   },
   "lab/lab.js": {
     "n_assets": 29,
@@ -167,6 +167,6 @@
   "laboratory.html": {
     "n_assets": 3,
     "sha256": "f65ade58520ea05d",
-    "stamp": "141-20261202c"
+    "stamp": "142-20261202d"
   }
 }

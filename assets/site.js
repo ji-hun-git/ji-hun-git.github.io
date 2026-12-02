@@ -175,19 +175,16 @@
       localStorage.setItem("color-theme", dark ? "dark" : "light");
     } catch {}
   };
-  try {
-    const askedTheme = params.get("theme");
-    const saved = localStorage.getItem("color-theme");
-    const initial =
-      askedTheme === "light" || askedTheme === "dark"
-        ? askedTheme
-        : saved === "light" || saved === "dark"
-          ? saved
-          : "dark";
-    setTheme(initial);
-  } catch {
-    setTheme("dark");
-  }
+  const askedTheme = params.get("theme");
+  let savedTheme;
+  try { savedTheme = localStorage.getItem("color-theme"); } catch {}
+  setTheme(
+    askedTheme === "light" || askedTheme === "dark"
+      ? askedTheme
+      : savedTheme === "light" || savedTheme === "dark"
+        ? savedTheme
+        : "dark",
+  );
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
       const next =
