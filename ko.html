@@ -11,7 +11,7 @@
          hash here; static_checks.py prints it. frame-ancestors cannot be set
          from a meta tag. -->
     <meta
-      content="default-src 'self'; script-src 'self' 'sha256-CAL3t+rP1pkwaudCNchlsgz8HHo4Fwn0qxSNXKZDzzU='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-CRWs+TD+591BZavrX6uAoTCUapFH/cPCvjTOQRl1P64='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
       http-equiv="Content-Security-Policy"
     />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -19,7 +19,8 @@
       content="KAIST 문화기술대학원 박사과정 채지훈. 현장 연구와 시스템 구현, 실증 연구를 통해 인간 중심 AI, 적응형 상호작용, 놀이와 접근성을 연구합니다."
       name="description"
     />
-    <meta content="#f0f2f3" name="theme-color" />
+    <meta content="#252a32" name="theme-color" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link href="https://ji-hun-git.github.io/ko.html" rel="canonical" />
     <!-- One page per language. Both pages list all three links. -->
     <link href="https://ji-hun-git.github.io/" hreflang="en" rel="alternate" />
@@ -212,11 +213,13 @@
     />
 <link
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j"
+      crossorigin="anonymous"
       rel="stylesheet"
     />
 
-    <link href="assets/site.css?v=138-20261130a" rel="stylesheet" />
-    <link href="assets/cv.css?v=138-20261130a" rel="stylesheet" />
+    <link href="assets/site.css?v=139-20261202a" rel="stylesheet" />
+    <link href="assets/cv.css?v=139-20261202a" rel="stylesheet" />
     <!--
       Bookshelf stays disabled. Its public source is synchronized with this
       career record; keep work.js current when updating the canonical page.
@@ -307,13 +310,13 @@
         }
         const style = document.createElement("link");
         style.rel = "stylesheet";
-        style.href = "assets/project-library/library.css?v=138-20261130a";
+        style.href = "assets/project-library/library.css?v=139-20261202a";
         style.setAttribute("blocking", "render");
         document.head.append(style);
         const scripts = [
-          "assets/project-library/work.js?v=138-20261130a",
-          "assets/project-library/project-icons.js?v=138-20261130a",
-          "assets/project-library/library.js?v=138-20261130a",
+          "assets/project-library/work.js?v=139-20261202a",
+          "assets/project-library/project-icons.js?v=139-20261202a",
+          "assets/project-library/library.js?v=139-20261202a",
         ];
         for (const src of scripts) {
           const hint = document.createElement("link");
@@ -500,7 +503,7 @@
             </p>
             <p class="research-statement"><span lang="ko">현장 연구와 참여형 설계에서 출발해 인터랙티브 AI 시스템을 구현하고 실증 연구로 평가합니다. 놀이와 접근성은 사람들이 AI의 도움을 이해하고 조절하며 활용하는 방식을 탐구하는 중요한 연구 현장입니다.</span></p>
           </header>
-          <nav class="profile-actions" aria-label="연구와 이력서"><a href="?view=cv" class="full-cv-action"><span lang="ko">전체 이력서 →</span></a><a href="ko.html" class="portfolio-return"><span lang="ko">← 연구 소개</span></a><a class="cv-download" href="cv/jihun-chae-academic-ko.pdf" lang="ko">이력서 다운로드 (PDF)</a></nav>
+          <nav class="profile-actions" aria-label="연구와 이력서"><a href="?view=cv" class="full-cv-action"><span lang="ko">전체 이력서 →</span></a><a href="ko.html" class="portfolio-return"><span lang="ko">← 연구 소개</span></a></nav>
           <!-- PORTFOLIO:START -->
           <div class="portfolio-only">
           <section class="research-directions" id="research-directions" aria-labelledby="research-identity-title">
@@ -2292,6 +2295,6 @@
         </main>
       </div>
     </div>
-    <script defer="" src="assets/site.js?v=138-20261130a"></script>
+    <script defer="" src="assets/site.js?v=139-20261202a"></script>
   </body>
 </html>

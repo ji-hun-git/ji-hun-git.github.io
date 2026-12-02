@@ -1499,6 +1499,28 @@ def check_css_tokens(files, cfg):
     return findings
 
 
+def check_web_cv_only(files, cfg):
+    """The owner requested web CVs with no public PDFs or download controls."""
+    findings = []
+    for artifact in sorted((ROOT / "cv").glob("*.pdf")):
+        findings.append(Finding(ERROR, "web-cv-only", artifact.relative_to(ROOT), 0,
+                                "public CV PDF is present", "keep the CV as HTML only"))
+    pages = ["index.html", "ko.html"] + [p.relative_to(ROOT).as_posix()
+             for p in (ROOT / "cv").glob("*.html")]
+    for page in pages:
+        if not (ROOT / page).is_file():
+            findings += cannot_run("web-cv-only", page)
+            continue
+        text = read_text(page)
+        for match in re.finditer(r"<a\b[^>]*>", text, re.I):
+            tag = match.group(0)
+            if re.search(r"\bdownload(?:\s|=|>)|\bcv-download\b", tag, re.I) or \
+                    re.search(r'href=["\'][^"\']*jihun-chae-[^"\']*\.pdf', tag, re.I):
+                findings.append(Finding(ERROR, "web-cv-only", page, line_of(text, match.start()),
+                                        "CV download link is present", "link to the web CV"))
+    return findings
+
+
 def check_cv_record_ids(files, cfg):
     """Every CV record the bookshelf maps carries the id library.js would give it.
 
@@ -2263,6 +2285,7 @@ def run(update_stamps=False):
     findings += check_simulations_switch(files, cfg)
     findings += check_css_tokens(files, cfg)
     findings += check_cv_record_ids(files, cfg)
+    findings += check_web_cv_only(files, cfg)
     findings += check_font_preload_drift(files, cfg)
     findings += check_unreferenced_assets(files, cfg)
     findings += check_publication_roles(files, cfg)

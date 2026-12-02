@@ -3,10 +3,9 @@
 
     python tools/build_cv.py             # write the three editable HTML files
     python tools/build_cv.py --check     # fail if an HTML edition is stale
-    python tools/build_cv.py --pdf       # also print PDF editions with Chromium
 
 HTML generation uses only the standard library and the site's existing parser.
-PDF output uses the Playwright dependency already pinned by the browser harness.
+CVs are published as web pages only; public PDF files are intentionally absent.
 The full editions retain every record from the five CV sections. The resume
 selects records by stable source ID and links to the full record. Neither local
 application documents nor private evidence are build inputs.
@@ -14,14 +13,11 @@ application documents nor private evidence are build inputs.
 from __future__ import annotations
 
 import argparse
-import functools
 import hashlib
 import html
-import http.server
 import json
 import re
 import sys
-import threading
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -51,7 +47,7 @@ LABELS = {
         "education": "Education", "projects": "Research and engineering experience",
         "publications": "Publications and presentations", "awards": "Honors, awards and activities",
         "patents": "Patent and certification", "methods": "Research methods and technical expertise",
-        "download": "Download PDF", "website": "Research website", "full": "Full academic CV",
+        "website": "Research website", "full": "Full academic CV",
         "selected": "Selected", "scope": "Selected research and engineering experience. The full academic CV includes all publications, projects, honors, and qualifications.",
         "profile": "Human-Centered AI Researcher",
     },
@@ -59,7 +55,7 @@ LABELS = {
         "academic": "학술 이력서", "research-engineer": "연구 엔지니어 이력서",
         "education": "학력", "projects": "연구 및 개발 경력", "publications": "논문 및 학술 발표",
         "awards": "수상과 대외 활동", "patents": "특허 및 자격증", "methods": "연구 방법 및 기술 역량",
-        "download": "PDF 다운로드", "website": "연구 웹사이트", "full": "전체 학술 이력서",
+        "website": "연구 웹사이트", "full": "전체 학술 이력서",
         "selected": "주요", "scope": "주요 연구 및 개발 경력을 선별한 이력서입니다. 전체 논문, 프로젝트, 수상 및 자격은 학술 이력서에서 확인할 수 있습니다.",
         "profile": "인간 중심 AI 연구자",
     },
@@ -264,7 +260,7 @@ def build(source, edition):
         description_tag = re.search(r'<meta\b[^>]*name="description"[^>]*>', source)
         description = get_attr(description_tag.group(0), "content")
     # Navigation, portfolio-only previews and website script stamps do not
-    # invalidate a PDF. Its fingerprint follows the public content it prints.
+    # change the content fingerprint of a web CV edition.
     content_hash = hashlib.sha256("\n".join([
         name, profile, status, institution, introduction, description, og_image,
         *links, *body,
@@ -276,6 +272,7 @@ def build(source, edition):
 <meta charset="utf-8" />
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="referrer" content="strict-origin-when-cross-origin" />
 <meta name="robots" content="noindex,follow" />
 <meta name="description" content="{attr_escape(description)}" />
 <meta name="author" content="Jihun Chae" />
@@ -291,7 +288,6 @@ def build(source, edition):
 <body class="{'resume' if short else 'academic'}">
 <nav class="document-nav" aria-label="{'Document links' if lang == 'en' else '문서 링크'}">
 <a href="{home}">{labels['website']}</a>
-<a href="{basename}.pdf" download>{labels['download']}</a>
 <a href="jihun-chae-academic-{'ko' if lang == 'en' else 'en'}.html">{'한국어 학술 이력서' if lang == 'en' else 'Academic CV in English'}</a>
 </nav>
 <main>
@@ -312,68 +308,15 @@ def build(source, edition):
 '''
 
 
-def print_pdfs(paths):
-    from playwright.sync_api import sync_playwright
-
-    class QuietHandler(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *_args):
-            pass
-
-    handler = functools.partial(QuietHandler, directory=str(ROOT))
-    server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
-    thread = threading.Thread(target=server.serve_forever, daemon=True)
-    thread.start()
-    try:
-        with sync_playwright() as p:
-            browser = p.chromium.launch()
-            page = browser.new_page()
-            for path in paths:
-                response = page.goto(f"http://127.0.0.1:{server.server_port}/cv/{path.name}", wait_until="networkidle")
-                if not response or not response.ok:
-                    raise RuntimeError(f"Could not load {path.name}")
-                page.emulate_media(media="print")
-                page.evaluate("document.fonts.ready")
-                label = "채지훈 | 학술 이력서" if path.stem.endswith("-ko") else "Jihun Chae | " + ("Research engineer resume" if "engineer" in path.stem else "Academic curriculum vitae")
-                page.pdf(
-                    path=str(path.with_suffix(".pdf")), format="A4", print_background=True,
-                    prefer_css_page_size=True, display_header_footer=True,
-                    header_template='<span></span>',
-                    footer_template='<div style="font-family:Arial,sans-serif;font-size:8px;color:#666;width:100%;margin:0 16mm;display:flex;justify-content:space-between"><span>'
-                                    + label + '</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
-                )
-                print("Wrote", path.with_suffix(".pdf").relative_to(ROOT))
-            browser.close()
-        manifest = {
-            "generator": "tools/build_cv.py",
-            "source": "index.html",
-            "print_stylesheet": "assets/print-cv.css",
-            "editions": {
-                path.stem: {
-                    "html_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
-                    "pdf_sha256": hashlib.sha256(path.with_suffix(".pdf").read_bytes()).hexdigest(),
-                } for path in paths
-            },
-        }
-        (OUTPUT / "build-manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-    finally:
-        server.shutdown()
-        server.server_close()
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--pdf", action="store_true")
     args = parser.parse_args()
-    if args.check and args.pdf:
-        parser.error("--check and --pdf are mutually exclusive")
     source = (ROOT / "index.html").read_text(encoding="utf-8")
     stale = []
-    paths = []
     for edition in EDITIONS:
         path = OUTPUT / ("jihun-chae-" + edition + ".html")
         result = build(source, edition)
-        paths.append(path)
         if args.check:
             if not path.exists() or path.read_text(encoding="utf-8") != result:
                 stale.append(str(path.relative_to(ROOT)))
@@ -384,22 +327,15 @@ def main():
     if stale:
         print("Stale CV editions: " + ", ".join(stale), file=sys.stderr)
         return 1
-    if args.pdf:
-        print_pdfs(paths)
     if args.check:
-        manifest_path = OUTPUT / "build-manifest.json"
-        if not manifest_path.exists():
-            print("Missing PDF build manifest. Run python tools/build_cv.py --pdf.", file=sys.stderr)
+        forbidden = list(OUTPUT.glob("*.pdf"))
+        if (OUTPUT / "build-manifest.json").exists():
+            forbidden.append(OUTPUT / "build-manifest.json")
+        if forbidden:
+            print("CVs are web-only. Remove public PDF artifacts: " +
+                  ", ".join(path.name for path in forbidden), file=sys.stderr)
             return 1
-        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
-        for path in paths:
-            hashes = manifest.get("editions", {}).get(path.stem, {})
-            for suffix, key in ((".html", "html_sha256"), (".pdf", "pdf_sha256")):
-                artifact = path.with_suffix(suffix)
-                if not artifact.exists() or hashlib.sha256(artifact.read_bytes()).hexdigest() != hashes.get(key):
-                    print(f"Stale or missing PDF edition: {path.stem}. Run python tools/build_cv.py --pdf.", file=sys.stderr)
-                    return 1
-        print("CV HTML editions match index.html and print-cv.css; PDF hashes match their HTML build.")
+        print("Web CV HTML editions match the source; no public PDF artifacts.")
     return 0
 
 

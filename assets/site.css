@@ -24,28 +24,31 @@
    404.html loads this file alone, so the tokens live here. */
 :root {
   color-scheme: dark;
-  /* Quiet SpaceX / Apple dark: black ground, bright readable ink */
-  --ink: #f5f5f7;
-  --ink-soft: #c2c2c7;
-  --meta: #9c9ca1;
-  --accent: #f5f5f7;
-  --on-ink: #000000;
-  /* Subtle cool surfaces: page vs card vs band (header/section) */
-  --paper: #0a0a0b;
-  --card: #121316;
-  --band: #16181c;
-  --line: rgba(170, 190, 210, 0.16); /* cool hairline */
-  --line-glow: rgba(190, 210, 230, 0.32);
-  --line-dim: rgba(170, 190, 210, 0.08);
+  /* Snow Country: the owner's four grays, with tints for readable surfaces. */
+  --snow-25: #c7cdd4;
+  --snow-50: #9ba2ac;
+  --snow-75: #59606b;
+  --snow-100: #252a32;
+  --ink: #f5f6f8;
+  --ink-soft: var(--snow-25);
+  --meta: #adb4be;
+  --accent: var(--snow-25);
+  --on-ink: var(--snow-100);
+  --paper: var(--snow-100);
+  --card: #2c323b;
+  --band: #343b46;
+  --line: rgba(155, 162, 172, 0.35);
+  --line-glow: var(--snow-50);
+  --line-dim: rgba(155, 162, 172, 0.2);
   /* The Simulations and bookshelf stylesheets still read these two. */
-  --muted: #86868b;
+  --muted: #adb4be;
   --display: "Barlow Condensed", Barlow, "Pretendard Variable", "Helvetica Neue",
     sans-serif;
   --frame: 1120px;
   --ease-spacex: cubic-bezier(0.22, 1, 0.36, 1); /* restrained, no bounce */
-  --hover-fill: #1c1f26; /* gentle cool lift, not pure black */
-  --control-bg: #181a1f;
-  --card-shadow: 0 0 0 1px rgba(170, 190, 210, 0.04), 0 8px 28px rgba(0, 0, 0, 0.45);
+  --hover-fill: #3c4450;
+  --control-bg: #343b46;
+  --card-shadow: 0 0 0 1px rgba(155, 162, 172, 0.12), 0 8px 28px rgba(20, 24, 30, 0.2);
 
   /* Type: Barlow (SpaceX-adjacent, OFL) + Pretendard for Hangul.
      Sizes are rem so they scale with root font size. */
@@ -516,24 +519,24 @@ html[data-view="library"] .library-return {
 }
 
 
-/* Bright mode: restore high-contrast paper CV; Night is the :root default. */
+/* Bright mode uses the same palette on a light paper tint. */
 html[data-theme="light"] {
   color-scheme: light;
-  --ink: #111111;
-  --ink-soft: #3a3a3a;
-  --meta: #5a5a5a;
-  --accent: #111111; /* SpaceX: high-contrast B&W, cool surfaces only */
+  --ink: var(--snow-100);
+  --ink-soft: var(--snow-75);
+  --meta: var(--snow-75);
+  --accent: var(--snow-100);
   --on-ink: #ffffff;
-  --paper: #ffffff;
-  --card: #f6f7f9;
-  --band: #eef0f4;
-  --line: #cfd5de; /* cool hairline */
-  --line-glow: rgba(70, 90, 120, 0.18);
-  --line-dim: rgba(70, 90, 120, 0.07);
-  --muted: #666666;
-  --hover-fill: #e4e7ed; /* gentle cool hover, never near-black */
-  --control-bg: #eceff4;
-  --card-shadow: 0 0 0 1px rgba(70, 90, 120, 0.04), 0 8px 24px rgba(20, 30, 50, 0.06);
+  --paper: #e9edf1;
+  --card: #f8f9fa;
+  --band: #e1e5ea;
+  --line: var(--snow-25);
+  --line-glow: var(--snow-75);
+  --line-dim: rgba(155, 162, 172, 0.35);
+  --muted: var(--snow-75);
+  --hover-fill: #dce1e7;
+  --control-bg: #e1e5ea;
+  --card-shadow: 0 0 0 1px rgba(155, 162, 172, 0.15), 0 8px 24px rgba(37, 42, 50, 0.06);
 }
 html[data-theme="light"] body {
   background: var(--paper);
@@ -570,7 +573,7 @@ body {
   transition: transform 0.3s var(--ease-spacex);
 }
 
-/* Bright yellow sun / moon theme icons */
+/* Theme icons follow the palette and keep the control's text contrast. */
 #themeToggle {
   display: inline-flex;
   align-items: center;
@@ -597,27 +600,12 @@ html[data-theme="light"] .theme-to-light {
 }
 .theme-icon {
   flex: none;
-  color: #ffd60a;
-  filter: drop-shadow(0 0 4px rgba(255, 214, 10, 0.75))
-    drop-shadow(0 0 10px rgba(255, 196, 0, 0.45));
-  transition: transform 0.4s var(--ease-spacex),
-    filter 0.35s ease, color 0.35s ease;
-}
-html[data-theme="light"] .theme-icon-moon {
-  color: #f5c518;
-  filter: drop-shadow(0 0 5px rgba(245, 197, 24, 0.85))
-    drop-shadow(0 0 12px rgba(255, 180, 0, 0.4));
-}
-html[data-theme="dark"] .theme-icon-sun {
-  color: #ffe566;
-  filter: drop-shadow(0 0 6px rgba(255, 229, 102, 0.9))
-    drop-shadow(0 0 14px rgba(255, 200, 0, 0.55));
+  color: currentColor;
+  transition: transform 0.4s var(--ease-spacex), color 0.35s ease;
 }
 @media (hover: hover) {
   #themeToggle:hover .theme-icon {
     transform: rotate(18deg) scale(1.08);
-    filter: drop-shadow(0 0 8px rgba(255, 214, 10, 0.95))
-      drop-shadow(0 0 16px rgba(255, 196, 0, 0.6));
   }
 }
 .theme-label {
