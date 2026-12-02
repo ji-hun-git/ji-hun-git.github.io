@@ -899,12 +899,19 @@ def check_portfolio_routes(browser, base, findings):
                       badProfileLinks: [...document.querySelectorAll('.profile-actions a[href^="#"]')]
                         .filter(a => a.checkVisibility() && !document.getElementById(a.hash.slice(1))?.checkVisibility())
                         .map(a => a.getAttribute('href')),
+                      downloads: document.querySelectorAll('a[download], .cv-download, a[href$=".pdf"]').length,
+                      centeredIntro: [...document.querySelectorAll('.cv-overview h2, .cv-introduction, .research-statement')]
+                        .every(el => getComputedStyle(el).textAlign === 'center' &&
+                          Math.abs((el.getBoundingClientRect().left + el.getBoundingClientRect().right) / 2 -
+                            (document.querySelector('.cv-overview').getBoundingClientRect().left +
+                             document.querySelector('.cv-overview').getBoundingClientRect().right) / 2) < 1),
                     })""")
                     expected = {"mode": "full" if full else "portfolio", "lang": lang,
                                 "counts": CV_COUNTS, "previews": 0, "directions": 3,
                                 "diagramVisible": not full,
                                 "recordsVisible": CV_ITEMS if full else 0, "opened": 5 if full else 0,
-                                "overflow": 0, "duplicateIds": [], "removedSectionLinks": 0, "badProfileLinks": []}
+                                "overflow": 0, "duplicateIds": [], "removedSectionLinks": 0, "badProfileLinks": [],
+                                "downloads": 0, "centeredIntro": True}
                     if seen != expected:
                         fail(where, "portfolio/CV content or visibility differs", json.dumps(seen, ensure_ascii=False))
                     # Printing keeps every career record and omits the overview diagram.

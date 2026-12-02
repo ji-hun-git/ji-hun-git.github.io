@@ -17,6 +17,9 @@ python tools/harness/rebuild_checks.py
 python tools/harness/book_motion_checks.py
 python tools/harness/jet_copy_checks.py
 python tools/harness/lab_checks.py
+python -m playwright install firefox webkit
+python tools/harness/web_cv_checks.py --browser firefox
+python tools/harness/web_cv_checks.py --browser webkit
 ```
 
 On Linux, install browser system dependencies with
@@ -42,12 +45,12 @@ The English source has Korean twins. `build_ko_page.py` removes the English twin
 for server-rendered Korean; do not edit `ko.html` directly. `build_portfolio.py`
 generates the bilingual research diagram. `build_cv.py`
 derives the public academic CVs and research engineer resume and validates their
-source fingerprints and PDF hashes. To intentionally rebuild those outputs:
+source fingerprints and the absence of public CV PDFs. To intentionally rebuild those outputs:
 
 ```sh
 python tools/build_portfolio.py
 python tools/build_ko_page.py
-python tools/build_cv.py --pdf
+python tools/build_cv.py
 python tools/build_og_card.py
 ```
 
@@ -76,9 +79,14 @@ python tools/build_og_card.py
   bilingual records, and KF-21 hover, touch, keyboard, cooldown and fallback paths.
 - `lab_checks.py`: local simulation interactions and controls.
 
-Browser checks target Chromium. Automated results do not establish complete
+- `web_cv_checks.py`: Firefox and WebKit overview/CV navigation, both languages
+  and themes, mobile/desktop centering, absence of PDF links or downloads, and
+  complete records with JavaScript disabled.
+
+The broad browser suites target Chromium; the public web CV is also checked in
+Firefox and WebKit. Automated results do not establish complete
 screen-reader compatibility or WCAG conformance. Inspect real rendered pages,
-keyboard navigation, contrast, the social image and every final CV PDF page.
+keyboard navigation, contrast, the social image and browser print output.
 
 ## Disabled development previews
 
@@ -96,8 +104,8 @@ Their presence in an unlinked feature does not make the source private.
 
 Keep screenshots, diagnostic JSON, PDF render images and evidence outside the
 published repository. Browser suites that accept `--screenshots <directory>`
-can write deterministic review captures there. Public final CVs alone belong in
-`cv/`; the generated synchronization manifest is committed alongside them.
+can write deterministic review captures there. Public web CV HTML alone belongs in `cv/`. Do not put PDF output in that directory.
+The static guard rejects reintroduced CV PDF files and download links.
 
 For changed assets, bump the referencing `?v=` strings and run
 `python tools/harness/static_checks.py --update-stamps`. Commit the baseline.
@@ -112,5 +120,8 @@ then repeat the affected check.
 
 After all checks pass, publish through the existing main-branch Pages workflow,
 confirm the Actions results and inspect the actual public English/Korean routes
-and CV downloads. Record the commit and deployment evidence in the private
+and web CVs, including HTTP 404 responses at the removed PDF URLs. Record the commit and deployment evidence in the private
 review report. Do not publish private evidence or test output.
+
+The CI source job runs first; independent browser suites then run in parallel,
+each with its own timeout, so the motion suite cannot consume the simulation suite's budget.

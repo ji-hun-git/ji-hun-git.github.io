@@ -8,6 +8,7 @@
     />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Jihun Chae | Page not found</title>
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/assets/favicon-96.png" sizes="96x96" type="image/png" />
@@ -16,8 +17,10 @@
     <link
       rel="stylesheet"
       href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css"
+      integrity="sha384-GIdEBaqGN9mNkDkMkzMHW8EKUqtpPIe/sLj1X7DIrnc9uPtLROJgmuDlh+3rBw0j"
+      crossorigin="anonymous"
     />
-    <link rel="stylesheet" href="/assets/site.css?v=118-20261001a" />
+    <link rel="stylesheet" href="/assets/site.css?v=139-20261202a" />
   </head>
   <body>
     <header class="site-header">
@@ -29,11 +32,11 @@
       <p>404 / Page not found</p>
       <h1>A page out of place.</h1>
       <p>The link may have changed. The CV is still here.</p>
-      <a href="/">Go to the CV <span aria-hidden="true">→</span></a>
+      <a href="/?view=cv">Go to the CV <span aria-hidden="true">→</span></a>
       <!-- lang="ko-KR", not "ko": site.css hides exact lang="ko" on English pages. -->
       <p lang="ko-KR">
         페이지를 찾을 수 없습니다.
-        <a href="/ko.html">이력서로 가기 <span aria-hidden="true">→</span></a>
+        <a href="/ko.html?view=cv">이력서로 가기 <span aria-hidden="true">→</span></a>
       </p>
     </main>
   </body>
