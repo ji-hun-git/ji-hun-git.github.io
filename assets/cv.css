@@ -1,7 +1,7 @@
 /* The CV. Every size, weight, leading, colour and space comes from the tokens
    in site.css :root; the literals left here are dimensions (hit targets,
    column and photo widths), hairline colours and optical offsets, each said
-   so where it stands. The page's cool grey ground is in site.css, which
+   so where it stands. The page's neutral ground is in site.css, which
    the 404 page shares. */
 /* Research overview introduces the identity diagram above the complete CV. */
 .research-statement {
@@ -11,25 +11,7 @@
   color: var(--ink-soft);
   max-width: 72ch;
 }
-.profile-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-6);
-  margin: var(--space-4) 0 var(--space-8);
-  font-size: var(--fs-13);
-  font-weight: var(--fw-strong);
-}
-.profile-actions a {
-  display: inline-block;
-  padding-block: var(--space-2);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-.portfolio-return { display: none !important; }
-html[data-mode="full"] .portfolio-only,
-html[data-mode="full"] .full-cv-action { display: none; }
-html[data-mode="full"] .portfolio-return { display: inline-block !important; }
+html[data-mode="full"] .portfolio-only { display: none; }
 .research-directions {
   margin-bottom: var(--space-8);
   scroll-margin-top: var(--space-4);
@@ -193,7 +175,7 @@ html[data-mode="full"] .portfolio-return { display: inline-block !important; }
   .sidebar .divider:has(+ .side-label) { display: none; }
 }
 @media print {
-  .portfolio-only, .profile-actions { display: none !important; }
+  .portfolio-only { display: none !important; }
 }
 /* One frame for the header (site.css) and the CV: the page margin equals the
    column gutter at every width. */

@@ -107,7 +107,6 @@
       // The name starts with the visible "JC", so saying it finds the link.
       [".site-brand", "JC, Jihun Chae home", "JC, 채지훈 홈"],
       [".site-navigation", "Main navigation", "주 메뉴"],
-      [".profile-actions", "Research and CV", "연구와 이력서"],
       ["#pubFilter", "Filter publications by year", "연도별 논문 필터"],
     ].forEach(([selector, en, korean]) => {
       document
@@ -119,7 +118,6 @@
       document
         .querySelector(".site-brand")
         ?.setAttribute("href", ko ? "ko.html" : "./");
-    document.querySelector(".portfolio-return")?.setAttribute("href", ko ? "ko.html" : "./");
     document.querySelectorAll(".new-tab").forEach((cue) => {
       cue.textContent = newTab[ko ? "ko" : "en"];
       cue.lang = cueLang(ko);
@@ -170,7 +168,7 @@
       themeBtn.setAttribute("title", nextLabel);
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#252a32" : "#e9edf1");
+    if (meta) meta.setAttribute("content", dark ? "#151515" : "#ffffff");
     try {
       localStorage.setItem("color-theme", dark ? "dark" : "light");
     } catch {}
@@ -183,7 +181,7 @@
       ? askedTheme
       : savedTheme === "light" || savedTheme === "dark"
         ? savedTheme
-        : "dark",
+        : "light",
   );
   if (themeBtn) {
     themeBtn.addEventListener("click", () => {
