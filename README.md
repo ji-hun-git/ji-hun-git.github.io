@@ -3,8 +3,8 @@
 [Research portfolio](https://ji-hun-git.github.io/) | [한국어](https://ji-hun-git.github.io/ko.html) | [Full CV](https://ji-hun-git.github.io/?view=cv)
 
 A bilingual research portfolio for Human-Centered AI and human-AI interaction.
-The overview introduces the research questions, four selected publications and
-three research and engineering projects. The Full CV opens the complete record.
+The overview contains the research introduction and identity diagram.
+The web CV opens the complete record without downloading a file.
 
 ## Run and edit
 
@@ -19,29 +19,28 @@ After editing the source:
 ```sh
 python tools/build_portfolio.py
 python tools/build_ko_page.py
-python tools/build_cv.py --pdf
+python tools/build_cv.py
 python tools/build_og_card.py
 ```
 
-The portfolio generator selects records by ID and reuses their titles and
-summaries. The Korean generator removes English twins for server-rendered Korean
+The portfolio generator builds the research identity diagram. The Korean generator removes English twins for server-rendered Korean
 content. The CV generator creates English/Korean full academic CVs and a selected
-English research engineer resume from the same source. Final public HTML/PDFs and
-their synchronization manifest live in `cv/`; old private application documents
+English research engineer resume from the same source. Public HTML editions live in `cv/`. CV PDFs and download controls are intentionally
+not published; old private application documents
 are not build inputs. `AGENTS.md` contains the ongoing editorial requirements.
 
 - `/` and `/ko.html`: research overview with complete records available below.
-- `?view=cv`: all five detailed sections open, without the overview previews.
+- `?view=cv`: all five detailed sections open, without the identity diagram.
 - `#publications`: full year-filterable publication list.
 - `#cv-work-<slug>`: an individual record; opens its containing section.
 - `?work=<slug>`: legacy link, mapped to the matching record on the public site.
-- `cv/jihun-chae-academic-en.pdf` and `cv/jihun-chae-academic-ko.pdf`: full CVs.
-- `cv/jihun-chae-research-engineer-en.pdf`: selected research engineer resume.
+- `cv/jihun-chae-academic-en.html` and `cv/jihun-chae-academic-ko.html`: web CVs.
+- `cv/jihun-chae-research-engineer-en.html`: web research engineer resume.
 
 ## Design and accessibility
 
 `assets/site.css` owns the type, color and spacing tokens. `assets/cv.css` uses
-one text font stack, Barlow with Pretendard for Korean, six sizes and two weights.
+the Snow Country gray palette and one text font stack, Barlow with Pretendard for Korean, six sizes and two weights.
 The portfolio and CV retain keyboard disclosure controls, visible focus, reduced
 motion, a real language link, local theme preference and a complete print view.
 All detailed sections ship open for readers without JavaScript. On mobile, the
@@ -67,7 +66,7 @@ Reduced-motion users do not load or see it. No decorative keyboard stop is added
 
 See `tools/harness/README.md` for the complete test commands. Generated files are
 checked in CI. Review the English/Korean mobile and desktop views, both themes,
-keyboard navigation, old links, print output and every final PDF page.
+keyboard navigation, old links and browser print output.
 
 ```sh
 python tools/build_portfolio.py --check

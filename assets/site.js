@@ -170,7 +170,7 @@
       themeBtn.setAttribute("title", nextLabel);
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#000000" : "#f0f2f3");
+    if (meta) meta.setAttribute("content", dark ? "#252a32" : "#e9edf1");
     try {
       localStorage.setItem("color-theme", dark ? "dark" : "light");
     } catch {}

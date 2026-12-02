@@ -1,10 +1,10 @@
 /* Printable editions share the authored records in index.html. */
-:root { color-scheme: light; --ink: #17222a; --muted: #4b5961; --accent: #234f49; }
+:root { color-scheme: light; --ink: #252a32; --muted: #59606b; --accent: #59606b; }
 * { box-sizing: border-box; }
 html { font-size: 15px; }
-body { margin: 0; color: var(--ink); background: #e9edeb; font-family: Arial, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.48; }
-main { max-width: 860px; margin: 28px auto 50px; padding: 48px 56px; background: #fff; box-shadow: 0 8px 40px #17222a0b; }
-a { color: inherit; text-decoration-color: #75928e; text-underline-offset: 2px; overflow-wrap: anywhere; }
+body { margin: 0; color: var(--ink); background: #e9edf1; font-family: Arial, "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; line-height: 1.48; }
+main { max-width: 860px; margin: 28px auto 50px; padding: 48px 56px; background: #fff; box-shadow: 0 8px 40px #252a320b; }
+a { color: inherit; text-decoration-color: #9ba2ac; text-underline-offset: 2px; overflow-wrap: anywhere; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .document-nav { max-width: 860px; margin: 24px auto 0; display: flex; gap: 12px 24px; flex-wrap: wrap; font-size: .86rem; }
 .document-header { border-bottom: 2px solid var(--accent); padding-bottom: 19px; margin-bottom: 23px; }
@@ -16,7 +16,7 @@ h1 { margin: 0 0 7px; font-family: Georgia, "Malgun Gothic", serif; font-weight:
 .research-statement { margin: 13px 0 0; font-size: .94rem; }
 .edition-scope { color: var(--muted); font-size: .77rem; margin: 9px 0 0; }
 .cv-section { margin: 22px 0 0; }
-h2 { margin: 0 0 12px; padding-bottom: 5px; border-bottom: 1px solid #c6d3cf; font-size: 1rem; color: var(--accent); letter-spacing: .025em; font-weight: 700; }
+h2 { margin: 0 0 12px; padding-bottom: 5px; border-bottom: 1px solid #c7cdd4; font-size: 1rem; color: var(--accent); letter-spacing: .025em; font-weight: 700; }
 .cv-entry { margin: 0 0 13px; }
 h3 { margin: 0 0 3px; font-size: .94rem; line-height: 1.4; font-weight: 700; }
 .entry-meta { margin: 0 0 5px; color: var(--muted); font-size: .79rem; line-height: 1.45; }
@@ -35,7 +35,7 @@ h3 { margin: 0 0 3px; font-size: .94rem; line-height: 1.4; font-weight: 700; }
 .activity-heading { margin: 20px 0 3px; color: var(--accent); font-size: .9rem; }
 .activity-note { margin: 0 0 8px; color: var(--muted); font-size: .77rem; }
 .methods p { margin: 0 0 5px; font-size: .8rem; }
-.document-footer { border-top: 1px solid #c6d3cf; margin-top: 24px; padding-top: 9px; font-size: .72rem; color: var(--muted); }
+.document-footer { border-top: 1px solid #c7cdd4; margin-top: 24px; padding-top: 9px; font-size: .72rem; color: var(--muted); }
 .resume .relationships { display: none; }
 @media (max-width: 600px) {
   body { background: #fff; }

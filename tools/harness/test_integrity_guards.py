@@ -66,6 +66,18 @@ class IntegrityGuardTests(unittest.TestCase):
                   'class="section-body" hidden="until-found" id="awards-body"')
         self.assertTrue(self.errors(checks.check_cv_sections))
 
+    def test_public_cv_pdf_returns(self):
+        folder = self.tmp / "cv"
+        folder.mkdir(exist_ok=True)
+        (folder / "jihun-chae-academic-en.pdf").write_bytes(b"%PDF-1.7\n")
+        self.assertTrue(self.errors(checks.check_web_cv_only))
+
+    def test_cv_download_control_returns(self):
+        self.edit("index.html", '<nav class="profile-actions"',
+                  '<a href="cv/jihun-chae-academic-en.pdf" download>CV</a>'
+                  '<nav class="profile-actions"')
+        self.assertTrue(self.errors(checks.check_web_cv_only))
+
     def test_section_button_that_controls_nothing(self):
         self.edit("index.html", 'aria-controls="patents-body"', 'aria-controls="patents"')
         self.assertTrue(self.errors(checks.check_cv_sections))
