@@ -11,7 +11,7 @@
          hash here; static_checks.py prints it. frame-ancestors cannot be set
          from a meta tag. -->
     <meta
-      content="default-src 'self'; script-src 'self' 'sha256-CRWs+TD+591BZavrX6uAoTCUapFH/cPCvjTOQRl1P64='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-jnqTE3H9j6exdQI1v8XSrPO3P5fnDIGCzB/foEhvswE='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
       http-equiv="Content-Security-Policy"
     />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -207,6 +207,13 @@
     <link
       as="font"
       crossorigin=""
+      href="https://cdn.jsdelivr.net/fontsource/fonts/barlow@5.2.5/latin-400-normal.woff2"
+      rel="preload"
+      type="font/woff2"
+    />
+    <link
+      as="font"
+      crossorigin=""
       href="https://cdn.jsdelivr.net/fontsource/fonts/barlow@5.2.5/latin-600-normal.woff2"
       rel="preload"
       type="font/woff2"
@@ -218,8 +225,8 @@
       rel="stylesheet"
     />
 
-    <link href="assets/site.css?v=139-20261202a" rel="stylesheet" />
-    <link href="assets/cv.css?v=139-20261202a" rel="stylesheet" />
+    <link href="assets/site.css?v=141-20261202c" rel="stylesheet" />
+    <link href="assets/cv.css?v=141-20261202c" rel="stylesheet" />
     <!--
       Bookshelf stays disabled. Its public source is synchronized with this
       career record; keep work.js current when updating the canonical page.
@@ -310,13 +317,13 @@
         }
         const style = document.createElement("link");
         style.rel = "stylesheet";
-        style.href = "assets/project-library/library.css?v=139-20261202a";
+        style.href = "assets/project-library/library.css?v=141-20261202c";
         style.setAttribute("blocking", "render");
         document.head.append(style);
         const scripts = [
-          "assets/project-library/work.js?v=139-20261202a",
-          "assets/project-library/project-icons.js?v=139-20261202a",
-          "assets/project-library/library.js?v=139-20261202a",
+          "assets/project-library/work.js?v=141-20261202c",
+          "assets/project-library/project-icons.js?v=141-20261202c",
+          "assets/project-library/library.js?v=141-20261202c",
         ];
         for (const src of scripts) {
           const hint = document.createElement("link");
@@ -2295,6 +2302,6 @@
         </main>
       </div>
     </div>
-    <script defer="" src="assets/site.js?v=139-20261202a"></script>
+    <script defer="" src="assets/site.js?v=141-20261202c"></script>
   </body>
 </html>
