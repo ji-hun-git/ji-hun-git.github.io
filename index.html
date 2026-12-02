@@ -10,7 +10,7 @@
          hash here; static_checks.py prints it. frame-ancestors cannot be set
          from a meta tag. -->
     <meta
-      content="default-src 'self'; script-src 'self' 'sha256-jnqTE3H9j6exdQI1v8XSrPO3P5fnDIGCzB/foEhvswE='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'sha256-Pa12LLQ5kYaTX6vGcfxeYnYLJgprvaby0T2vQq2fouI='; style-src 'self' https://cdn.jsdelivr.net; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
       http-equiv="Content-Security-Policy"
     />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
@@ -222,8 +222,8 @@
       rel="stylesheet"
     />
 
-    <link href="assets/site.css?v=141-20261202c" rel="stylesheet" />
-    <link href="assets/cv.css?v=141-20261202c" rel="stylesheet" />
+    <link href="assets/site.css?v=142-20261202d" rel="stylesheet" />
+    <link href="assets/cv.css?v=142-20261202d" rel="stylesheet" />
     <!--
       Bookshelf stays disabled. Its public source is synchronized with this
       career record; keep work.js current when updating the canonical page.
@@ -242,19 +242,16 @@
         // Controls that need a script (the year filter) are
         // shown only when scripts run: site.css keys on html.js.
         root.classList.add("js");
-        try {
-          const q = new URLSearchParams(location.search).get("theme");
-          const saved = localStorage.getItem("color-theme");
-          const theme =
-            q === "light" || q === "dark"
-              ? q
-              : saved === "light" || saved === "dark"
-                ? saved
-                : "dark";
-          root.setAttribute("data-theme", theme);
-        } catch {
-          root.setAttribute("data-theme", "dark");
-        }
+        const q = new URLSearchParams(location.search).get("theme");
+        let saved;
+        try { saved = localStorage.getItem("color-theme"); } catch {}
+        const theme =
+          q === "light" || q === "dark"
+            ? q
+            : saved === "light" || saved === "dark"
+              ? saved
+              : "dark";
+        root.setAttribute("data-theme", theme);
         // site.js folds the CV's five sections as soon as it runs. Until then
         // cv.css keeps their contents out of the first paint, so the page
         // does not open long and then collapse. Should site.js never run, the
@@ -314,13 +311,13 @@
         }
         const style = document.createElement("link");
         style.rel = "stylesheet";
-        style.href = "assets/project-library/library.css?v=141-20261202c";
+        style.href = "assets/project-library/library.css?v=142-20261202d";
         style.setAttribute("blocking", "render");
         document.head.append(style);
         const scripts = [
-          "assets/project-library/work.js?v=141-20261202c",
-          "assets/project-library/project-icons.js?v=141-20261202c",
-          "assets/project-library/library.js?v=141-20261202c",
+          "assets/project-library/work.js?v=142-20261202d",
+          "assets/project-library/project-icons.js?v=142-20261202d",
+          "assets/project-library/library.js?v=142-20261202d",
         ];
         for (const src of scripts) {
           const hint = document.createElement("link");
@@ -2912,6 +2909,6 @@
         </main>
       </div>
     </div>
-    <script defer="" src="assets/site.js?v=141-20261202c"></script>
+    <script defer="" src="assets/site.js?v=142-20261202d"></script>
   </body>
 </html>

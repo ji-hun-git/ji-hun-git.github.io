@@ -73,8 +73,20 @@ def main():
                 expect(page.locator('#cv-content .item:visible')).to_have_count(CV_ITEMS)
                 check_layout(page)
             context.close()
+            # Privacy settings can deny storage; URL themes must still work.
+            context = browser.new_context(viewport={'width': 320, 'height': 900})
+            context.add_init_script("""Object.defineProperty(window, 'localStorage', {
+              get() { throw new DOMException('Blocked', 'SecurityError'); }
+            });""")
+            page = context.new_page()
+            for theme in ['light', 'dark']:
+                page.goto(base + '/?view=cv&theme=' + theme, wait_until='load')
+                expect(page.locator('html')).to_have_attribute('data-theme', theme)
+                expect(page.locator('#cv-content .item:visible')).to_have_count(CV_ITEMS)
+                check_layout(page)
+            context.close()
             browser.close()
-        print(json.dumps({'browser': args.browser, 'routes': results, 'noJavaScript': 'pass'}, indent=2))
+        print(json.dumps({'browser': args.browser, 'routes': results, 'noJavaScript': 'pass', 'blockedStorage': 'pass'}, indent=2))
     finally:
         shutdown()
 
