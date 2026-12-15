@@ -569,13 +569,15 @@ body {
   transition: transform 0.3s var(--ease-spacex);
 }
 
-/* The theme circle (site.js): the next theme opens over the last from the
-   toggle as a view transition. Colour transitions wait until it has opened,
-   so the page inside the circle is already settled. */
-html.theme-turning,
-html.theme-turning *,
-html.theme-turning *::before,
-html.theme-turning *::after {
+/* View transitions (site.js). The theme circle opens the next theme over
+   the last from the toggle; the English page's two languages cross-fade in
+   place, and the site's pages into one another as they load. Colour
+   transitions wait while one runs, so the page it reveals is already
+   settled. */
+html:is(.theme-turning, .view-fading),
+html:is(.theme-turning, .view-fading) *,
+html:is(.theme-turning, .view-fading) *::before,
+html:is(.theme-turning, .view-fading) *::after {
   transition: none !important;
 }
 html.theme-turning::view-transition-old(root),
@@ -583,10 +585,13 @@ html.theme-turning::view-transition-new(root) {
   animation: none;
   mix-blend-mode: normal;
 }
-/* The English page's two languages cross-fade in place (site.js), and the
-   site's pages cross-fade into one another as they load. */
-html.lang-turning::view-transition-group(root) {
+html.view-fading::view-transition-group(root) {
   animation-duration: 0.22s;
+}
+/* Selected text keeps its colour on a soft wash of the ink, so the neutral
+   palette holds there too. */
+::selection {
+  background: color-mix(in srgb, var(--ink) 20%, transparent);
 }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
