@@ -42,7 +42,7 @@ def research_diagram():
     parts.extend([
         '</dl>',
         '<div class="research-method"><h3 id="research-method-title">'
-        +pair('Research methodology', '연구 방법')+'</h3><ol role="list" aria-labelledby="research-method-title">',
+        +pair('Research process', '연구 과정')+'</h3><ol role="list" aria-labelledby="research-method-title">',
     ])
     for i, (en, ko) in enumerate([('Understand', '이해'), ('Design', '설계'), ('Build', '구현'), ('Evaluate', '평가')]):
         arrow = '<span class="method-arrow" aria-hidden="true">→</span>' if i else ''
