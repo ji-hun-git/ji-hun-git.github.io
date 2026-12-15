@@ -346,7 +346,8 @@ html:not([data-bookshelf="on"]) .site-controls {
     background: var(--hover-fill);
   }
 }
-.site-controls a:active {
+.site-controls a:active,
+.site-controls button:active {
   transform: translateY(1px);
 }
 /* Theme toggle: the header's "current" mark (a 2px underline)
@@ -566,6 +567,31 @@ body {
 }
 .skip-link {
   transition: transform 0.3s var(--ease-spacex);
+}
+
+/* The theme circle (site.js): the next theme opens over the last from the
+   toggle as a view transition. Colour transitions wait until it has opened,
+   so the page inside the circle is already settled. */
+html.theme-turning,
+html.theme-turning *,
+html.theme-turning *::before,
+html.theme-turning *::after {
+  transition: none !important;
+}
+html.theme-turning::view-transition-old(root),
+html.theme-turning::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* The English page's two languages cross-fade in place (site.js), and the
+   site's pages cross-fade into one another as they load. */
+html.lang-turning::view-transition-group(root) {
+  animation-duration: 0.22s;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
 }
 
 /* Theme icons follow the palette and keep the control's text contrast. */
