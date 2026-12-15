@@ -20,7 +20,10 @@ if args.screenshots:
 FLYBY_SHOWN = '() => document.querySelectorAll(".kf21-flyby").length > 0'
 
 # Published titles, author lists, roles, and source links are not editorial copy.
-baseline = subprocess.check_output(['git', 'show', '2654b89:index.html'], cwd=ROOT).decode('utf-8')
+# The baseline is the tree of "Align 3D book handoff with readable pages and
+# refine CV hierarchy" (2026-09-08). A tree keeps its id when history is
+# rewritten without changing files; that commit's own id did not.
+baseline = subprocess.check_output(['git', 'show', '43ba3fa0d55b:index.html'], cwd=ROOT).decode('utf-8')
 old = BeautifulSoup(baseline, 'html.parser')
 new = BeautifulSoup((ROOT / 'index.html').read_text(encoding='utf-8'), 'html.parser')
 normalize = lambda el: ' '.join(el.get_text(' ', strip=True).split())
