@@ -158,6 +158,143 @@ html[data-mode="full"] .portfolio-only { display: none; }
     border-left: 1px solid var(--line-glow);
   }
 }
+/* The diagram's current. When the diagram comes into view, site.js adds
+   .is-flowing for one pass: a soft light leaves the hub, runs down the
+   connectors into the three pillars, whose outlines brighten as it arrives,
+   and then along the research process arrows. The light rides on layers of
+   its own that rest out of sight, so the drawing itself does not change. A
+   pass takes about three seconds, under the five WCAG 2.2.2 allows; the
+   reduced-motion rule in site.css switches it off, and print hides the
+   diagram. The light moves at one speed, about 200px a second. */
+.research-directions {
+  --flow-tail: var(--space-12);
+}
+.research-core::before, .research-pillars::after, .research-pillar::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background-repeat: no-repeat;
+}
+/* Narrow cards: down the trunk and the branch, then across into each pillar. */
+.research-core::before {
+  top: 100%;
+  left: var(--space-3);
+  width: 1px;
+  height: var(--space-8);
+}
+.research-pillars::after {
+  left: 0;
+  top: 0;
+  bottom: calc((100% - 2 * var(--space-3)) / 6);
+  width: 1px;
+}
+.research-core::before, .research-pillars::after {
+  background-image: linear-gradient(to bottom, transparent, var(--ink));
+  background-size: 1px var(--flow-tail);
+  background-position: 0 calc(-1 * var(--flow-tail));
+}
+.research-pillar::after {
+  right: 100%;
+  top: 50%;
+  width: var(--space-4);
+  height: 1px;
+  background-image: linear-gradient(to right, transparent, var(--ink));
+  background-size: var(--flow-tail) 1px;
+  background-position: calc(-1 * var(--flow-tail)) 0;
+}
+.research-pillar:nth-child(1) { --flow-at: 380ms; }
+.research-pillar:nth-child(2) { --flow-at: 860ms; }
+.research-pillar:nth-child(3) { --flow-at: 1350ms; }
+.research-method li:nth-child(2) { --flow-at: 1750ms; }
+.research-method li:nth-child(3) { --flow-at: 1930ms; }
+.research-method li:nth-child(4) { --flow-at: 2110ms; }
+.research-directions.is-flowing .research-core::before {
+  animation: flow-down 400ms linear;
+}
+.research-directions.is-flowing .research-pillars::after {
+  animation: flow-down 1400ms linear 160ms;
+}
+.research-directions.is-flowing .research-pillar::after {
+  animation: flow-across 320ms linear var(--flow-at);
+}
+.research-directions.is-flowing .research-pillar {
+  animation: flow-arrive 1200ms var(--ease-spacex) calc(var(--flow-at) + 80ms);
+}
+.research-directions.is-flowing .method-arrow {
+  animation: flow-arrow 900ms ease-in-out var(--flow-at);
+}
+/* Wide cards: down the trunk, out along the bar in both directions, then
+   down into each pillar; the middle one takes the trunk's light directly. */
+@container (min-width: 32rem) {
+  .research-core::before {
+    left: 50%;
+    height: var(--space-4);
+  }
+  .research-pillars::after {
+    left: calc((100% - 2 * var(--space-3)) / 6);
+    right: calc((100% - 2 * var(--space-3)) / 6);
+    top: calc(-1 * var(--space-4));
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background-image: linear-gradient(to left, transparent, var(--ink)),
+      linear-gradient(to right, transparent, var(--ink));
+    background-size: var(--flow-tail) 1px;
+    background-position: calc(-1 * var(--flow-tail)) 0, calc(100% + var(--flow-tail)) 0;
+  }
+  .research-pillar::after {
+    left: 50%;
+    right: auto;
+    top: calc(-1 * var(--space-4) - 1px);
+    width: 1px;
+    height: var(--space-4);
+    background-image: linear-gradient(to bottom, transparent, var(--ink));
+    background-size: 1px var(--flow-tail);
+    background-position: 0 calc(-1 * var(--flow-tail));
+  }
+  .research-pillar:nth-child(odd) { --flow-at: 1300ms; }
+  .research-pillar:nth-child(2) { --flow-at: 80ms; }
+  .research-method li:nth-child(2) { --flow-at: 1700ms; }
+  .research-method li:nth-child(3) { --flow-at: 1880ms; }
+  .research-method li:nth-child(4) { --flow-at: 2060ms; }
+  .research-directions.is-flowing .research-core::before {
+    animation-duration: 320ms;
+  }
+  .research-directions.is-flowing .research-pillars::after {
+    animation: flow-spread 1500ms linear 80ms;
+  }
+  .research-directions.is-flowing .research-pillar::after {
+    animation-name: flow-down;
+  }
+}
+@keyframes flow-down {
+  from { background-position: 0 calc(-1 * var(--flow-tail)); }
+  to { background-position: 0 calc(100% + var(--flow-tail)); }
+}
+@keyframes flow-across {
+  from { background-position: calc(-1 * var(--flow-tail)) 0; }
+  to { background-position: calc(100% + var(--flow-tail)) 0; }
+}
+@keyframes flow-spread {
+  from { background-position: 50% 0, 50% 0; opacity: 0; }
+  15% { opacity: 1; }
+  to { background-position: calc(-1 * var(--flow-tail)) 0, calc(100% + var(--flow-tail)) 0; }
+}
+@keyframes flow-arrive {
+  30% { border-color: color-mix(in srgb, var(--line-glow) 50%, var(--line)); }
+}
+@keyframes flow-arrow {
+  45% { transform: translateX(2px); color: var(--ink); }
+}
+@media (forced-colors: active) {
+  .research-core::before, .research-pillars::after, .research-pillar::after {
+    display: none;
+  }
+  .research-directions.is-flowing :is(.research-pillar, .method-arrow) {
+    animation: none;
+  }
+}
 .institutional-role, .activity-note {
   font-size: var(--fs-13);
   line-height: var(--lh-text);

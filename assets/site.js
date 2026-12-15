@@ -574,6 +574,59 @@
     img.addEventListener("error", failed);
     if (img.complete && !img.naturalWidth) failed();
   });
+  // The research diagram's current (cv.css, .is-flowing): one pass of light
+  // from the hub through the connectors into the pillars and along the
+  // process arrows. It runs once the diagram has come into view, again when
+  // it returns after leaving the window, and when a mouse arrives over it.
+  // The drawing at rest does not change. A pass takes about three seconds,
+  // runs at most once in five and never under reduced motion.
+  const diagram = document.getElementById("research-directions");
+  if (diagram && "IntersectionObserver" in window) {
+    let flowing = false;
+    let armed = true;
+    let flowStart;
+    let lastFlow = -Infinity;
+    const flow = () => {
+      if (
+        flowing ||
+        reduceMotion() ||
+        document.hidden ||
+        performance.now() - lastFlow < 5000
+      )
+        return;
+      flowing = true;
+      lastFlow = performance.now();
+      diagram.classList.add("is-flowing");
+      setTimeout(() => {
+        diagram.classList.remove("is-flowing");
+        flowing = false;
+      }, 3400);
+    };
+    new IntersectionObserver(
+      (entries) => {
+        const view = entries[entries.length - 1];
+        if (!view.isIntersecting) {
+          armed = true;
+          clearTimeout(flowStart);
+          return;
+        }
+        // Most of the diagram is in view, or most of the window when the
+        // diagram is the taller.
+        if (
+          armed &&
+          view.intersectionRect.height >=
+            0.6 * Math.min(view.boundingClientRect.height, innerHeight)
+        ) {
+          armed = false;
+          flowStart = setTimeout(flow, 400);
+        }
+      },
+      { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] },
+    ).observe(diagram);
+    diagram.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") flow();
+    });
+  }
   // The KF-21 flyby over the CV entry of that project, on mouse hover or
   // keyboard focus. With the bookshelf on, library.js runs this same
   // interaction for the book and the entry, so here it only runs while the
