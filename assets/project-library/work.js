@@ -2172,8 +2172,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       story: {
         research: {
-          en: "SK Group’s AI hackathon, organized by SK AX and sponsored by SK hynix.",
-          ko: "SK AX가 주관하고 SK하이닉스가 후원한 SK그룹의 AI 해커톤입니다.",
+          en: "SK Group’s AI hackathon, hosted by SK AX and sponsored by SK hynix.",
+          ko: "SK AX가 주최하고 SK하이닉스가 후원한 SK그룹의 AI 해커톤입니다.",
         },
         design: {
           en: "The concluding hackathon of Pre-SKALA, an introductory program for SKALA (SK AI Leader Academy).",
@@ -2200,12 +2200,12 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       editorial: {
         verifiedResult: {
-          en: "Received the Special Award at SK Group’s Pre-SKALA AI Hackathon 2026. The hackathon concluded Pre-SKALA, the introductory program for SKALA (SK AI Leader Academy), and asked participants to build AI services for everyday problems under the theme “AI Native Future.” It was organized by SK AX and sponsored by SK hynix.",
-          ko: "SK그룹의 Pre-SKALA AI 해커톤 2026에서 특별상을 수상했다. SKALA(SK AI Leader Academy)의 사전 과정인 Pre-SKALA를 마무리하는 해커톤으로, 참가자들이 “AI Native Future: AI로 다시 설계하다”를 주제로 일상의 불편을 해결하는 AI 서비스를 개발했다. SK AX가 주관하고 SK하이닉스가 후원했다.",
+          en: "Received the Special Award at SK Group’s Pre-SKALA AI Hackathon 2026. The hackathon concluded Pre-SKALA, the introductory program for SKALA (SK AI Leader Academy), and asked participants to build AI services for everyday problems under the theme “AI Native Future”; SK AX hosted the event with SK hynix as sponsor.",
+          ko: "SK그룹의 Pre-SKALA AI 해커톤 2026에서 특별상을 수상했다. SKALA(SK AI Leader Academy)의 사전 과정인 Pre-SKALA를 마무리하며 “AI Native Future: AI로 다시 설계하다”를 주제로 일상의 불편을 해결하는 AI 서비스를 개발하는 해커톤으로, SK AX가 주최하고 SK하이닉스가 후원했다.",
         },
         selectionContext: {
-          en: "Organizer: SK AX. Sponsor: SK hynix.",
-          ko: "주관: SK AX. 후원: SK하이닉스.",
+          en: "Host: SK AX. Sponsor: SK hynix.",
+          ko: "주최: SK AX. 후원: SK하이닉스.",
         },
         challenge: {
           en: "Theme \"AI Native Future: Redesigning with AI\"; mission: develop an AI service that solves everyday inconveniences.",

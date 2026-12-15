@@ -37,14 +37,12 @@ html[data-mode="full"] .portfolio-only { display: none; }
   background: var(--band);
   border-radius: 8px;
 }
-.research-core h3 {
-  font: var(--fw-strong) var(--fs-20) / var(--lh-title) var(--sans);
-}
+/* The heading above the diagram already names the field, so the hub states
+   what it means instead of repeating the name. */
 .research-core p {
-  margin-top: var(--space-2);
-  font-size: var(--fs-16);
-  line-height: var(--lh-body);
-  color: var(--ink-soft);
+  font: var(--fw-strong) var(--t-lead) / var(--lh-title) var(--sans);
+  color: var(--ink);
+  text-wrap: balance;
 }
 .research-pillars {
   position: relative;
