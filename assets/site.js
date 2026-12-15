@@ -151,21 +151,22 @@
     // In place, the two languages cross-fade where the browser can draw the
     // change as a view transition, and not under reduced motion.
     if (!document.startViewTransition || reduceMotion()) flip();
-    else turnView("lang-turning", flip);
+    else turnView("view-fading", flip);
   });
   const themeBtn = document.getElementById("themeToggle");
   const reduceMotion = () =>
     matchMedia("(prefers-reduced-motion: reduce)").matches;
   // A change drawn as a view transition (the theme circle, the language
-  // cross-fade) marks the root for its CSS while it runs. A newer change
-  // cuts an older one short and takes the mark over, so only the last to
-  // end clears it. A transition cut short before it is drawn (by a newer
-  // one, or while the page that just loaded is still fading in) rejects
-  // ready; the change itself has still been made, so that is no error.
+  // cross-fade) marks the root for its CSS while it runs.
+  // A newer change cuts an older one short and takes the mark over, so only
+  // the last to end clears it. A transition cut short before it is drawn (by
+  // a newer one, or while the page that just loaded is still fading in)
+  // rejects ready; the change itself has still been made, so that is no
+  // error.
   let turns = 0;
   const turnView = (mark, update) => {
     const mine = ++turns;
-    root.classList.remove("theme-turning", "lang-turning");
+    root.classList.remove("theme-turning", "view-fading");
     root.classList.add(mark);
     const turn = document.startViewTransition(update);
     turn.ready.catch(() => {});
@@ -173,7 +174,7 @@
       .catch(() => {})
       .finally(() => {
         if (mine === turns)
-          root.classList.remove("theme-turning", "lang-turning");
+          root.classList.remove("theme-turning", "view-fading");
       });
     return turn;
   };

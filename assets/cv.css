@@ -1034,6 +1034,16 @@ html:not(.cv-folds) .section-toggle {
   display: block;
   max-width: 68ch;
 }
+/* Text steps down by role, in the three inks: titles and the role in ink;
+   dates, descriptions and partners in soft ink, as publication summaries
+   already were; details in meta. So an entry's parts read apart at a glance. */
+.item-desc {
+  color: var(--ink-soft);
+}
+/* A paper's title is a title, linked or not. */
+.item-desc .paper-title {
+  color: var(--ink);
+}
 .item-desc a,
 .pub-link {
   color: var(--accent);
@@ -1065,7 +1075,7 @@ html:not(.cv-folds) .section-toggle {
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-2);
 }
-/* Meta, in ink: the partner's name. */
+/* Meta, in soft ink: the partner's name, a step below the entry's title. */
 .p-chip {
   display: inline-flex;
   align-items: center;
@@ -1073,7 +1083,7 @@ html:not(.cv-folds) .section-toggle {
   max-width: 100%;
   font-size: var(--fs-13);
   line-height: var(--lh-text);
-  color: var(--ink);
+  color: var(--ink-soft);
   min-height: 24px; /* compact; still tappable with surrounding padding */
   overflow-wrap: anywhere;
 }
@@ -1123,7 +1133,7 @@ html:not(.cv-folds) .section-toggle {
   flex-basis: 100%;
   margin-left: calc(var(--space-3) + 1px);
   font-variant-numeric: tabular-nums;
-  color: var(--accent);
+  color: var(--ink-soft);
 }
 .cv-meta-part {
   border-left: 1px solid var(--line);
@@ -1758,6 +1768,21 @@ a.arrow-link .arrow,
 .arrow {
   color: var(--ink-soft);
   opacity: 0.95;
+}
+/* The call to action's arrow leans toward where it leads, under a mouse or
+   on keyboard focus. */
+.sidebar .button .arrow {
+  transition: transform 0.3s var(--ease-spacex);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sidebar .button:focus-visible .arrow {
+    transform: translateX(var(--space-1));
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .sidebar .button:hover .arrow {
+    transform: translateX(var(--space-1));
+  }
 }
 
 
