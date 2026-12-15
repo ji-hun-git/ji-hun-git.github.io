@@ -445,7 +445,7 @@ FOLDED_LANDING = {
     "en": {
         "overview": ["Research profile", "Human-Centered AI",
                      "I study how AI can adapt to people’s abilities and contexts while preserving their agency.",
-                     "My work connects field research and participatory design with interactive AI systems and empirical evaluation. Play and accessibility are central settings for studying how people understand, shape and use AI assistance."],
+                     "Starting from field research and participatory design, I build interactive AI systems and evaluate them through empirical studies. Play and accessibility are central settings for studying how people understand, shape and use AI assistance."],
         "caps": ["Methods and Tools"],
         "titles": ["Research and Projects", "Honors, Awards and Activities", "Education",
                    "Publications", "Patents and Certifications"],

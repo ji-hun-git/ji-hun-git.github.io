@@ -632,8 +632,10 @@ html, body {
     min-height: 56px;
     gap: var(--space-2);
   }
+  /* The home mark stays a mark on phones: 20px, between the 13px controls
+     and the 24px name below it, not shrunk to the controls' text size. */
   .site-brand {
-    font-size: var(--fs-13);
+    font-size: var(--fs-20);
     letter-spacing: -0.01em;
   }
   .site-controls {

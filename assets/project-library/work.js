@@ -117,7 +117,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "데이터 품질 측정과 검증을 자동화하고 버전별 변경 이력을 관리하는 엔진입니다.",
         },
         evidence: {
-          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external testing by WISESTONE in August 2026.",
           ko: "제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 DQM 기준 4개를 모두 충족했습니다.",
         },
       },
@@ -131,7 +131,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "2026년 4월부터 스카이월드와이드의 프리랜서 그래프 AI 및 데이터 품질 개발자로 정부 지원 연구개발 과제의 DQM v1.0을 단독 설계하고 개발했습니다.",
         },
         evaluation: {
-          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external testing by WISESTONE in August 2026.",
           ko: "제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 DQM 기준 4개를 모두 충족했습니다.",
         },
         outcome: {
@@ -147,7 +147,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "운영 조직은 실제 데이터에 많은 품질 규칙을 적용해야 하지만 수작업 검사는 느리고 재현하기 어렵습니다. 확률적 모델은 그럴듯한 설명을 만들 수 있어도 고객이 필요로 하는 정확한 감사 추적성을 약화시킬 수 있습니다.",
         },
         build: {
-          en: "Independently designed and built DQM v1.0, an inspection and correction workflow for the source tables behind an enterprise AI platform’s retrieval and graph services. Combined schema rules, statistical checks, and anomaly detection to identify errors and propose corrections, with uncertain cases routed to human review. The submitted software met all four criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          en: "Independently designed and built DQM v1.0, an inspection and correction workflow for the source tables behind an enterprise AI platform’s retrieval and graph services. Combined schema rules, statistical checks, and anomaly detection to identify errors and propose corrections, with uncertain cases routed to human review. The submitted software met all four criteria set by SKAIWORLDWIDE in external testing by WISESTONE in August 2026.",
           ko: "기업 AI 플랫폼의 검색과 그래프 서비스에 사용하는 원천 테이블을 점검하고 보정하는 DQM v1.0을 단독 설계하고 개발했다. 스키마 규칙, 통계 검사, 이상 탐지를 결합해 오류를 찾고 수정안을 제시하며, 불확실한 사례는 사람이 검토하도록 구성했다. 제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 4개 기준을 충족했다.",
         },
         decision: {
@@ -155,7 +155,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "동일한 입력에 대해 동일하고 검토 가능한 결과가 필요한 구간에는 LLM 대신 명시적 규칙과 통계를 적용했습니다.",
         },
         validation: {
-          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external testing by WISESTONE in August 2026.",
           ko: "제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 DQM 기준 4개를 모두 충족했습니다.",
         },
         outcomeSystem: {
@@ -163,7 +163,7 @@ window.PROJECT_LIBRARY_DESIGNS = {
           ko: "버전 관리형 검증 엔진과 검증 결과를 정리한 공식 보고서입니다.",
         },
         outcomeEvidence: {
-          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external WISESTONE testing in August 2026.",
+          en: "The submitted software met all four DQM criteria set by SKAIWORLDWIDE in external testing by WISESTONE in August 2026.",
           ko: "제출 소프트웨어는 2026년 8월 와이즈스톤 외부 시험에서 스카이월드와이드가 설정한 DQM 기준 4개를 모두 충족했습니다.",
         },
         outcomeValue: {
@@ -2200,8 +2200,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
       },
       editorial: {
         verifiedResult: {
-          en: "Received the Special Award at SK Group’s Pre-SKALA AI Hackathon 2026, organized by SK AX and sponsored by SK hynix. As the culminating event of Pre-SKALA, the introductory program for SKALA (SK AI Leader Academy), the hackathon challenged participants to develop AI services addressing everyday challenges under the theme “AI Native Future.”",
-          ko: "SK AX가 주관하고 SK하이닉스가 후원한 SK그룹의 Pre-SKALA AI 해커톤 2026에서 특별상을 수상했다. SKALA(SK AI Leader Academy)의 사전 과정인 Pre-SKALA를 마무리하는 대회로, “AI Native Future: AI로 다시 설계하다”를 주제로 일상의 불편을 해결하는 AI 서비스를 개발하는 행사다.",
+          en: "Received the Special Award at SK Group’s Pre-SKALA AI Hackathon 2026. The hackathon concluded Pre-SKALA, the introductory program for SKALA (SK AI Leader Academy), and asked participants to build AI services for everyday problems under the theme “AI Native Future.” It was organized by SK AX and sponsored by SK hynix.",
+          ko: "SK그룹의 Pre-SKALA AI 해커톤 2026에서 특별상을 수상했다. SKALA(SK AI Leader Academy)의 사전 과정인 Pre-SKALA를 마무리하는 해커톤으로, 참가자들이 “AI Native Future: AI로 다시 설계하다”를 주제로 일상의 불편을 해결하는 AI 서비스를 개발했다. SK AX가 주관하고 SK하이닉스가 후원했다.",
         },
         selectionContext: {
           en: "Organizer: SK AX. Sponsor: SK hynix.",
@@ -2327,8 +2327,8 @@ window.PROJECT_LIBRARY_DESIGNS = {
       mark: "AI",
       spineVenue: "ICDR",
       awardName: {
-        en: "AI Hackathon for People with Disabilities — ICDR 2026 (KSCDR), Riyadh, Saudi Arabia",
-        ko: "장애인 AI 해커톤 — ICDR 2026 (KSCDR), 사우디아라비아 리야드",
+        en: "AI Hackathon for People with Disabilities – ICDR 2026 (KSCDR), Riyadh, Saudi Arabia",
+        ko: "장애인 AI 해커톤 – ICDR 2026 (KSCDR), 사우디아라비아 리야드",
       },
       editorial: {
         verifiedResult: {
