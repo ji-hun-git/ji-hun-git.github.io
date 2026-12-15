@@ -31,7 +31,7 @@ def research_diagram():
     parts = [
         '<section class="research-directions" id="research-directions" aria-labelledby="research-identity-title">',
         '<h2 id="research-identity-title">'+pair('Research identity', '연구 정체성')+'</h2>',
-        '<div class="research-core"><h3 lang="en-US">Human-Centered AI</h3><p>'
+        '<div class="research-core"><p>'
         +pair('Understanding people and extending human capabilities and experiences through AI.',
               '인간을 이해하고 인간의 능력과 경험을 확장하는 AI')+'</p></div>',
         '<dl class="research-pillars">',
