@@ -268,6 +268,74 @@ html[data-mode="full"] .portfolio-only { display: none; }
     animation-name: flow-down;
   }
 }
+/* A mouse over a pillar (site.js sets data-trace) sends one quicker light,
+   about 310px a second, from the hub to that pillar alone, and its outline
+   stays lit until the mouse leaves. In one column the rail's light ends at
+   the pillar's tick: the first pillar's centre is half a row down (a sixth
+   of the column without its two gaps), the second halfway. */
+.research-pillar {
+  transition: border-color 0.4s ease;
+}
+.research-pillar:nth-child(1) { --trace-at: 240ms; }
+.research-pillar:nth-child(2) { --trace-at: 550ms; }
+.research-pillar:nth-child(3) { --trace-at: 865ms; }
+.research-directions[data-trace] .research-core::before {
+  animation: flow-down 250ms linear;
+}
+.research-directions[data-trace] .research-pillars::after {
+  animation: flow-down 900ms linear 100ms;
+}
+.research-directions[data-trace="1"] .research-pillars::after {
+  bottom: calc(100% - (100% - 2 * var(--space-3)) / 6);
+  animation-duration: 290ms;
+}
+.research-directions[data-trace="2"] .research-pillars::after {
+  bottom: 50%;
+  animation-duration: 590ms;
+}
+.research-directions[data-trace="1"] .research-pillar:nth-child(1)::after,
+.research-directions[data-trace="2"] .research-pillar:nth-child(2)::after,
+.research-directions[data-trace="3"] .research-pillar:nth-child(3)::after {
+  animation: flow-across 200ms linear var(--trace-at);
+}
+.research-directions[data-trace="1"] .research-pillar:nth-child(1),
+.research-directions[data-trace="2"] .research-pillar:nth-child(2),
+.research-directions[data-trace="3"] .research-pillar:nth-child(3) {
+  border-color: color-mix(in srgb, var(--line-glow) 50%, var(--line));
+  transition: border-color 0.5s var(--ease-spacex) calc(var(--trace-at) + 60ms);
+}
+@container (min-width: 32rem) {
+  .research-pillar:nth-child(odd) { --trace-at: 850ms; }
+  .research-pillar:nth-child(2) { --trace-at: 50ms; }
+  .research-directions[data-trace] .research-core::before {
+    animation-duration: 200ms;
+  }
+  .research-directions[data-trace] .research-pillars::after {
+    bottom: auto;
+    animation: none;
+  }
+  .research-directions[data-trace="1"] .research-pillars::after {
+    animation: flow-spread-left 950ms linear 50ms;
+  }
+  .research-directions[data-trace="3"] .research-pillars::after {
+    animation: flow-spread-right 950ms linear 50ms;
+  }
+  .research-directions[data-trace="1"] .research-pillar:nth-child(1)::after,
+  .research-directions[data-trace="2"] .research-pillar:nth-child(2)::after,
+  .research-directions[data-trace="3"] .research-pillar:nth-child(3)::after {
+    animation-name: flow-down;
+  }
+}
+@keyframes flow-spread-left {
+  from { background-position: 50% 0, calc(100% + var(--flow-tail)) 0; opacity: 0; }
+  15% { opacity: 1; }
+  to { background-position: calc(-1 * var(--flow-tail)) 0, calc(100% + var(--flow-tail)) 0; }
+}
+@keyframes flow-spread-right {
+  from { background-position: calc(-1 * var(--flow-tail)) 0, 50% 0; opacity: 0; }
+  15% { opacity: 1; }
+  to { background-position: calc(-1 * var(--flow-tail)) 0, calc(100% + var(--flow-tail)) 0; }
+}
 @keyframes flow-down {
   from { background-position: 0 calc(-1 * var(--flow-tail)); }
   to { background-position: 0 calc(100% + var(--flow-tail)); }
@@ -1090,6 +1158,10 @@ html:not(.cv-folds) .section-toggle {
 .filter button.active {
   background: var(--ink);
   color: var(--on-ink);
+}
+/* Pressed, a control gives a little under the finger, as the header's do. */
+.filter button:active {
+  transform: translateY(1px);
 }
 /* Meta: paper numbers, year counts, the summary line, venues and roles. */
 .pub-n,

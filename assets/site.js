@@ -147,11 +147,36 @@
       return;
     }
     event.preventDefault();
-    setLanguage(root.lang !== "ko");
+    const flip = () => setLanguage(root.lang !== "ko");
+    // In place, the two languages cross-fade where the browser can draw the
+    // change as a view transition, and not under reduced motion.
+    if (!document.startViewTransition || reduceMotion()) flip();
+    else turnView("lang-turning", flip);
   });
   const themeBtn = document.getElementById("themeToggle");
   const reduceMotion = () =>
     matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // A change drawn as a view transition (the theme circle, the language
+  // cross-fade) marks the root for its CSS while it runs. A newer change
+  // cuts an older one short and takes the mark over, so only the last to
+  // end clears it. A transition cut short before it is drawn (by a newer
+  // one, or while the page that just loaded is still fading in) rejects
+  // ready; the change itself has still been made, so that is no error.
+  let turns = 0;
+  const turnView = (mark, update) => {
+    const mine = ++turns;
+    root.classList.remove("theme-turning", "lang-turning");
+    root.classList.add(mark);
+    const turn = document.startViewTransition(update);
+    turn.ready.catch(() => {});
+    turn.finished
+      .catch(() => {})
+      .finally(() => {
+        if (mine === turns)
+          root.classList.remove("theme-turning", "lang-turning");
+      });
+    return turn;
+  };
   const setTheme = (theme) => {
     const dark = theme !== "light";
     root.setAttribute("data-theme", dark ? "dark" : "light");
@@ -184,10 +209,44 @@
         : "light",
   );
   if (themeBtn) {
+    // The next theme opens over the last in a circle from the toggle, where
+    // the browser can draw the change as a view transition. site.css holds
+    // colour transitions back meanwhile, so the page inside the circle is
+    // already settled. Without view transitions, or under reduced motion,
+    // the theme changes as before.
     themeBtn.addEventListener("click", () => {
-      const next =
-        root.getAttribute("data-theme") === "light" ? "dark" : "light";
-      setTheme(next);
+      const flip = () =>
+        setTheme(
+          root.getAttribute("data-theme") === "light" ? "dark" : "light",
+        );
+      if (!document.startViewTransition || reduceMotion()) {
+        flip();
+        return;
+      }
+      const box = themeBtn.getBoundingClientRect();
+      const x = box.left + box.width / 2;
+      const y = box.top + box.height / 2;
+      const reach = Math.hypot(
+        Math.max(x, innerWidth - x),
+        Math.max(y, innerHeight - y),
+      );
+      turnView("theme-turning", flip)
+        .ready.then(() =>
+          root.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${reach}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 640,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            },
+          ),
+        )
+        .catch(() => {});
     });
   }
   // The CV opens with all sections folded (LANDING_OPEN empty); hash links still open
@@ -576,16 +635,32 @@
   });
   // The research diagram's current (cv.css, .is-flowing): one pass of light
   // from the hub through the connectors into the pillars and along the
-  // process arrows. It runs once the diagram has come into view, again when
-  // it returns after leaving the window, and when a mouse arrives over it.
-  // The drawing at rest does not change. A pass takes about three seconds,
-  // runs at most once in five and never under reduced motion.
+  // process arrows. It runs once the diagram has come into view and again
+  // when it returns after leaving the window. A mouse over a pillar sends the
+  // light to that pillar alone (data-trace) and keeps its outline lit. The
+  // drawing at rest does not change. A pass takes about three seconds, runs
+  // at most once in five and never under reduced motion.
   const diagram = document.getElementById("research-directions");
   if (diagram && "IntersectionObserver" in window) {
     let flowing = false;
     let armed = true;
     let flowStart;
     let lastFlow = -Infinity;
+    let hovered = null;
+    const pillars = [...diagram.querySelectorAll(".research-pillar")];
+    // The pass and the traces share their animations, so the old state is
+    // cleared and the style flushed before the new one: an animation that
+    // keeps its name across a change would not restart.
+    const restart = () => {
+      delete diagram.dataset.trace;
+      void diagram.offsetWidth;
+    };
+    // A trace waits for a pass under way to end.
+    const trace = (pillar) => {
+      if (!pillar || flowing || reduceMotion()) return;
+      restart();
+      diagram.dataset.trace = String(pillars.indexOf(pillar) + 1);
+    };
     const flow = () => {
       if (
         flowing ||
@@ -596,10 +671,12 @@
         return;
       flowing = true;
       lastFlow = performance.now();
+      restart();
       diagram.classList.add("is-flowing");
       setTimeout(() => {
         diagram.classList.remove("is-flowing");
         flowing = false;
+        trace(hovered);
       }, 3400);
     };
     new IntersectionObserver(
@@ -623,8 +700,17 @@
       },
       { threshold: [0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1] },
     ).observe(diagram);
-    diagram.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") flow();
+    pillars.forEach((pillar) => {
+      pillar.addEventListener("pointerenter", (event) => {
+        if (event.pointerType !== "mouse") return;
+        hovered = pillar;
+        trace(pillar);
+      });
+      pillar.addEventListener("pointerleave", () => {
+        if (hovered === pillar) hovered = null;
+        if (diagram.dataset.trace === String(pillars.indexOf(pillar) + 1))
+          delete diagram.dataset.trace;
+      });
     });
   }
   // The KF-21 flyby over the CV entry of that project, on mouse hover or
